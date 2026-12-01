@@ -5,6 +5,8 @@ export default defineConfig(({ mode }) => ({
     environment: 'node',
     include: ['tests/integration/**/*.test.ts'],
     sequence: { concurrent: false },
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
     env: loadEnv(mode, process.cwd(), 'VITE_'),
   },
 }));

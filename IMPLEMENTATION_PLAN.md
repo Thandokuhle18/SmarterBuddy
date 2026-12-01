@@ -370,7 +370,7 @@ The app’s public Supabase URL and anon key are already in `.env` as `VITE_SUPA
 | `SUPABASE_PROJECT_REF` | Expected project ref, exactly `uhbavkztyvtqfngsgmji` | Owner decision D1 | Non-secret | Reset/integration safety guard |
 | `SUPABASE_URL` | Hosted project URL for tests and scripts | Same hosted project | Public | Integration tests and seed script |
 | `SUPABASE_SERVICE_ROLE_KEY` | Admin key for test setup only | Supabase Dashboard | **Secret** | Seed and integration setup only; never browser code or Git |
-| `SEED_TEST_PASSWORD` | Password for test accounts | Owner chooses a test-only password | **Secret** | Seed script and tests |
+| `SEED_TEST_PASSWORD` | Password for test accounts | Owner chooses a test-only password in ignored `.env.dev` | **Secret** | Seed script and tests |
 | `RESEND_API_KEY` | Resend key | Resend dashboard | **Secret** | Deployed functions and Supabase Auth SMTP |
 | `EMAIL_FROM` | Sender address | Resend dashboard; use only after domain verification | Public | Functions and Auth email settings |
 | `APP_BASE_URL` | App origin for links and CORS | Local Vite origin for development; Vercel demo URL for deployment | Public | Functions and Auth redirect settings |
@@ -774,7 +774,7 @@ Database functions (all with a fixed `search_path`; `security definer` only wher
 
 4. `0004_lesson_functions.sql`: `start_lesson`, `submit_practice`, `complete_lesson`
 
-5. `0005_rls.sql`: RLS on for every table; all policies and column-level privileges (Section 9, including the `consent_requests` grant that leaves out `token_hash`; no views are used); `revoke all` on every table and function from `anon` and `public`, then explicit grants
+5. `0005_rls.sql`: RLS on for every table; all policies and column-level privileges (Section 9, including the `consent_requests` grant that leaves out `token_hash`; no views are used); `revoke all` on every table and function from `anon` and `public`, then explicit grants. The server-only `service_role` can read `auth.users` for the `consent_guardian_differs` trigger.
 
 6. `0006_cron.sql`: `create extension if not exists pg_cron;` then schedule the two jobs at `0 0 * * *`
 
@@ -788,7 +788,7 @@ Database functions (all with a fixed `search_path`; `security definer` only wher
 
 - Thando (Grade 12, 18 or older, Not needed): no data.
 
-- **Reference data (PRD 10.4):** 2 published Grade 10 topics (Mathematics · Solving linear equations; Life Sciences · Cells: structure and function), each with exactly 10 questions and 1 published lesson, and 5 published careers with sources. The real content is written by the owner in the Supabase dashboard (BR15). The coding agent creates only test fixtures, every title and text starting with "TEST ONLY", which are never loaded into the hosted project. The test lesson for Cells is titled "TEST ONLY Understanding cells".
+- **Reference data (PRD 10.4):** 2 published Grade 10 topics (Mathematics · Solving linear equations; Life Sciences · Cells: structure and function), each with exactly 10 questions and 1 published lesson, and 5 published careers with sources. The real content is written by the owner in the Supabase dashboard (BR15). The coding agent creates only test fixtures, every title and text starting with "TEST ONLY"; these fixtures may be loaded only into hosted development project `uhbavkztyvtqfngsgmji` and must never be loaded into any other project. The test lesson for Cells is titled "TEST ONLY Understanding cells".
 
 - **Fixed seed user ids:** naledi.k = `00000000-0000-0000-0000-000000000001`, sipho.d = `…0002`, thando.m = `…0003`.
 
@@ -1240,7 +1240,7 @@ Tests in `supabase/tests/` are pgTAP. Tests marked Integration run in `tests/int
 | T-BR4-5 | Database | same | A topic cannot be published without a published lesson; the lesson of a published topic cannot be unpublished or deleted |
 | T-BR7-1 | Database | same | A second completion row for the same learner and lesson is rejected |
 | T-BR7-2 | Database | same | A completion of an unpublished lesson is rejected |
-| T-BR9-1 | Database | same | A goal target at or below the learner's latest score for the topic is rejected |
+| T-BR9-1 | Database | `035_goal_dates.test.sql` | A goal target at or below the learner's latest score for the topic is rejected |
 | T-BR9-2 | Database | same | Target date the day before creation and 366 days after are rejected; the creation day and 365 days after accepted |
 | T-BR9-3 | Database | same | A 6th Active goal is rejected; after cancelling one, it is accepted |
 | T-BR9-4 | Database | same | A goal on a topic of another grade is rejected |
@@ -1293,8 +1293,8 @@ Tests in `supabase/tests/` are pgTAP. Tests marked Integration run in `tests/int
 | T-SEC-15b | Database | same | Naledi changing a goal's title, target or status to Completed, or cancelling another learner's goal → denied |
 | T-SEC-16a | Database | same | Naledi selects `careers` → published careers are returned |
 | T-SEC-16b | Database | same | Naledi does not get unpublished careers; Sipho (Pending) gets 0 careers |
-| T-SEC-25a | Database | `050_anon.test.sql` | As `anon`, the four anonymous server functions can be executed |
-| T-SEC-25b | Database | same | As `anon`, every table and every other function is denied |
+| T-SEC-25a | Integration | `permissions.int.test.ts` (Phase 4, after the anonymous Edge Functions exist) | The four anonymous Edge Functions can be called without a learner session; the function-specific permission tests also pass |
+| T-SEC-25b | Database | `050_anon.test.sql` | As `anon`, every table and every PostgreSQL function is denied |
 | T-SEC-26a | Database | same | The service role can read and write `lesson_sessions` and `login_attempts` |
 | T-SEC-26b | Database | same | Naledi (authenticated) cannot select, insert, update or delete `lesson_sessions` or `login_attempts` |
 
@@ -1468,6 +1468,7 @@ Tests in `supabase/tests/` are pgTAP. Tests marked Integration run in `tests/int
 | T-SEC-17a / 17b / 17c | Integration | same | Valid link accepted; used, expired or replaced link denied; only a SHA-256 hash of the token is stored |
 | T-SEC-18a / 18b | Integration | same | A learner can send requests for their own account; another learner's id is ignored; Approved learners cannot send |
 | T-SEC-22a / 22b | Integration | same | A valid link returns only the display name; an invalid link returns nothing |
+| T-SEC-25a | Integration | `permissions.int.test.ts` | The anonymous `sign-up`, `log-in`, `get-consent-request` and `record-consent` Edge Functions are reachable without a learner session; each function's own validation and permission tests remain required |
 | T-EDGE-8 | Component | `Dashboard.test.tsx` | Guardian declines or link expires → S6 shows "Your guardian declined consent" or "The consent link has expired"; the learner can send a new request (M3) |
 | T-EDGE-12 | Integration | `consent.int.test.ts` | The guardian taps "Give consent" twice at the same moment → one succeeds, the other gets the expired-or-used message; one `decision` is recorded |
 | T-E2E-2 | E2E | `e2e/consent.spec.ts` | Flow 2: open the consent link, read the Privacy Notice (M5), give consent → learner sees the normal S6 |
@@ -2193,7 +2194,7 @@ In F1, S1 and M5 are built in Phase 1 (Foundation), S2–S4, M1 and M2 in Phase 
 
 ## 18. Clarifications needed
 
-All questions are Answered. "Owner" means the owner answered. "Delegated" means the owner asked for the answer that is easiest to use while keeping the app tightly secure, with security winning any clash. Answers 40 to 43 respond to the mentor's feedback of 3 Nov 2026.
+Questions 1–48 are Answered. "Owner" means the owner answered. "Delegated" means the owner asked for the answer that is easiest to use while keeping the app tightly secure, with security winning any clash. Answers 40 to 43 respond to the mentor's feedback of 3 Nov 2026.
 
 | # | Question | Where (section / ID) | Answer | Status |
 | --- | --- | --- | --- | --- |
@@ -2202,8 +2203,8 @@ All questions are Answered. "Owner" means the owner answered. "Delegated" means 
 | 3 | Who sends Auth emails? | PRD 11.2, 11.5 | Owner: best for the student and security. Supabase Auth sends through Resend SMTP with the exact PRD 4.5 texts; `RESEND_API_KEY` is also set in Auth settings | Answered |
 | 4 | Which extra tools? | Section 4.1 | Delegated: all approved: React Testing Library, jsdom, pgTAP, Playwright, axe, secretlint, Prettier, `eslint-plugin-jsx-a11y`, `zod`, Husky, lint-staged, `@fontsource- variable/inter`, `lucide-react` | Answered |
 | 5 | How are Auth emails tested on the hosted dev project? | OP1, OP12 | Owner, 1 Dec 2026 (D1): test Auth email delivery using only the owner address until a Resend sending domain is verified; account for Supabase Auth email rate limits; injected sender in function tests checks subject, body and link | Answered |
-| 6 | Where do test passwords live? | Section 6, 8.7 | Delegated: secret `SEED_TEST_PASSWORD` in `.env`; never in the README | Answered |
-| 7 | Who writes the 20 questions, 2 lessons and 5 careers? | PRD 10.4, BR15 | Owner asked what this meant. Decided: the owner writes the real content in the Supabase dashboard (PRD BR15); the agent creates only "TEST ONLY" fixtures that never reach the hosted project | Answered |
+| 6 | Where do test passwords live? | Section 6, 8.7 | Delegated: secret `SEED_TEST_PASSWORD` in ignored `.env.dev`; never in the README | Answered |
+| 7 | Who writes the 20 questions, 2 lessons and 5 careers? | PRD 10.4, BR15 | The owner writes real content in the Supabase dashboard (PRD BR15). Owner, 1 Dec 2026: the seed may load clearly labelled TEST ONLY fixtures into the approved hosted development project; never load them into any other project. | Answered |
 | 8 | Seed guardian details? | PRD 8.4, 10.4 | Owner: generate them. Sipho's guardian is Nomsa Dlamini, nomsa.dlamini@example.com. Naledi is 13 to 17, so she gets a used consent request for Lerato Khumalo; an 18-or-older learner never gets one | Answered |
 | 9 | Day boundary for 3 consent emails? | BR2 | Delegated: SAST calendar day, as BR16 | Answered |
 | 10 | How is the 5-wrong-passwords lock built? | PRD 5, 12.1 | Delegated: a `log-in` server function counts failures by email hash in `login_attempts`; Supabase's per-IP limits stay on as well | Answered |
@@ -2269,6 +2270,8 @@ BR19, Section 8.5 | The trigger takes a lock on the guardian email first; new co
 
 | 45 | How should the nine unexported Stitch screens be handled? | Sections 1 and 7.3 | Owner, 1 Dec 2026 (D2): the 17 existing PNGs (S1–S12, M1–M5) are the only required design files. Build the nine variants from their base screens using the same layout, spacing, tokens and components. Use only wording/behaviour in PRD v0.3, Section 7.3, and changes C7/C14 here; stop and ask if any state detail is missing. | Answered |
 | 46 | Which region hosts the development project? | Section 4.1, 4.2, 6, 12 and Phases 1-10 | Owner, 1 Dec 2026 (D3): The Supabase development project is in a Europe region, not South Africa (Cape Town), because Cape Town was not available. The Vercel demo uses only `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as front-end variables. | Answered |
+| 47 | Which content may the Phase 2 seed load into the hosted project? | Sections 8.7 and Phase 2 | Owner, 1 Dec 2026: clearly labelled TEST ONLY seed content may be loaded into the approved development project; the development database will be replaced after marking. Never load this content into any other project. | Answered |
+| 48 | How should T-SEC-25a test anonymous Edge Functions in the database test step? | Section 9 SEC25; Phase 2 Step 1 | Owner, 1 Dec 2026: move T-SEC-25a to the integration tests in the phases that build those Edge Functions, and keep its ID in the traceability tables. It is listed in Phase 4 after all four functions exist. | Answered |
 
 ### PRD v0.3 changes this plan depends on
 
@@ -2298,6 +2301,7 @@ Update `docs/PRD.md` to v0.3 with these changes and add a v0.3 row to the PRD's 
 | Plan version | Date | What changed | Why |
 | --- | --- | --- | --- |
 | v1.3 | 1 Dec 2026 | Applied D3: updated the Supabase development database region to Europe and recorded the Vercel front-end variable restriction. | Owner decision D3 |
+| v1.4 | 1 Dec 2026 | Recorded TEST ONLY seed scope, moved T-SEC-25a to Phase 4 integration traceability and split database tests to respect the 300-line file limit. | Owner answers to Phase 2 clarifications 47–48 |
 | v1.2 | 1 Dec 2026 | Re-issued from Smarter Buddy v1.1 plan PDF; set repository; recorded D1/D2; updated readiness and design checklist for 17 exports plus nine base-screen variants; replaced Docker/local Supabase workflow with guarded hosted dev project, verified CLI syntax, remote tests, function deployment and owner-only email testing. | Owner decisions and hosted development setup |
 
 
