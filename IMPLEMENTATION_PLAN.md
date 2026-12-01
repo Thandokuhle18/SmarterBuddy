@@ -433,87 +433,49 @@ Hover looks: a card gets a `color.primary` border; a primary button uses `color.
 
 | Component | File | Variants and states | Used on | Tests |
 | --- | --- | --- | --- | --- |
-| Button | `src/components/Button.tsx` | primary, secondary, danger; disabled; loading label | All |
-
-T-C-1 |
-
+| Button | `src/components/Button.tsx` | primary, secondary, danger; disabled; loading label | All | T-C-1 |
 | TextField | `src/components/TextField.tsx` | normal, focused (2 px ring), error (red border + message); password with eye icon | S2, S3, S4, S9, S10, M3 | T-C-2 |
-| --- | --- | --- | --- | --- |
 | PublicHeader | `src/components/PublicHeader.tsx` | wordmark only | S1–S5 | T-C-3 |
 | Toast | `src/components/Toast.tsx` | one line; disappears after 3 seconds; announced to screen readers (`aria-live`) | All app screens | T-C-4 |
-| Banner | `src/components/Banner.tsx` | info text; stays until the learner leaves the screen | S3 | T- C-5 |
-| OfflineBanner | `src/components/OfflineBanner.tsx` | grey bar below the header: "You are offline. Check your connection and try again."; save and submit disabled | All screens | T-C-6 |
+| Banner | `src/components/Banner.tsx` | info text; stays until the learner leaves the screen | S3 | T-C-5 |
+| OfflineBanner | `src/components/OfflineBanner.tsx` | grey bar below the header: “You are offline. Check your connection and try again.”; save and submit disabled | All screens | T-C-6 |
 | LoadingPlaceholder | `src/components/LoadingPlaceholder.tsx` | grey shapes matching the content | All app screens | T-C-7 |
 | EmptyState | `src/components/EmptyState.tsx` | line illustration, message, optional button | S6, S10, S11 | T-C-8 |
-| ErrorMessage | `src/components/ErrorMessage.tsx` | "Something went wrong. Try again." + "Try again" button, or a screen-specific message | All screens | T-C-9 |
+| ErrorMessage | `src/components/ErrorMessage.tsx` | “Something went wrong. Try again.” + “Try again” button, or a screen-specific message | All screens | T-C-9 |
 | Modal | `src/components/modals/Modal.tsx` | bottom sheet on phones / small pop-up on desktop (M1); centred modal (M2–M5); traps focus, closes on Escape, returns focus to the opener | M1–M5 | T-C-10 |
-| AppHeader | `src/components/AppHeader.tsx` | wordmark left, account icon (label "Account menu") right; optional back arrow | S6, S8–S12 | T-C-11 |
+| AppHeader | `src/components/AppHeader.tsx` | wordmark left, account icon (label “Account menu”) right; optional back arrow | S6, S8–S12 | T-C-11 |
 | TabBar | `src/components/TabBar.tsx` | Home, Progress, Careers; active filled, label bold; top menu on desktop; hidden while consent is not approved | S6, S8–S12 | T-C-12 |
-| QuizHeader | `src/components/QuizHeader.tsx` | back arrow (opens M4) and "[Subject] · [Topic]" |
-
-S7 | T-C-13 |
-
+| QuizHeader | `src/components/QuizHeader.tsx` | back arrow (opens M4) and “[Subject] · [Topic]” | S7 | T-C-13 |
 | LevelBadge | `src/components/LevelBadge.tsx` | icon and text: Needs practice, Developing, Strong; never colour alone | S6, S8, S10 | T-C-14 |
-| --- | --- | --- | --- | --- |
-| TopicCard | `src/components/TopicCard.tsx` | subject, topic, level badge or "Not started", study- state helper text and button (Section 18 #36); whole card tappable | S6 | T-C-15 |
-| ResultCard | `src/components/ResultCard.tsx` | topic, latest score, level badge, "Previous: 50%"; not tappable | S10 | T-C-16 |
-| GoalCard | `src/components/GoalCard.tsx` | title, topic, target and date, "Now", status icon and text, "Career: …", "Date passed", "Cancel goal" | S6, S10 | T-C-17 |
-| CareerCard | `src/components/CareerCard.tsx` | title, field, 2-line description, "Learn more"; whole card tappable | S11 | T-C-18 |
+| TopicCard | `src/components/TopicCard.tsx` | subject, topic, level badge or “Not started”, study-state helper text and button (Section 18 #36); whole card tappable | S6 | T-C-15 |
+| ResultCard | `src/components/ResultCard.tsx` | topic, latest score, level badge, “Previous: 50%”; not tappable | S10 | T-C-16 |
+| GoalCard | `src/components/GoalCard.tsx` | title, topic, target and date, “Now”, status icon and text, “Career: …”, “Date passed”, “Cancel goal” | S6, S10 | T-C-17 |
+| CareerCard | `src/components/CareerCard.tsx` | title, field, 2-line description, “Learn more”; whole card tappable | S11 | T-C-18 |
 | ErrorBoundary | `src/components/ErrorBoundary.tsx` | catches a screen crash and shows ErrorMessage; logs no personal data | App root | T-C-19 |
 
 ### 7.3 Screens
 
-Design files are named by ID. A different file name must be listed here before building.
+Design files are named by ID. The 17 existing PNGs are the required exports. The nine D2 variants use their base screen design and are listed in the design implementation checklist below.
 
-| ID | Screen | Route / file | Design | Who can open it (else redirect to) | Tab bar | Required states |
-| --- | --- | --- | --- | --- | --- | --- |
-
-Phase |
-
+| ID | Screen | Route / file | Design file | Who can open it (else redirect to) | Tab bar | Required states | Phase |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | S1 | Welcome | `/` · `S1Welcome.tsx` | `docs/designs/S1.png` | Logged out (else S6) | No | Normal, Error, Offline, Success (toast after deletion) | 1 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| S2 | Sign Up | `/sign-up` · `S2SignUp.tsx` | `docs/designs/S2.png` | Logged out (else S6) | No |
-
-Normal (13 to 17 / 18 or older / Under 13), Loading, Error, Offline, Success | 3 |
-
+| S2 | Sign Up | `/sign-up` · `S2SignUp.tsx` | `docs/designs/S2.png` | Logged out (else S6) | No | Normal (13 to 17 / 18 or older / Under 13), Loading, Error, Offline, Success | 3 |
 | S3 | Log In | `/log-in` · `S3LogIn.tsx` | `docs/designs/S3.png` | Logged out (else S6) | No | Normal, Loading, Error (wrong details, unverified, locked), Offline, Success, Banners (verify email, password changed, session expired) | 3 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| S4 | Forgot and Reset Password | `/reset-password` · `S4ResetPassword.tsx` |
-
-`docs/designs/S4.png` (Mode A); Mode B built from base screen, see D2 | Logged out, or opened from the reset email link | No | Mode A and Mode B: Normal, Loading, Error (expired link), Offline, Success | 3 |
-
-| S5 | Guardian Consent | `/consent#<token>` · `S5GuardianConsent.tsx` | `docs/designs/S5.png` |
-| --- | --- | --- | --- |
-
-Anyone with a valid link, no account (logged in or not) | No | Normal, Loading, Error (invalid, expired or used), Offline, Success (consent / declined) | 4 |
-
-| S6 | Dashboard | `/home` · `S6Dashboard.tsx` | `docs/designs/S6.png`, `S6-pending.png`, `S6- declined.png`, `S6-expired.png`, `S6-desktop.png` | Logged-in learner (else S1; S3 with the session- expired banner when the session expired) | Yes (hidden in consent-waiting states) | Normal (topic cards: lesson needed, quiz ready, study again, retake ready), Empty (topics, goals), Loading, Error, Offline, Success (toasts), Pending, Declined, Expired | 3 (shell), 4 (consent states), 5 (topics), 6 (Up next), 7 (goals), 8 (careers card) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| S7 | Quiz | `/quiz/:topicId` · `S7Quiz.tsx` | `docs/designs/S7.png`; locked variant built from base screen, see D2 | Logged-in learner, consent Approved or Not needed (else S6) | No | Normal, Locked (lesson first), Empty (quiz not available), Loading, Error (load, submit), Unanswered, Limit, Offline, Success | 6 |
+| S4 | Forgot and Reset Password | `/reset-password` · `S4ResetPassword.tsx` | `docs/designs/S4.png` (Mode A); Mode B variant S4-reset built from base screen, see D2 | Logged out, or opened from the reset email link | No | Mode A and Mode B: Normal, Loading, Error (expired link), Offline, Success | 3 |
+| S5 | Guardian Consent | `/consent#<token>` · `S5GuardianConsent.tsx` | `docs/designs/S5.png` | Anyone with a valid link, no account (logged in or not) | No | Normal, Loading, Error (invalid, expired or used), Offline, Success (consent / declined) | 4 |
+| S6 | Dashboard | `/home` · `S6Dashboard.tsx` | `docs/designs/S6.png`; Pending, Declined, Expired and two-column desktop variants built from base screen, see D2 | Logged-in learner (else S1; S3 with the session-expired banner when the session expired) | Yes (hidden in consent-waiting states) | Normal (topic cards: lesson needed, quiz ready, study again, retake ready), Empty (topics, goals), Loading, Error, Offline, Success (toasts), Pending, Declined, Expired, two-column desktop | 3 (shell), 4 (consent states), 5 (topics), 6 (Up next), 7 (goals), 8 (careers card) |
+| S7 | Quiz | `/quiz/:topicId` · `S7Quiz.tsx` | `docs/designs/S7.png`; locked variant S7-locked built from base screen, see D2 | Logged-in learner, consent Approved or Not needed (else S6) | No | Normal, Locked (lesson first), Empty (quiz not available), Loading, Error (load, submit), Unanswered, Limit, Offline, Success | 6 |
 | S8 | Quiz Results | `/results/:attemptId` · `S8QuizResults.tsx` | `docs/designs/S8.png` | Same as S7 | Yes (Home active) | Normal (Needs practice, Developing, Strong, no lesson), Empty (invalid result), Loading, Error, Offline, Success | 6 |
-| S9 | Lesson | `/lesson/:lessonId` · `S9Lesson.tsx` | `docs/designs/S9.png`, `S9-practice.png`, `S9- completed.png` | Same as S7 | Yes (Home active) | Normal (reading, practice, ready to finish), Completed, Loading, Error (save, unavailable, study time, practice), Offline, Success | 5 |
+| S9 | Lesson | `/lesson/:lessonId` · `S9Lesson.tsx` | `docs/designs/S9.png`; practice and completed variants S9-practice and S9-completed built from base screen, see D2 | Same as S7 | Yes (Home active) | Normal (reading, practice, ready to finish), practice, Completed, Loading, Error (save, unavailable, study time, practice), Offline, Success | 5 |
 | S10 | Progress and Goals | `/progress` · `S10ProgressGoals.tsx` | `docs/designs/S10.png` | Same as S7 | Yes | Normal, Empty (results, goals), Loading, Error (load, save, limit), Offline, Success; goal form | 7 |
-| S11 | Career Explorer | `/careers` · `S11CareerExplorer.tsx` | `docs/designs/S11.png` | Same as S7 |
-
-Yes | Normal, Empty (search, no careers), Loading, Error, Offline | 8 |
-
-| S12 | Career Details | `/careers/:careerId` · `S12CareerDetails.tsx` | `docs/designs/S12.png`, `S12- warning.png` | Same as S7 | Yes | Normal, Loading, Error (load, removed), Offline, Not recently verified warning | 8 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| M1 | Account Menu | `M1AccountMenu.tsx` (opened from the header icon) |
-
-`docs/designs/M1.png` | Logged-in learner | n/a | Normal, Error, Offline, Success | 3 |
-
-| M2 | Delete Account | `M2DeleteAccount.tsx` | `docs/designs/M2.png` | Logged-in learner | n/a |
-| --- | --- | --- | --- | --- | --- |
-
-Normal, Loading ("Deleting…"), Error, Offline, Success | 3 |
-
-| M3 | Guardian Details | `M3GuardianDetails.tsx` | `docs/designs/M3.png` | Learner with consent not Approved | n/a | Normal, Loading ("Sending…"), Error, Offline, Success | 4 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| M4 | Leave Quiz | `M4LeaveQuiz.tsx` | `docs/designs/M4.png` | Learner on S7 | n/a | Normal only | 6 |
-| M5 | Privacy Notice | `M5PrivacyNotice.tsx` (text in Section 18, change C13) |
-
-`docs/designs/M5.png` | Anyone | n/a | Normal only | 1 |
+| S11 | Career Explorer | `/careers` · `S11CareerExplorer.tsx` | `docs/designs/S11.png` | Same as S7 | Yes | Normal, Empty (search, no careers), Loading, Error, Offline | 8 |
+| S12 | Career Details | `/careers/:careerId` · `S12CareerDetails.tsx` | `docs/designs/S12.png`; not-recently-verified warning variant S12-warning built from base screen, see D2 | Same as S7 | Yes | Normal, Loading, Error (load, removed), Offline, not-recently-verified warning | 8 |
+| M1 | Account Menu | `M1AccountMenu.tsx` (opened from the header icon; no route) | `docs/designs/M1.png` | Logged-in learner | n/a | Normal, Error, Offline, Success | 3 |
+| M2 | Delete Account | `M2DeleteAccount.tsx` (modal; no route) | `docs/designs/M2.png` | Logged-in learner | n/a | Normal, Loading (“Deleting…”), Error, Offline, Success | 3 |
+| M3 | Guardian Details | `M3GuardianDetails.tsx` (modal; no route) | `docs/designs/M3.png` | Learner with consent not Approved | n/a | Normal, Loading (“Sending…”), Error, Offline, Success | 4 |
+| M4 | Leave Quiz | `M4LeaveQuiz.tsx` (modal; no route) | `docs/designs/M4.png` | Learner on S7 | n/a | Normal only | 6 |
+| M5 | Privacy Notice | `M5PrivacyNotice.tsx` (modal; text in Section 18, change C13; no route) | `docs/designs/M5.png` | Anyone | n/a | Normal only | 1 |
 
 Modals are opened by state, not routes. Every page sets `<html lang="en-ZA">` and a page title, moves keyboard focus to the page heading on navigation, and announces toasts and errors to screen readers.
 
@@ -842,54 +804,38 @@ Database functions (all with a fixed `search_path`; `security definer` only wher
 | --- | --- | --- | --- | --- | --- | --- |
 | SEC1 | learners | read | Owner only | Own row only | RLS select: `id = auth.uid()` | T-SEC-1a / 1b |
 | SEC2 | learners | create | Sign-up server function only | Not directly from the browser | No insert policy for `authenticated`; the function uses the service role | T-SEC-2a / 2b |
-| SEC3 | learners | update | Owner only | Only the `grade` field | RLS + `grant update (grade)` only |
-
-T-SEC-3a / 3b |
-
+| SEC3 | learners | update | Owner only | Only the `grade` field | RLS + `grant update (grade)` only | T-SEC-3a / 3b |
 | SEC4 | learners | delete | Delete-account function only | Owner only; deletes all related rows | No delete policy; function deletes the Auth user (cascade) | T-SEC-4a / 4b |
-| --- | --- | --- | --- | --- | --- | --- |
-| SEC5 | consent_requests | read | Owner only | Own rows only, and never `token_hash` | Table- level select revoked; column-level grant `grant select (id, learner_id, guardian_name, guardian_email, expires_at, used_at, decision, created_at) on public.consent_requests to authenticated` (every column except `token_hash`) **plus** RLS select policy `learner_id = auth.uid()`. No view is used, so both checks apply to the learner's own query | T-SEC-5a / 5b / 5c |
+| SEC5 | consent_requests | read | Owner only | Own rows only, and never `token_hash` | Table-level select revoked; column-level grant `grant select (id, learner_id, guardian_name, guardian_email, expires_at, used_at, decision, created_at) on public.consent_requests to authenticated` (every column except `token_hash`) **plus** RLS select policy `learner_id = auth.uid()`. No view is used, so both checks apply to the learner's own query | T-SEC-5a / 5b / 5c |
 | SEC6 | consent_requests | create / update | Server functions only | BR2 limits | No insert or update policy and no insert or update privilege for `authenticated`; service role only | T-SEC-6a / 6b |
 | SEC7 | topics | read | Learner access | Published topics for the learner's grade | RLS select with `has_learner_access()` | T-SEC-7a / 7b |
 | SEC8 | topics, questions, lessons, careers | create / update / delete | Admin (Supabase dashboard) only | Learners cannot change published content | No write policies for `authenticated` | T-SEC-8a / 8b |
 | SEC9 | questions | read | Quiz server function only | Correct answers never sent before submitting; quiz returned only when `quiz_unlocked()` | Select revoked for `authenticated`; `get-quiz` omits `correct_option` | T-SEC-9a / 9b |
 | SEC10 | quiz_attempts | read | Owner only | Own attempts only | RLS select | T-SEC-10a / 10b |
-| SEC11 | quiz_attempts | create | Quiz server function only | BR4, BR14, BR16, BR17; score calculated on the server | No insert policy for `authenticated`; `submit-quiz` uses the service role | T- SEC-11a / 11b |
+| SEC11 | quiz_attempts | create | Quiz server function only | BR4, BR14, BR16, BR17; score calculated on the server | No insert policy for `authenticated`; `submit-quiz` uses the service role | T-SEC-11a / 11b |
 | SEC12 | lessons | read | Learner access | Published only; the `practice_answer` column is not readable | RLS select with `has_learner_access()` + column-level grant that excludes `practice_answer` | T-SEC-12a / 12b |
-| SEC13 | lesson_completions | read / create | Read: owner only. Create and update: `complete_lesson` only | Lesson must be published; one row per lesson (BR7); study checks (BR18) |
-
-RLS select; no insert or update policy; function is security definer | T-SEC-13a / 13b |
-
-| SEC14 | goals | read / create | Owner only | BR9; learner access | RLS + `goals_validate_insert` | T- SEC-14a / 14b |
-| --- | --- | --- | --- | --- | --- | --- |
-| SEC15 | goals | update | Owner only | Only Active → Cancelled; Completed is set automatically |
-
-RLS + `goals_only_cancel` | T-SEC-15a / 15b |
-
-| SEC16 | careers | read | Learner access | Published only | RLS select with `has_learner_access()` |
-| --- | --- | --- | --- | --- | --- |
-
-T-SEC-16a / 16b |
-
+| SEC13 | lesson_completions | read / create | Read: owner only. Create and update: `complete_lesson` only | Lesson must be published; one row per lesson (BR7); study checks (BR18) | RLS select; no insert or update policy; function is security definer | T-SEC-13a / 13b |
+| SEC14 | goals | read / create | Owner only | BR9; learner access | RLS + `goals_validate_insert` | T-SEC-14a / 14b |
+| SEC15 | goals | update | Owner only | Only Active → Cancelled; Completed is set automatically | RLS + `goals_only_cancel` | T-SEC-15a / 15b |
+| SEC16 | careers | read | Learner access | Published only | RLS select with `has_learner_access()` | T-SEC-16a / 16b |
 | SEC17 | Function `record-consent` | call | Anyone with a valid one-time link (no account) | Link works once, expires after 7 days, only the newest link works; one atomic update marks it used; only a hash of the token is stored | Function code + `token_hash` unique | T-SEC-17a / 17b / 17c |
-| --- | --- | --- | --- | --- | --- | --- |
 | SEC18 | Function `send-consent` | call | Logged-in learner, own account only | Consent not Approved or Not needed; BR2 and BR19 limits | Function code + triggers | T-SEC-18a / 18b |
 | SEC19 | Function `submit-quiz` | call | Logged-in learner with learner access, for themselves | Uses the caller's token; ignores any learner id or score in the request; answers must cover exactly the topic's 10 questions with options 1 to 4 | Function code | T-SEC-19a / 19b |
 | SEC20 | Function `delete-account` | call | Logged-in learner, own account only | Ignores any user id in the request | Function code | T-SEC-20a / 20b |
-| SEC21 | Function `sign-up` | call | Anyone logged out | Rejects "Under 13", an invalid grade, a guardian email equal to the learner's; if any step fails after the Auth user is created, the Auth user is removed (no orphan accounts) | Function code | T-SEC-21a / 21b |
+| SEC21 | Function `sign-up` | call | Anyone logged out | Rejects “Under 13”, an invalid grade, a guardian email equal to the learner's; if any step fails after the Auth user is created, the Auth user is removed (no orphan accounts) | Function code | T-SEC-21a / 21b |
 | SEC22 | Function `get-consent-request` | call | Anyone with a valid link | Returns only the learner's display name; never results or other data | Function code | T-SEC-22a / 22b |
 | SEC23 | Function `log-in` | call | Anyone logged out | Locks after 5 wrong passwords for 15 minutes, counted by email hash; same message for unknown email and wrong password; the unverified message only after a correct password | Function code + `login_attempts` | T-SEC-23a / 23b |
 | SEC24 | Functions `start_lesson`, `submit_practice`, `complete_lesson` | call | Logged-in learner with learner access, for themselves | Uses `auth.uid()`; study checks BR18 | Database functions (`grant execute` to `authenticated` only) | T-SEC-24a / 24b |
 | SEC25 | All tables and functions | any | Not `anon` | The anon role can reach nothing except SEC17, SEC21, SEC22, SEC23 | `revoke all` from `anon` and `public`, explicit grants only | T-SEC-25a / 25b |
 | SEC26 | lesson_sessions, login_attempts | any | Server only | Browsers cannot read or write them directly | No policy and no grant for `authenticated` | T-SEC-26a / 26b |
 
-**What the SEC5 tests prove:** T-SEC-5a is the allow test: Naledi selects her own consent requests, naming the granted columns, and gets only her own rows with no `token_hash`. T-SEC-5b is the deny test for other rows: Naledi cannot see Sipho's consent requests (no rows), and `anon` is denied. T- SEC-5c is the deny test for the secret column: selecting `token_hash`, or `select *`, fails with "permission denied" even for the owner.
+**What the SEC5 tests prove:** T-SEC-5a is the allow test: Naledi selects her own consent requests, naming the granted columns, and gets only her own rows with no `token_hash`. T-SEC-5b is the deny test for other rows: Naledi cannot see Sipho's consent requests (no rows), and `anon` is denied. T-SEC-5c is the deny test for the secret column: selecting `token_hash`, or `select *`, fails with "permission denied" even for the owner.
 
 BR12 (privacy) is also tested with two learner accounts (T-BR12-1). The admin rule "use learner records only for support or deletion requests" is a policy rule, not testable in code; dashboard access is limited to the project owner, whose accounts have two-factor authentication on.
 
-**Server function rules (all functions):** `verify_jwt = false` only for `sign-up`, `log-in`, `get-consent- request` and `record-consent`; `true` for the others. CORS allows only `APP_BASE_URL` (and `http://localhost:5173` locally). Every input is checked with the shared `zod` schemas. Logs contain only event names and ids, never emails, passwords, tokens or consent links.
+**Server function rules (all functions):** `verify_jwt = false` only for `sign-up`, `log-in`, `get-consent-request` and `record-consent`; `true` for the others. CORS allows only `APP_BASE_URL` (and `http://localhost:5173` locally). Every input is checked with the shared `zod` schemas. Logs contain only event names and ids, never emails, passwords, tokens or consent links.
 
-**Security headers (`vercel.json`):** `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff`, `Content- Security-Policy` with `default-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; img- src 'self' data:; connect-src 'self'` plus the hosted Supabase project origin (added in Phase 10 when it exists), `Permissions-Policy` that turns off camera, microphone and geolocation, and the single-page- app rewrite to `index.html`.
+**Security headers (`vercel.json`):** `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff`, `Content-Security-Policy` with `default-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; connect-src 'self'` plus the hosted Supabase project origin (added in Phase 10 when it exists), `Permissions-Policy` that turns off camera, microphone and geolocation, and the single-page-app rewrite to `index.html`.
 
 **Front-end rules:** no `dangerouslySetInnerHTML` (lint rule); external links (career sources) open with `rel="noopener noreferrer"`; queries on `consent_requests`, `lessons` and `questions` always name their columns, because column-level grants make `select *` fail (a lint rule forbids `.select('*')` in `src/`); a lint rule forbids `any`, `console.log` (outside scripts) and files over 300 lines.
 
@@ -909,9 +855,7 @@ BR12 (privacy) is also tested with two learner accounts (T-BR12-1). The admin ru
 
 - [ ] Input is checked in the app (`zod` schemas in `src/lib`) **and** on the server or database (constraints in 8.1).
 
-- [ ] Rate limits are enforced on the server or database: BR2 (3 consent emails per learner per day), BR19 (3 per guardian address per day), BR16 (20 quizzes per day), 5 wrong passwords lock log-in for
-
-15 minutes; all survive parallel requests (T-BR2-11, T-BR19-3, T-BR9-9, T-BR16-3).
+- [ ] Rate limits are enforced on the server or database: BR2 (3 consent emails per learner per day), BR19 (3 per guardian address per day), BR16 (20 quizzes per day), 5 wrong passwords lock log-in for 15 minutes; all survive parallel requests (T-BR2-11, T-BR19-3, T-BR9-9, T-BR16-3).
 
 - [ ] File uploads: none in v1 (the app stores no files).
 
@@ -932,51 +876,26 @@ All app calls live in `src/features/*/api.ts`. Each returns data or one of the e
 | ID | Operation | Who can call it | Input | Output | Rules | Errors (exact message) | Built as | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | OP1 | Sign up | Anyone logged out | display name, email, password, grade, age group, guardian name and email (13 to 17), privacy ticked | Account created; verification email to the learner; for 13 to 17, consent email to the guardian; learner row Pending / Not needed. If the guardian email cannot be sent, the account is still created and the learner can use "Resend email" on S6 | PRD 5, BR1–BR3, BR2, BR19, SEC21 | "This email already has an account. Log in instead?" / "Something went wrong. Try again." / N16 | Server function `sign-up` | T-US1-1, T-US1-2, T-US1-3, T-INT-1, T-EDGE-13 |
-| OP2 | Log in | Anyone logged out | email, password | Session; learner goes to S6 | PRD 5, SEC23 |
-
-"We could not sign you in. Check your details and try again." / "Please verify your email first." / "Too many attempts. Try again in 15 minutes." / "You are offline. Check your connection and try again." | Server function `log-in` (counts failures in `login_attempts`, calls Auth, returns the session) | T-US4-1, T-US4-2, T-AUTH-2, T-AUTH-4, T-EDGE-1, T-EDGE-2 |
-
+| OP2 | Log in | Anyone logged out | email, password | Session; learner goes to S6 | PRD 5, SEC23 | “We could not sign you in. Check your details and try again.” / “Please verify your email first.” / “Too many attempts. Try again in 15 minutes.” / “You are offline. Check your connection and try again.” | Server function `log-in` (counts failures in `login_attempts`, calls Auth, returns the session) | T-US4-1, T-US4-2, T-AUTH-2, T-AUTH-4, T-EDGE-1, T-EDGE-2 |
 | OP3 | Resend verification email | Anyone logged out | email | Verification email sent (same response for any email) | PRD 4.5 | "Something went wrong. Try again." | Auth `resend` | T-US4-2 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| OP4 | Request password reset | Anyone logged out | email | Always the same message | Never reveals whether an account exists | "If an account exists for this email, we have sent a reset link." |
-
-Auth `resetPasswordForEmail` (link valid 1 hour, opens S4) | T-US4-3 |
-
+| OP4 | Request password reset | Anyone logged out | email | Always the same message | Never reveals whether an account exists | “If an account exists for this email, we have sent a reset link.” | Auth `resetPasswordForEmail` (link valid 1 hour, opens S4) | T-US4-3 |
 | OP5 | Set new password | Learner from the reset link | new password, confirmation | Password changed → S3 with banner | Password rules (PRD 5) | "This link has expired. Request a new one." / "At least 8 characters, including a number." / "Passwords do not match." | Auth `updateUser` | T- US4-4, T-AUTH-1 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | OP6 | Log out | Logged-in learner | — | Session ended → S1 | — | — | Auth `signOut` | T-US5-2 |
 | OP7 | Get my profile | Logged-in learner | — | display name, grade, consent status, masked guardian email (from the newest consent request, read through the granted columns, never `token_hash`) | SEC1, SEC5 | "Something went wrong. Try again." | Table select with RLS and named columns | T-US3-1, T-S6-1 |
 | OP8 | Change grade | Owner | grade 8 to 12 | Grade saved | BR1, SEC3 | "We could not save your changes. Check your connection and try again." | Table update (`grade` only) | T-US5-1 |
 | OP9 | Delete account | Owner | — | Everything deleted → S1 | PRD 5, SEC4, SEC20 | "We could not delete your account. Try again." / "You are offline. Check your connection and try again." | Server function `delete-account`: deletes the Auth user (cascade) | T-US5-3, T-US5-4, T-INT-2 |
-| OP10 | Check consent link | Anyone with a link | token | Learner display name, or invalid | SEC22 |
-
-"This link has expired or has already been used. Ask the learner to send a new request." | Server function `get-consent-request` | T-US2-3, T-INT-3 |
-
+| OP10 | Check consent link | Anyone with a link | token | Learner display name, or invalid | SEC22 | “This link has expired or has already been used. Ask the learner to send a new request.” | Server function `get-consent-request` | T-US2-3, T-INT-3 |
 | OP11 | Record consent | Anyone with a valid link | token, give or decline | consent_status Approved or Declined; `used_at` and `decision` set | BR2, SEC17 | "This link has expired or has already been used. Ask the learner to send a new request." | Server function `record-consent` (one atomic update) | T-US2-1, T-US2-2, T-US2-3, T-BR2-6, T-BR2-7, T-EDGE-12 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| OP12 | Send consent request | Logged-in learner, own account | guardian name, email (resend or new request) | New token and consent email; Declined or Expired → Pending | BR2, BR19, SEC18 |
-
-"You can send 3 consent emails per day. Try again tomorrow." / N16 / "Something went wrong. Try again." | Server function `send-consent` | T-US3-2, T-US3-3, T-BR2-8, T-BR2-9, T-BR19-2 |
-
+| OP12 | Send consent request | Logged-in learner, own account | guardian name, email (resend or new request) | New token and consent email; Declined or Expired → Pending | BR2, BR19, SEC18 | “You can send 3 consent emails per day. Try again tomorrow.” / N16 / “Something went wrong. Try again.” | Server function `send-consent` | T-US3-2, T-US3-3, T-BR2-8, T-BR2-9, T-BR19-2 |
 | OP13 | List topics for my grade | Learner with access | — | published topics for the learner's grade with latest score, level and study state (lesson needed, quiz ready, study again, retake ready) | BR1, BR5, BR15, BR17 | "We could not load your dashboard. Try again." | Table select with RLS + `quiz_unlocked()` | T-S6-2, T-BR17-5, T-BR1-2 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | OP14 | Start lesson | Learner with access | lesson id | `started_at`, `min_study_seconds` | BR18, SEC24 | "This lesson is not available." | Database function `start_lesson` (RPC) | T-BR18-2 |
-| OP15 | Submit practice | Learner with access | lesson id, practice text | The practice answer |
-
-BR18, SEC24 | N7 ("Try the practice question first.") / "This lesson is not available." | Database function `submit_practice` (RPC) | T-BR18-3, T-US12-3 |
-
-| OP16 | Complete lesson | Learner with access | lesson id | One completion saved or replaced |
-| --- | --- | --- | --- | --- |
-
-BR7, BR17, BR18, SEC24 | N7 ("Take a little more time with this lesson before you finish.") / N7 ("Try the practice question first.") / "We could not save your lesson progress. Try again." / "This lesson is
-
-not available." | Database function `complete_lesson` (RPC) | T-US7-4, T-US12-4, T-BR18-4, T-BR18-5, T-BR7-3, T-EDGE-9 |
-
-| OP17 | Get lesson | Learner with access | lesson id | lesson content without the practice answer |
-| --- | --- | --- | --- | --- |
-
-BR15, SEC12 | "This lesson is not available." | Select with RLS and named columns | T-S9-1, T-SEC- 12a |
-
+| OP15 | Submit practice | Learner with access | lesson id, practice text | The practice answer | BR18, SEC24 | N7 (“Try the practice question first.”) / “This lesson is not available.” | Database function `submit_practice` (RPC) | T-BR18-3, T-US12-3 |
+| OP16 | Complete lesson | Learner with access | lesson id | One completion saved or replaced | BR7, BR17, BR18, SEC24 | N7 (“Take a little more time with this lesson before you finish.”) / N7 (“Try the practice question first.”) / “We could not save your lesson progress. Try again.” / “This lesson is not available.” | Database function `complete_lesson` (RPC) | T-US7-4, T-US12-4, T-BR18-4, T-BR18-5, T-BR7-3, T-EDGE-9 |
+| OP17 | Get lesson | Learner with access | lesson id | lesson content without the practice answer | BR15, SEC12 | “This lesson is not available.” | Select with RLS and named columns | T-S9-1, T-SEC-12a |
 | OP18 | Get quiz | Learner with access | topic id | 10 questions in random order, 4 options each, no correct answers | BR4, BR17, SEC9 | N4 ("Study the lesson before taking this quiz.") / "This quiz is not available yet. Choose another topic." / "We could not load this quiz. Try again." | Server function `get-quiz` | T-US6-1, T-US12-2, T-INT-5, T-EDGE-5, T-EDGE-11 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | OP19 | Submit quiz | Learner with access | submission id, topic id, 10 answers | Attempt saved (one only); score and level | BR4, BR14, BR16, BR17, SEC11, SEC19 | "We could not submit your quiz. Try again." / "You have reached today's quiz limit. Try again tomorrow." / "Please answer the remaining questions before submitting." / N4 | Server function `submit-quiz` (score calculated on the server) | T-US6-2, T-US6-3, T-US6-4, T-BR14-2, T-BR16-2 |

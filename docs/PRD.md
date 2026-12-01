@@ -782,88 +782,25 @@ Create accountLog inPrivacy NoticeCreate accountForgot password?Back to log inLi
 
 ### 8.1 Screen inventory
 
-Tab
-
-| ID  Screen name Type | Who can open it | Purpose | Stories bar? |
-| --- | --- | --- | --- |
-
-Introduce the app;
-
-| S1 Welcome | Full screen  Logged out | “Create account” and  No  US1 “Log in” |
-| --- | --- | --- |
-
-Create an account; start
-
-| S2  Sign Up | Full screen  Logged out | No  US1 guardian consent |
-| --- | --- | --- |
-
-Log in; shows verify-
-
-| S3  Log In | Full screen  Logged out | No | US1, US4 email banner |
-| --- | --- | --- | --- |
-
-Tab
-
-| ID  Screen name Type | Who can open it | Purpose | Stories bar? |
-| --- | --- | --- | --- |
-
-Forgot and Request a reset link; set
-
-| S4  Reset | Full screen  Logged out | No  US4 a new password Password |
-| --- | --- | --- |
-| Guardian | Anyone with a valid Guardian gives or |
-| S5 | Full screen | No  US2 |
-| Consent | consent link | declines consent |
-
-Next step, topics, goals, US3,
-
-| S6  Dashboard | Tab | Logged-in learner | careers; consent- | Yes US6, US9 waiting state |
-| --- | --- | --- | --- | --- |
-
-Logged-in learner,
-
-| S7  Quiz | Full screen  consent Approved  Answer 10 questions | No  US6 or Not needed |
-| --- | --- | --- |
-
-Score, topic level,
-
-| S8  Quiz Results | Full screen  Same | Yes  US6, US7 recommended lesson |
-| --- | --- | --- |
-
-Read lesson; mark
-
-| S9  Lesson | Full screen  Same | Yes  US7 complete |
-| --- | --- | --- |
-
-US8,
-
-| Progress and | Scores, completed |
-| --- | --- |
-| S10 | Tab | Same | Yes  US9, |
-| Goals | lessons, goals US11 |
-| Career | Search and browse |
-| S11 | Tab | Same | Yes  US10 |
-| Explorer | careers |
-| Read one career; create | US10, |
-| S12 Career Details Full screen  Same | Yes |
-| goal | US11 |
-| Bottom | Grade, Privacy Notice, |
-| M1 Account Menu | Logged-in learner | n/a  US5 |
-| sheet | log out, delete account |
-| Delete | Confirm permanent |
-| M2 | Modal | Logged-in learner | n/a  US5 |
-| Account | deletion |
-
-Learner with Guardian
-
-| M3 | Modal | consent not | Send a consent request n/a  US3 Details Approved |
-| --- | --- | --- | --- |
-| M4 Leave Quiz | Modal | Learner on S7 | Confirm leaving a quiz | n/a  US6 |
-
-Modal
-
-| M5 Privacy Notice | Anyone | Read the Privacy Notice n/a | US1, US2 (scrollable) |
-| --- | --- | --- | --- |
+| ID | Screen name | Type | Who can open it | Purpose | Tab bar? | Stories |
+| --- | --- | --- | --- | --- | --- | --- |
+| S1 | Welcome | Full screen | Logged out | Introduce the app; “Create account” and “Log in” | No | US1 |
+| S2 | Sign Up | Full screen | Logged out | Create an account; start guardian consent | No | US1 |
+| S3 | Log In | Full screen | Logged out | Log in; shows verify-email banner | No | US1, US4 |
+| S4 | Forgot and Reset Password | Full screen | Logged out | Request a reset link; set a new password | No | US4 |
+| S5 | Guardian Consent | Full screen | Anyone with a valid consent link | Guardian gives or declines consent | No | US2 |
+| S6 | Dashboard | Tab | Logged-in learner | Next step, topics, goals, careers; consent-waiting state | Yes | US3, US6, US9 |
+| S7 | Quiz | Full screen | Logged-in learner, consent Approved or Not needed | Answer 10 questions | No | US6 |
+| S8 | Quiz Results | Full screen | Same as S7 | Score, topic level, recommended lesson | Yes | US6, US7 |
+| S9 | Lesson | Full screen | Same as S7 | Read lesson; mark complete | Yes | US7 |
+| S10 | Progress and Goals | Tab | Same as S7 | Scores, completed lessons, goals | Yes | US8, US9, US11 |
+| S11 | Career Explorer | Tab | Same as S7 | Search and browse careers | Yes | US10 |
+| S12 | Career Details | Full screen | Same as S7 | Read one career; create goal | Yes | US10, US11 |
+| M1 | Account Menu | Bottom sheet | Logged-in learner | Grade, Privacy Notice, log out, delete account | n/a | US5 |
+| M2 | Delete Account | Modal | Logged-in learner | Confirm permanent deletion | n/a | US5 |
+| M3 | Guardian Details | Modal | Learner with consent not Approved | Send a consent request | n/a | US3 |
+| M4 | Leave Quiz | Modal | Learner on S7 | Confirm leaving a quiz | n/a | US6 |
+| M5 | Privacy Notice (scrollable) | Modal | Anyone | Read the Privacy Notice | n/a | US1, US2 |
 
 Not needed as separate screens: Onboarding or profile setup, because grade and name are collected on S2. Profile and settings, because they live in M1.
 
@@ -877,10 +814,9 @@ S1 Welcome
 
 •  Who can open it: Logged out. Comes from / goes to: direct link, M1 log out, M2 → S1 → S2, S3, M5.
 
-| • | Layout: 1. Public header (wordmark). 2. Heading “Learn smarter. Grow further.” 3. Text “Find what you need to practise, build your skills and explore your future.” 4. Primary button “Create account”. 5. Secondary button “Log in”. 6. Text link “Privacy Notice”. |
-| --- | --- |
-| • | Buttons: “Create account” → S2. “Log in” → S3. “Privacy Notice” → M5. |
-| • | States: Normal as above. Empty, Loading: not needed because the screen has no data. Error and Offline: as in the shared rules. Success: after account deletion the toast “Your account has been deleted.” |
+•  Layout: 1. Public header (wordmark). 2. Heading “Learn smarter. Grow further.” 3. Text “Find what you need to practise, build your skills and explore your future.” 4. Primary button “Create account”. 5. Secondary button “Log in”. 6. Text link “Privacy Notice”.
+•  Buttons: “Create account” → S2. “Log in” → S3. “Privacy Notice” → M5.
+•  States: Normal as above. Empty, Loading: not needed because the screen has no data. Error and Offline: as in the shared rules. Success: after account deletion the toast “Your account has been deleted.”
 
 •  Sample content: Not needed because the screen has no data.
 
@@ -888,69 +824,21 @@ S2 Sign Up
 
 •  Purpose: Create an account and start guardian consent. Who: Logged out. From / to: S1, S3 → S2 → S3, M5.
 
-| • | Layout: 1. Public header. 2. Heading “Create your account”. 3. Form (below). 4. Consent checkbox. 5. Primary button “Create account”. 6. Link “Log in”. |
-| --- | --- |
-| Field label Type | Required? Placeholder | Rules | Error message |
+•  Layout: 1. Public header. 2. Heading “Create your account”. 3. Form (below). 4. Consent checkbox. 5. Primary button “Create account”. 6. Link “Log in”.
+| Field label | Type | Required? | Placeholder | Rules | Error message |
+| --- | --- | --- | --- | --- | --- |
+| Name | text | Yes | “Your first name” | 1–40 characters (BR3) | “Enter a name of 1 to 40 characters.” |
+| Email | email | Yes | “name@example.com” | Valid email | “Enter a valid email address.” |
+| Password | password | Yes | “At least 8 characters” | 8+ characters, 1 number | “At least 8 characters, including a number.” |
+| Confirm password | password | Yes | “Type it again” | Must match | “Passwords do not match.” |
+| Grade | dropdown | Yes | “Choose your grade” | 8, 9, 10, 11 or 12 | “Choose your grade.” |
+| Age group | dropdown | Yes | “Choose your age group” | “13 to 17”, “18 or older”, “Under 13” | “You must be 13 or older to use Smarter Buddy.” (for “Under 13”) |
+| Guardian’s full name | text | Yes, only if “13 to 17” | “Your guardian’s full name” | 1–60 characters | “Enter your guardian’s full name.” |
+| Guardian’s email | email | Yes, only if “13 to 17” | “guardian@example.com” | Valid; different from my email | “Enter a valid email address for your guardian.” or “Use your guardian’s email, not your own.” |
+| Privacy checkbox (unticked) | checkbox | Yes | n/a | Label: “I have read the Privacy Notice and agree to the processing of my personal information as described in it.” | “Tick the box to continue.” |
 
-“Enter a name 1–40 characters
-
-| Name | text | Yes | “Your first name” | of 1 to 40 (BR3) characters.” |
-| --- | --- | --- | --- | --- |
-
-“Enter a valid
-
-| Email | email | Yes | “name@example.com” | Valid email email address.” |
-| --- | --- | --- | --- | --- |
-
-“At least 8 8+ characters,  characters,
-
-| Password  password Yes | “At least 8 characters” |
-| --- | --- |
-
-1 number       including a
-
-number.”
-
-| Confirm | “Passwords do |
-| --- | --- |
-| password Yes | “Type it again” | Must match |
-| password | not match.” |
-| 8, 9, 10, 11 or | “Choose your |
-| Grade | dropdown Yes | “Choose your grade” |
-
-12              grade.”
-
-| Field label Type | Required? Placeholder | Rules | Error message |
-| --- | --- | --- | --- |
-
-“You must be “13 to 17”, “18  13 or older to
-
-| Age group  dropdown Yes | “Choose your age group”  or older”, | use Smarter |
-| --- | --- | --- |
-| “Under 13” | Buddy.” (for “Under 13”) |
-
-“Enter your
-
-| Guardian’s | Yes, only if “Your guardian’s full |
-| --- | --- |
-| text | 1–60 characters guardian’s full |
-| full name | “13 to 17” name” name.” |
-
-“Enter a valid email address for your
-
-| Guardian’s | Yes, only if | Valid; different  guardian.” or |
-| --- | --- | --- |
-| email | “guardian@example.com” |
-| email | “13 to 17” | from my email  “Use your guardian’s email, not your own.” |
-
-Label: “I have read the Privacy Notice and
-
-| Privacy | checkbox | agree to the | “Tick the box to |
-| --- | --- | --- | --- |
-| Yes | n/a |
-| checkbox  (unticked) | processing of | continue.” my personal information as described in it.” |
-| • | Buttons: “Create account” (greyed out until valid) → creates the account, sends emails (4.5) → S3 with the banner “Check your email and tap the link to verify your account.” “Log in” → S3. “Privacy Notice” (in the checkbox label) → M5. |
-| • | States: Normal. Empty: not needed because it is a form. Loading: button shows “Creating…” and is disabled. Error: “This email already has an account. Log in instead?” with a “Log in” link; or “Something went wrong. Try again.” Offline: shared banner. Success: moves to S3. |
+Buttons: “Create account” (greyed out until valid) → creates the account, sends emails (4.5) → S3 with the banner “Check your email and tap the link to verify your account.” “Log in” → S3. “Privacy Notice” (in the checkbox label) → M5. |
+•  States: Normal. Empty: not needed because it is a form. Loading: button shows “Creating…” and is disabled. Error: “This email already has an account. Log in instead?” with a “Log in” link; or “Something went wrong. Try again.” Offline: shared banner. Success: moves to S3.
 
 •  Sample content: Name “Naledi K.”; email naledi.k@example.com; Grade 10; Age group “13 to 17”; guardian “Lerato Khumalo”, lerato.khumalo@example.com.
 
@@ -958,14 +846,12 @@ S3 Log In
 
 •  Purpose: Log in. Who: Logged out. From / to: S1, S2, S4 → S3 → S6, S4, S2.
 
-| • | Layout: 1. Public header. 2. Banner area (verify-email, password-changed or session- expired). 3. Heading “Log in”. 4. Email field (“name@example.com”). 5. Password field. |
-| --- | --- |
+•  Layout: 1. Public header. 2. Banner area (verify-email, password-changed or session- expired). 3. Heading “Log in”. 4. Email field (“name@example.com”). 5. Password field.
 
 6. Primary button “Log in”. 7. Link “Forgot password?”. 8. Link “Create account”.
 
-| • | Buttons: “Log in” → S6. “Forgot password?” → S4. “Create account” → S2. “Resend email” (shown only after the unverified error) resends the verification email. |
-| --- | --- |
-| • | States: Normal. Empty: not needed because it is a form. Loading: “Logging in…”. Error: wrong details “We could not sign you in. Check your details and try again.”; unverified “Please verify your email first.”; locked “Too many attempts. Try again in 15 minutes.” Offline: shared banner. Success: S6. Banners: “Check your email and tap the link to verify your account.”; “Your password has been changed. Log in with your new password.”; “Your session has expired. Please sign in again.” |
+•  Buttons: “Log in” → S6. “Forgot password?” → S4. “Create account” → S2. “Resend email” (shown only after the unverified error) resends the verification email.
+•  States: Normal. Empty: not needed because it is a form. Loading: “Logging in…”. Error: wrong details “We could not sign you in. Check your details and try again.”; unverified “Please verify your email first.”; locked “Too many attempts. Try again in 15 minutes.” Offline: shared banner. Success: S6. Banners: “Check your email and tap the link to verify your account.”; “Your password has been changed. Log in with your new password.”; “Your session has expired. Please sign in again.”
 
 •  Sample content: naledi.k@example.com (password in the seed README only).
 
@@ -977,8 +863,7 @@ S4 Forgot and Reset Password
 
 •  Mode B (from email link, valid 1 hour): 1. Heading “Choose a new password”. 2. Fields “New password” and “Confirm new password” (same rules and errors as S2). 3. Primary button “Save password” → S3 with the banner “Your password has been changed. Log in with your new password.”
 
-| • | States: Normal as above. Empty: not needed because it is a form. Loading: button shows “Sending…” or “Saving…”. Error: expired link “This link has expired. Request a new one.” with a “Request new link” button (opens Mode A); other errors “Something went wrong. Try again.” Offline: shared banner. Success: as above. |
-| --- | --- |
+•  States: Normal as above. Empty: not needed because it is a form. Loading: button shows “Sending…” or “Saving…”. Error: expired link “This link has expired. Request a new one.” with a “Request new link” button (opens Mode A); other errors “Something went wrong. Try again.” Offline: shared banner. Success: as above.
 
 •  Sample content: Email naledi.k@example.com.
 
@@ -986,15 +871,13 @@ S5 Guardian Consent
 
 •  Purpose: The guardian gives or declines consent. Who: Anyone with a valid link (no account). From / to: guardian’s email → S5 → M5.
 
-| • | Layout: 1. Public header. 2. Heading “Guardian consent”. 3. Text “[Display name] has asked to use Smarter Buddy.” 4. Text “Smarter Buddy is a free learning app for Grades 8– |
-| --- | --- |
+•  Layout: 1. Public header. 2. Heading “Guardian consent”. 3. Text “[Display name] has asked to use Smarter Buddy.” 4. Text “Smarter Buddy is a free learning app for Grades 8–
 
 12. We store your child’s email, name, grade, quiz results, lesson progress and goals. We
 
 never show ads or sell information.” 5. Link “Read the Privacy Notice” → M5. 6. Checkbox (unticked): “I am the parent or legal guardian of this learner and I consent to the processing of their personal information as described in the Privacy Notice.” 7. Primary button “Give consent” (greyed out until ticked). 8. Secondary button “Decline”.
 
-| • | States: Normal. Empty: not needed because the page is opened with a link. Loading: grey placeholders while the link is checked. Error: invalid, expired or used link “This link has expired or has already been used. Ask the learner to send a new request.” Offline: shared banner. Success: “Thank you. Consent has been recorded.” or “You have declined. The learner will not be able to use Smarter Buddy.” |
-| --- | --- |
+•  States: Normal. Empty: not needed because the page is opened with a link. Loading: grey placeholders while the link is checked. Error: invalid, expired or used link “This link has expired or has already been used. Ask the learner to send a new request.” Offline: shared banner. Success: “Thank you. Consent has been recorded.” or “You have declined. The learner will not be able to use Smarter Buddy.”
 
 •  Sample content: “Naledi K. has asked to use Smarter Buddy.” Guardian Lerato Khumalo.
 
@@ -1004,8 +887,7 @@ S6 Dashboard
 
 •  Layout (consent Approved or Not needed): 1. App header with account icon. 2. Greeting “Hello, [display name]!”. 3. “Up next” card (BR6): lesson title, topic, button “Continue learning” → S9. If none: “Your learning journey starts here. Pick a topic below and take your first quiz.” 4. Section “Your topics”: Topic cards for the learner’s grade. 5. Section “Your goals”: up to 2 active Goal cards and link “See all goals” → S10. 6. Section “Explore careers”: card with button “Explore careers” → S11. 7. Tab bar (Home active).
 
-| • | Topic card: subject, topic title, topic level badge or “Not started”, button “Start quiz” (or “Retake quiz” if taken). |
-| --- | --- |
+•  Topic card: subject, topic title, topic level badge or “Not started”, button “Start quiz” (or “Retake quiz” if taken).
 
 •  Goal card: title, “Target: 80% by 30 Nov 2026”, “Now: 70%”.
 
@@ -1017,8 +899,7 @@ o  Declined: heading “Your guardian declined consent”, text “You cannot us
 
 o  Expired: heading “The consent link has expired”, text “Ask your guardian to use the new link we send.”, button “Send a new request” (→ M3).
 
-| • | States: Normal as above. Empty (no topics for the grade): “No quizzes for your grade yet. Check back later.” Empty goals: “You have no goals yet.” with “Create goal” → S10. Loading: grey placeholders for the Up next card, 2 topic cards and 1 goal card. Error: “We could not load your dashboard. Try again.” with “Try again”. Offline: shared banner; “Start quiz” still opens S7 only if the questions are already loaded, otherwise it is disabled. Success: toasts “Consent email sent.” and “Consent request sent.” |
-| --- | --- |
+•  States: Normal as above. Empty (no topics for the grade): “No quizzes for your grade yet. Check back later.” Empty goals: “You have no goals yet.” with “Create goal” → S10. Loading: grey placeholders for the Up next card, 2 topic cards and 1 goal card. Error: “We could not load your dashboard. Try again.” with “Try again”. Offline: shared banner; “Start quiz” still opens S7 only if the questions are already loaded, otherwise it is disabled. Success: toasts “Consent email sent.” and “Consent request sent.”
 
 •  Sample content:
 
@@ -1030,10 +911,9 @@ S7 Quiz
 
 •  Purpose: Answer 10 questions on one topic. Who: Learner with consent Approved or Not needed. From / to: S6, S8, S9 → S7 → S8, M4.
 
-| • | Layout: 1. Quiz header: back arrow (opens M4) and the title “[Subject] · [Topic]”. 2. “Question 3 of 10” with a progress bar. 3. Question text. 4. Four answer options (radio buttons, one selectable). 5. Buttons “Previous” (hidden on question 1) and “Next” (on question 10 it becomes the primary button “Submit quiz”). |
-| --- | --- |
-| • | Rules: The learner can move back and forth. Answers are kept while the page is open and lost if the learner leaves (M4) or closes the page. The question order is random (BR4). |
-| • | States: Normal. Empty: topic without 10 questions: “This quiz is not available yet. Choose another topic.” with “Back to topics” → S6. Loading: grey placeholder for the question and 4 options. Error: loading fails “We could not load this quiz. Try again.”; submit fails “We could not submit your quiz. Try again.” with “Try again” (answers kept). Unanswered: “Please answer the remaining questions before submitting.” and the unanswered question numbers as tappable links. Limit: “You have reached today’s quiz limit. Try again tomorrow.” Offline: shared banner; “Submit quiz” disabled; answers kept. Success: S8 with the toast “Quiz complete. Here is what you can work on next.” |
+•  Layout: 1. Quiz header: back arrow (opens M4) and the title “[Subject] · [Topic]”. 2. “Question 3 of 10” with a progress bar. 3. Question text. 4. Four answer options (radio buttons, one selectable). 5. Buttons “Previous” (hidden on question 1) and “Next” (on question 10 it becomes the primary button “Submit quiz”).
+•  Rules: The learner can move back and forth. Answers are kept while the page is open and lost if the learner leaves (M4) or closes the page. The question order is random (BR4).
+•  States: Normal. Empty: topic without 10 questions: “This quiz is not available yet. Choose another topic.” with “Back to topics” → S6. Loading: grey placeholder for the question and 4 options. Error: loading fails “We could not load this quiz. Try again.”; submit fails “We could not submit your quiz. Try again.” with “Try again” (answers kept). Unanswered: “Please answer the remaining questions before submitting.” and the unanswered question numbers as tappable links. Limit: “You have reached today’s quiz limit. Try again tomorrow.” Offline: shared banner; “Submit quiz” disabled; answers kept. Success: S8 with the toast “Quiz complete. Here is what you can work on next.”
 
 •  Sample content: “Mathematics · Solving linear equations”. Question 3 of 10: “Solve 2x +
 
@@ -1043,9 +923,8 @@ S8 Quiz Results
 
 •  Purpose: Explain the result and the next step. Who: Learner (after submitting). From / to: S7 → S8 → S9, S6, S10.
 
-| • | Layout: 1. App header. 2. Heading “Your results”. 3. “[Subject] · [Topic]”. 4. Score “50%” and “5 out of 10 correct”. 5. Topic level badge (icon and text). 6. One sentence by level: Needs practice “This topic needs more practice. A short lesson can help.”; Developing “You are getting there. A short lesson can help you improve.”; Strong “Great work! You know this topic well.” 7. “Previous score: 50%” (only if there is one). 8. Lesson card (title, topic) if BR6 applies, with primary button “Start lesson” → S9. If Strong: primary button “Choose another topic” → S6. If no lesson: “We do not have a lesson for this topic yet. Try another topic.” and “Choose another topic”. 9. Link “View progress” → S10. 10. Tab bar. |
-| --- | --- |
-| • | States: Normal as above. Empty: not needed because the screen opens only after a submitted quiz; an invalid link shows “We could not find these results.” with “Back to home”. Loading: grey placeholders for the score and the card. Error: “We could not load your results. Try again.” Offline: shared banner. Success: toast “Quiz complete. Here is what you can work on next.” |
+•  Layout: 1. App header. 2. Heading “Your results”. 3. “[Subject] · [Topic]”. 4. Score “50%” and “5 out of 10 correct”. 5. Topic level badge (icon and text). 6. One sentence by level: Needs practice “This topic needs more practice. A short lesson can help.”; Developing “You are getting there. A short lesson can help you improve.”; Strong “Great work! You know this topic well.” 7. “Previous score: 50%” (only if there is one). 8. Lesson card (title, topic) if BR6 applies, with primary button “Start lesson” → S9. If Strong: primary button “Choose another topic” → S6. If no lesson: “We do not have a lesson for this topic yet. Try another topic.” and “Choose another topic”. 9. Link “View progress” → S10. 10. Tab bar.
+•  States: Normal as above. Empty: not needed because the screen opens only after a submitted quiz; an invalid link shows “We could not find these results.” with “Back to home”. Loading: grey placeholders for the score and the card. Error: “We could not load your results. Try again.” Offline: shared banner. Success: toast “Quiz complete. Here is what you can work on next.”
 
 •  Sample content: 5 out of 10, 50%, “Needs practice”; lesson card “Understanding linear equations”.
 
@@ -1053,9 +932,8 @@ S9 Lesson
 
 •  Purpose: Teach one topic. Who: Learner. From / to: S6, S8 → S9 → S7, S6.
 
-| • | Layout: 1. App header with a back arrow. 2. “[Subject] · [Topic]” and the lesson title. 3. Section “What to know” (readable paragraphs). 4. Section “Worked example”. 5. Section “Try it yourself”: a practice question and a button “Show answer” that reveals the answer (not scored). 6. Primary button “Mark as complete”. After completing, it changes to a disabled “Completed” and a primary button “Retake quiz” → S7 appears. 7. Link “Back to home” → S6. 8. Tab bar. |
-| --- | --- |
-| • | States: Normal. Empty: not needed because a lesson always has content. Loading: grey placeholders for the title and 3 paragraphs. Error: “We could not save your lesson progress. Try again.”; lesson unavailable “This lesson is not available.” with “Back to |
+•  Layout: 1. App header with a back arrow. 2. “[Subject] · [Topic]” and the lesson title. 3. Section “What to know” (readable paragraphs). 4. Section “Worked example”. 5. Section “Try it yourself”: a practice question and a button “Show answer” that reveals the answer (not scored). 6. Primary button “Mark as complete”. After completing, it changes to a disabled “Completed” and a primary button “Retake quiz” → S7 appears. 7. Link “Back to home” → S6. 8. Tab bar.
+•  States: Normal. Empty: not needed because a lesson always has content. Loading: grey placeholders for the title and 3 paragraphs. Error: “We could not save your lesson progress. Try again.”; lesson unavailable “This lesson is not available.” with “Back to
 
 home”. Offline: shared banner; “Mark as complete” disabled. Success: toast “Lesson completed. Take the quiz again to see how much you have improved.”
 
@@ -1069,45 +947,21 @@ S10 Progress and Goals
 
 •  Purpose: See improvement and manage goals. Who: Learner. From / to: tab, S6, S8, S12 → S10 → S6.
 
-| • | Layout: 1. App header. 2. Heading “Your progress”. 3. Section “Topic results”: a Result card per topic (subject, topic, latest score, level badge, “Previous: 50%”). 4. Section “Completed lessons”: lesson title and date. 5. Section “Your goals”: Goal cards and button “Create goal” that opens the goal form below the list. 6. Tab bar (Progress active). |
-| --- | --- |
+•  Layout: 1. App header. 2. Heading “Your progress”. 3. Section “Topic results”: a Result card per topic (subject, topic, latest score, level badge, “Previous: 50%”). 4. Section “Completed lessons”: lesson title and date. 5. Section “Your goals”: Goal cards and button “Create goal” that opens the goal form below the list. 6. Tab bar (Progress active).
 
 •  Goal card: title; topic; “Target: 80% by 30 Nov 2026”; “Now: 70%”; status “Active” or “Completed” (icon and text); “Career: [title]” if linked; “Date passed” if the date has passed; link “Cancel goal” on active goals. Cancelled goals are hidden.
 
 •  Goal form fields:
 
-Field
+| Field label | Type | Required? | Placeholder | Rules | Error message |
+| --- | --- | --- | --- | --- | --- |
+| Goal title | text | Yes | “e.g. Reach 80% in linear equations” | 1–100 characters | “Enter a title of 1 to 100 characters.” |
+| Topic | dropdown | Yes | “Choose a topic” | Topics for my grade | “Choose a topic.” |
+| Target score | dropdown | Yes | “Choose a target score” | 10, 20 … 100; above my latest score | “Choose a target above your latest score of 70%.” |
+| Target date | date | Yes | “Choose a date” | Today to 365 days ahead | “Choose today’s date or a later date.” or “Choose a date within the next year.” |
 
-| Type | Required? Placeholder | Rules | Error message label |
-| --- | --- | --- | --- |
-
-“e.g. Reach 80%
-
-| Goal | 1–100 | “Enter a title of 1 to 100 |
-| --- | --- | --- |
-| text | Yes | in linear |
-| title | characters | characters.” equations” |
-
-Topics for my
-
-| Topic  dropdown Yes | “Choose a topic” | “Choose a topic.” grade |
-| --- | --- | --- |
-
-10, 20 … 100;
-
-| Target | “Choose a target | “Choose a target above |
-| --- | --- | --- |
-| dropdown Yes | above my latest |
-| score | score” | your latest score of 70%.” score |
-
-“Choose today’s date or a
-
-| Target | Today to 365 |
-| --- | --- |
-| date | Yes | “Choose a date” | later date.” or “Choose a |
-| date | days ahead date within the next year.” |
-| • | Buttons: “Save goal” saves and closes the form. “Cancel” closes the form. “Cancel goal” sets the goal to Cancelled. The form opens prefilled when coming from S12 (title “Prepare for [career]”). |
-| • | States: Normal. Empty: results “Complete your first quiz to see your progress.” with “Go to topics” → S6; goals “You have no goals yet. Create your first goal.” Loading: grey placeholders. Error: “We could not load your progress. Try again.”; goal save fails “We could not save your goal. Try again.” (values kept); limit “You can have up to 5 active goals. Cancel or complete one first.” Offline: shared banner; “Save goal” disabled. Success: “Your goal has been saved.” and “Goal cancelled.” |
+Buttons: “Save goal” saves and closes the form. “Cancel” closes the form. “Cancel goal” sets the goal to Cancelled. The form opens prefilled when coming from S12 (title “Prepare for [career]”). |
+•  States: Normal. Empty: results “Complete your first quiz to see your progress.” with “Go to topics” → S6; goals “You have no goals yet. Create your first goal.” Loading: grey placeholders. Error: “We could not load your progress. Try again.”; goal save fails “We could not save your goal. Try again.” (values kept); limit “You can have up to 5 active goals. Cancel or complete one first.” Offline: shared banner; “Save goal” disabled. Success: “Your goal has been saved.” and “Goal cancelled.”
 
 •  Sample content: Maths: Latest 70%, Developing, Previous 50%. Life Sciences: Latest 80%, Strong. Completed lesson “Understanding linear equations — 14 Oct 2026”. Goal “Reach 80% in linear equations — Target: 80% by 30 Nov 2026 — Now: 70%”.
 
@@ -1115,9 +969,8 @@ S11 Career Explorer
 
 •  Purpose: Discover careers. Who: Learner. From / to: tab, S6 → S11 → S12.
 
-| • | Layout: 1. App header. 2. Heading “Explore careers”. 3. Search field with placeholder “Search careers or interests” (filters by title or related field as the learner types). 4. Career cards: title, related field, 2-line description, link “Learn more” → S12. 5. Tab bar (Careers active). |
-| --- | --- |
-| • | States: Normal. Empty: search “No careers found. Try another search.”; no careers at all “There are no careers to show yet. Check back later.” Loading: 3 grey placeholder cards. Error: “We could not load careers. Try again.” Offline: shared banner. Success: not needed because nothing is saved here. |
+•  Layout: 1. App header. 2. Heading “Explore careers”. 3. Search field with placeholder “Search careers or interests” (filters by title or related field as the learner types). 4. Career cards: title, related field, 2-line description, link “Learn more” → S12. 5. Tab bar (Careers active).
+•  States: Normal. Empty: search “No careers found. Try another search.”; no careers at all “There are no careers to show yet. Check back later.” Loading: 3 grey placeholder cards. Error: “We could not load careers. Try again.” Offline: shared banner. Success: not needed because nothing is saved here.
 
 •  Sample content: “Software Developer — Technology — Designs and builds computer programs and apps.”; “Registered Nurse — Health — Cares for patients in hospitals and clinics.”; “Civil Engineer — Engineering — Plans and builds roads, bridges and water systems.”
 
@@ -1125,149 +978,74 @@ S12 Career Details
 
 •  Purpose: Explain one career and its study routes. Who: Learner. From / to: S11 → S12 → S10, S11.
 
-| • | Layout: 1. App header with back arrow. 2. Career title and related field. 3. Description. |
-| --- | --- |
+•  Layout: 1. App header with back arrow. 2. Career title and related field. 3. Description.
 
 4. “What you would do”. 5. “School subjects that help”. 6. “Typical qualifications and
 
 study routes”. 7. “Other routes” (shown only if filled in). 8. “Source: [link]” and “Last verified: 20 Oct 2026”. 9. Guidance text “Requirements vary between institutions. Smarter Buddy cannot promise admission or a job.” 10. Warning (BR10) if not recently verified. 11. Primary button “Create goal” → S10. 12. Tab bar (Careers active).
 
-| • | States: Normal. Empty: not needed because a published career always has content. Loading: grey placeholders. Error: “We could not load this career. Try again.”; removed career “This career is no longer available.” with “Back to careers”. Offline: shared banner. Success: not needed because nothing is saved here. |
-| --- | --- |
+•  States: Normal. Empty: not needed because a published career always has content. Loading: grey placeholders. Error: “We could not load this career. Try again.”; removed career “This career is no longer available.” with “Back to careers”. Offline: shared banner. Success: not needed because nothing is saved here.
 
 •  Sample content: Software Developer. Subjects “Mathematics; Information Technology (where offered)”. Study routes “A relevant certificate, diploma or degree. Requirements depend on the institution.” Source: the institution’s published admission requirements page. Last verified “20 Oct 2026”.
 
 M1 Account Menu (bottom sheet on phones, small pop-up on desktop)
 
-| • | Layout: 1. Name and email (e.g. “Naledi K.”, “naledi.k@example.com”). 2. Dropdown “Grade” and button “Save grade” (greyed out until changed). 3. Link “Privacy Notice” → M5. 4. Button “Log out” → S1. 5. Danger text button “Delete account” → M2. 6. “Close” icon. |
-| --- | --- |
-| • | States: Normal. Empty, Loading: not needed because the data is already loaded. Error: “We could not save your changes. Check your connection and try again.” Offline: shared banner; “Save grade” disabled. Success: toast “Grade updated.” |
+•  Layout: 1. Name and email (e.g. “Naledi K.”, “naledi.k@example.com”). 2. Dropdown “Grade” and button “Save grade” (greyed out until changed). 3. Link “Privacy Notice” → M5. 4. Button “Log out” → S1. 5. Danger text button “Delete account” → M2. 6. “Close” icon.
+•  States: Normal. Empty, Loading: not needed because the data is already loaded. Error: “We could not save your changes. Check your connection and try again.” Offline: shared banner; “Save grade” disabled. Success: toast “Grade updated.”
 
 •  Sample content: “Naledi K.”, naledi.k@example.com, Grade 10.
 
 M2 Delete Account
 
-| • | Text: Heading “Delete your account?” Body “Your profile, guardian consent record, quiz results, lesson progress and goals will be deleted immediately and permanently. This cannot be undone.” Buttons: secondary “Keep account”, danger “Delete account”. |
-| --- | --- |
-| • | States: Normal. Empty: not needed. Loading: button shows “Deleting…”. Error: “We could not delete your account. Try again.” Offline: “You are offline. Check your connection and try again.” Success: S1 with the toast “Your account has been deleted.” |
+•  Text: Heading “Delete your account?” Body “Your profile, guardian consent record, quiz results, lesson progress and goals will be deleted immediately and permanently. This cannot be undone.” Buttons: secondary “Keep account”, danger “Delete account”.
+•  States: Normal. Empty: not needed. Loading: button shows “Deleting…”. Error: “We could not delete your account. Try again.” Offline: “You are offline. Check your connection and try again.” Success: S1 with the toast “Your account has been deleted.”
 
 •  Sample content: Not needed because the text is fixed.
 
 M3 Guardian Details
 
-| • | Text: Heading “Guardian details”, text “We will email this guardian a link to give consent.” Fields “Guardian’s full name” and “Guardian’s email” (same rules as S2, prefilled). Buttons: primary “Send request”, secondary “Cancel”. |
-| --- | --- |
-| • | States: Normal. Empty: not needed because fields are prefilled. Loading: “Sending…”. Error: “You can send 3 consent emails per day. Try again tomorrow.”; “Something went wrong. Try again.” Offline: shared banner. Success: closes with the toast “Consent request sent.” |
+•  Text: Heading “Guardian details”, text “We will email this guardian a link to give consent.” Fields “Guardian’s full name” and “Guardian’s email” (same rules as S2, prefilled). Buttons: primary “Send request”, secondary “Cancel”.
+•  States: Normal. Empty: not needed because fields are prefilled. Loading: “Sending…”. Error: “You can send 3 consent emails per day. Try again tomorrow.”; “Something went wrong. Try again.” Offline: shared banner. Success: closes with the toast “Consent request sent.”
 
 •  Sample content: Lerato Khumalo, lerato.khumalo@example.com.
 
 M4 Leave Quiz
 
-| • | Text: “Leave this quiz? Your answers will not be saved.” Buttons: primary “Stay”, secondary “Leave”. |
-| --- | --- |
-| • | States: Normal only. Empty, Loading, Error, Offline, Success: not needed because it saves nothing. “Leave” opens S6. |
+•  Text: “Leave this quiz? Your answers will not be saved.” Buttons: primary “Stay”, secondary “Leave”.
+•  States: Normal only. Empty, Loading, Error, Offline, Success: not needed because it saves nothing. “Leave” opens S6.
 
 •  Sample content: Not needed because the text is fixed.
 
 M5 Privacy Notice (scrollable pop-up)
 
-| • | Layout: Heading “Privacy Notice”. Sections: “What we collect” (email, name, grade, age group, guardian name and email, consent record, quiz results, lesson progress, goals, sign-in times); “Why we collect it” (to run your account, show your progress and ask your guardian for consent); “Who can see it” (you, and the administrator only for support or deletion requests); “Where it is stored” (Supabase, Europe; emails pass through our email service outside Europe); “How long we keep it” (until you delete your account, or 12 months after your last log-in); “Children” (learners aged 13 to |
-| --- | --- |
+•  Layout: Heading “Privacy Notice”. Sections: “What we collect” (email, name, grade, age group, guardian name and email, consent record, quiz results, lesson progress, goals, sign-in times); “Why we collect it” (to run your account, show your progress and ask your guardian for consent); “Who can see it” (you, and the administrator only for support or deletion requests); “Where it is stored” (Supabase, Europe; emails pass through our email service outside Europe); “How long we keep it” (until you delete your account, or 12 months after your last log-in); “Children” (learners aged 13 to 17 need guardian consent); “How to delete your data” (account menu → “Delete account”, or a guardian can ask the administrator through the contact address below); “No ads, no selling” (we never sell or share your data); “Contact” (the app owner’s email address, shown here before the first learner is invited). Button “Close”.
 
-17. need guardian consent); “How to delete your data” (account menu → “Delete
-
-account”, or a guardian can ask the administrator through the contact address below); “No ads, no selling” (we never sell or share your data); “Contact” (the app owner’s email address, shown here before the first learner is invited). Button “Close”.
-
-| • | States: Normal only. Empty, Loading, Error, Offline, Success: not needed because the text is stored in the app. |
-| --- | --- |
+•  States: Normal only. Empty, Loading, Error, Offline, Success: not needed because the text is stored in the app.
 
 •  Sample content: Not needed because the text is fixed.
 
 ### 8.3 Shared components
 
-| Component  Used on  What it contains | How it behaves |
-| --- | --- |
-
-Wordmark “Smarter
-
-| Public header S1–S5 | No buttons Buddy” |
-| --- | --- |
-
-Wordmark on the left;
-
-| S6, S8– | account icon (label | Icon opens M1. S9 and S12 add a back App header |
-| --- | --- | --- |
-| S12 | “Account menu”) on the | arrow right |
-
-Back arrow, “[Subject] ·
-
-| Quiz header  S7 | Back arrow opens M4 [Topic]” |
-| --- | --- |
-
-Active tab filled, in primary colour, label
-
-| S6, S8– | 3 tabs with icon and label:  bold. On desktop it becomes a top Tab bar |
-| --- | --- |
-| S12 | Home, Progress, Careers | menu. Hidden while consent is not approved |
-
-Primary
-
-| All | Label | Primary colour, white text, 44 px high button |
-| --- | --- | --- |
-
-Secondary
-
-| All | Label | White, 1 px primary border, primary text button |
-| --- | --- | --- |
-| Danger button M2 | Label | Error colour background, white text |
-
-Normal, focused (2 px focus ring), error S2, S3, S4, Label above, input, helper
-
-| Text field | (red border and message, never colour |
-| --- | --- |
-| S10, M3 | or error text below alone) |
-
-Subject, topic title, level
-
-| Topic card | S6 | Whole card tappable badge, button |
-| --- | --- | --- |
-
-Topic, latest score, level
-
-| Result card | S10 | Not tappable badge, previous score |
-| --- | --- | --- |
-
-Title, topic, target and date,
-
-| Goal card | S6, S10 | As described in S10 status, “Cancel goal” |
-| --- | --- | --- |
-
-Title, field, description,
-
-| Career card | S11 | Whole card tappable “Learn more” |
-| --- | --- | --- |
-| Component  Used on  What it contains | How it behaves |
-
-Icon and text: “Needs S6, S8,
-
-| Level badge | practice”, “Developing” or | Text always shown, never colour alone S10 “Strong” |
-| --- | --- | --- |
-
-All app
-
-| Toast | One line of text | Disappears after 3 seconds screens |
-| --- | --- | --- |
-
-Stays until the learner leaves the
-
-| Banner | S3 | Info text screen |
-| --- | --- | --- |
-| Empty-state | S6, S10, | Line illustration, message, Tells the learner what to do next |
-| block | S11 | optional button |
-| Loading | All app | Grey shapes matching the Shown until content loads |
-| placeholder | screens | content |
-| All | “You are offline. Check your Grey bar below the header; save Offline banner |
-| screens | connection and try again.”  actions disabled |
+| Component | Used on | What it contains | How it behaves |
+| --- | --- | --- | --- |
+| Public header | S1–S5 | Wordmark “Smarter Buddy” | No buttons |
+| App header | S6, S8–S12 | Wordmark on the left; account icon (label “Account menu”) on the right | Icon opens M1. S9 and S12 add a back arrow |
+| Quiz header | S7 | Back arrow, “[Subject] · [Topic]” | Back arrow opens M4 |
+| Tab bar | S6, S8–S12 | 3 tabs with icon and label: Home, Progress, Careers | Active tab filled, in primary colour, label bold. On desktop it becomes a top menu. Hidden while consent is not approved |
+| Primary button | All | Label | Primary colour, white text, 44 px high |
+| Secondary button | All | Label | White, 1 px primary border, primary text |
+| Danger button | M2 | Label | Error colour background, white text |
+| Text field | S2, S3, S4, S10, M3 | Label above, input, helper or error text below | Normal, focused (2 px focus ring), error (red border and message, never colour alone) |
+| Topic card | S6 | Subject, topic title, level badge, button | Whole card tappable |
+| Result card | S10 | Topic, latest score, level badge, previous score | Not tappable |
+| Goal card | S6, S10 | Title, topic, target and date, status, “Cancel goal” | As described in S10 |
+| Career card | S11 | Title, field, description, “Learn more” | Whole card tappable |
+| Level badge | S6, S8, S10 | Icon and text: “Needs practice”, “Developing” or “Strong” | Text always shown, never colour alone |
+| Toast | All app screens | One line of text | Disappears after 3 seconds |
+| Banner | S3 | Info text | Stays until the learner leaves the screen |
+| Empty-state block | S6, S10, S11 | Line illustration, message, optional button | Tells the learner what to do next |
+| Loading placeholder | All app screens | Grey shapes matching the content | Shown until content loads |
+| Offline banner | All screens | “You are offline. Check your connection and try again.” | Grey bar below the header; save actions disabled |
 
 ### 8.4 Sample data set (used on every screen and in the seed data)
 
@@ -1282,30 +1060,11 @@ Stays until the learner leaves the
 
 Learners
 
-| Age | Consent |
-| --- | --- |
-| Name | Grade | Used to test |
-| group | status |
-
-Naledi Khumalo (display name “Naledi K.”,
-
-10    13 to 17 Approved   Main flows
-
-naledi.k@example.com)
-
-| Sipho Dlamini (“Sipho D.”, | Consent- |
-| --- | --- |
-
-11    13 to 17 Pending
-
-| sipho.d@example.com) | waiting state |
-| --- | --- |
-| Thando Mokoena (“Thando M.”, | 18 or | Empty topics |
-
-12           Not needed
-
-| thando.m@example.com) | older | state |
-| --- | --- | --- |
+| Name | Grade | Age group | Consent status | Used to test |
+| --- | --- | --- | --- | --- |
+| Naledi Khumalo (display name “Naledi K.”, naledi.k@example.com) | 10 | 13 to 17 | Approved | Main flows |
+| Sipho Dlamini (“Sipho D.”, sipho.d@example.com) | 11 | 13 to 17 | Pending | Consent-waiting state |
+| Thando Mokoena (“Thando M.”, thando.m@example.com) | 12 | 18 or older | Not needed | Empty topics state |
 
 Guardian: Lerato Khumalo, lerato.khumalo@example.com (Naledi’s guardian).
 
@@ -1329,52 +1088,28 @@ This version uses its own simple colours and wordmark.
 
 | Item | Choice |
 | --- | --- |
-
-Look and feel (3 Welcoming, calm, focused words)
-
+| Look and feel (3 words) | Welcoming, calm, focused |
 | Primary colour | Sage green #526849 (white text on it: about 6.1:1) |
-| --- | --- |
-| Secondary / accent | Muted gold #B8805F, for decoration only (icons, highlights), never for |
-| colour | text on white. Dark text #20251F on gold is allowed (about 6:1) |
+| Secondary / accent colour | Muted gold #B8805F, for decoration only (icons, highlights), never for text on white. Dark text #20251F on gold is allowed (about 6:1) |
 | Background colour | Warm cream #FAF8F2 (cards: white #FFFFFF) |
 | Main text colour | Dark charcoal #20251F (on cream: about 14.7:1) |
-
-Secondary text colour Dark grey #5F665D (on cream: about 5.6:1)
-
-| Error / success / | #B42318 (about 6.6:1 on white) / #246B45 (about 6.4:1 on white) / |
-| --- | --- |
-| warning colours | #8A5A00 for warning text, with the gold accent for the warning icon |
-
-#DADFD5 for cards and dividers. Input borders #6F7A6B (about 4.5:1 on
-
-Border and divider white)
-
+| Secondary text colour | Dark grey #5F665D (on cream: about 5.6:1) |
+| Error / success / warning colours | #B42318 (about 6.6:1 on white) / #246B45 (about 6.4:1 on white) / #8A5A00 for warning text, with the gold accent for the warning icon |
+| Border and divider | #DADFD5 for cards and dividers. Input borders #6F7A6B (about 4.5:1 on white) |
 | Focus ring | 2 px solid #526849 with a 2 px offset |
-| --- | --- |
 | Disabled | Background #DADFD5, text #5F665D |
 | Dark mode | No (v1) |
 | Font | Inter, with a sans-serif fallback |
-
-Page heading 24 px bold; section heading 20 px semibold; body 16 px Text sizes regular; supporting text 14 px regular; button text 16 px semibold
-
+| Text sizes | Page heading 24 px bold; section heading 20 px semibold; body 16 px regular; supporting text 14 px regular; button text 16 px semibold |
 | Spacing unit | 4 px; common gaps 8, 12, 16 and 24 px |
-| --- | --- |
 | Screen side margin | 16 px on phones |
 | Corner radius | Cards 12 px; buttons and inputs 10 px |
 | Shadows | None; borders are used instead |
 | Button height | 44 px minimum |
 | Icon set | Lucide, outline style |
-
-Wordmark “Smarter Buddy” in Inter bold, primary colour. No mascot in Logo v1
-
-| Item | Choice |
-| --- | --- |
-| Images and | No photos. Empty states use simple line illustrations in the primary |
-| illustrations | colour. No avatars |
-
-Khan Academy (clear lessons and visible progress); Duolingo Reference apps (encouraging tone and progress feedback without looking childish)
-
-The accent colour is bronze rose-gold `#B8805F`, replacing `#B8805F`; badge, toast, offline and hover tokens follow Section 7.1 of the implementation plan.
+| Logo | Wordmark “Smarter Buddy” in Inter bold, primary colour. No mascot in v1 |
+| Images and illustrations | No photos. Empty states use simple line illustrations in the primary colour. No avatars |
+| Reference apps | Khan Academy (clear lessons and visible progress); Duolingo (encouraging tone and progress feedback without looking childish) |
 
 ### 9.2 Tone of voice
 
@@ -1420,287 +1155,140 @@ Email addresses and passwords are held only by Supabase Auth.
 
 Learner: one person with an account.
 
-If linked
-
-| Field | Type | Required? Default | Unique? Rules deleted |
-| --- | --- | --- | --- |
-
-Same as the Delete
-
-| id | ID | Yes | Auto | Yes | login account this too ID |
-| --- | --- | --- | --- | --- | --- |
-
-1–40
-
-| display_name  Text (40) | Yes | none | No | characters | n/a (BR3) |
-| --- | --- | --- | --- | --- | --- |
-| grade | Whole number | Yes | none | No | 8 to 12 (BR1)  n/a |
-
-“Under 13” Choice (13 to 17,
-
-| age_group | Yes | none | No | cannot sign | n/a |
-| --- | --- | --- | --- | --- | --- |
-
-18. or older)
-
-up
-
-Choice (Not Pending (13 needed, Pending, to 17) or Not
-
-| consent_status Approved, | Yes | No | BR2 | n/a needed (18 or Declined, older) Expired) |
-| --- | --- | --- | --- | --- |
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | ID | Yes | Auto | Yes | Same as the login account ID | Delete this too |
+| display_name | Text (40) | Yes | none | No | 1–40 characters (BR3) | n/a |
+| grade | Whole number | Yes | none | No | 8 to 12 (BR1) | n/a |
+| age_group | Choice (13 to 17, 18 or older) | Yes | none | No | “Under 13” cannot sign up | n/a |
+| consent_status | Choice (Not needed, Pending, Approved, Declined, Expired) | Yes | Pending (13 to 17) or Not needed (18 or older) | No | BR2 | n/a |
 | created_at | Date-time | Yes | Now | No | none | n/a |
-
-Updated when the
-
-| updated_at | Date-time | Yes | Now | No | n/a grade changes |
-| --- | --- | --- | --- | --- | --- |
+| updated_at | Date-time | Yes | Now | No | Updated when the grade changes | n/a |
 
 ConsentRequest: one email sent to a guardian.
 
-If linked
-
-| Field | Type | Required? Default | Unique? Rules deleted |
-| --- | --- | --- | --- |
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
 | id | ID | Yes | Auto | Yes | none | n/a |
-| Link to | Delete |
-| learner_id | Yes | none | No | none |
-| Learner | this too |
-| guardian_name Text (60)  Yes | none | No | 1–60 characters | n/a |
-
-Different from the
-
-| guardian_email Email | Yes | none | No | n/a learner’s email |
-| --- | --- | --- | --- | --- |
-
-Fingerprint of the one-
-
-| token_hash | Text (64)  Yes | none | Yes | time token; the token | n/a itself is never stored |
-| --- | --- | --- | --- | --- | --- |
-| Date- | created_at + |
-| expires_at | Yes | No | BR2 | n/a |
-| time | 7 days |
-
-If linked
-
-| Field | Type | Required? Default | Unique? Rules deleted |
-| --- | --- | --- | --- |
-| Date- | Set when the guardian |
-| used_at | No | none | No | n/a |
-| time | responds |
-
-Date-
-
-| created_at | Yes | Now | No | none | n/a time |
-| --- | --- | --- | --- | --- | --- |
+| learner_id | Link to Learner | Yes | none | No | none | Delete this too |
+| guardian_name | Text (60) | Yes | none | No | 1–60 characters | n/a |
+| guardian_email | Email | Yes | none | No | Different from the learner’s email | n/a |
+| token_hash | Text (64) | Yes | none | Yes | Fingerprint of the one-time token; the token itself is never stored | n/a |
+| expires_at | Date-time | Yes | created_at + 7 days | No | BR2 | n/a |
+| used_at | Date-time | No | none | No | Set when the guardian responds | n/a |
+| decision | Choice (Approved, Declined) | No | none | No | Added in v0.3 (C8) | n/a |
+| created_at | Date-time | Yes | Now | No | none | n/a |
 
 Topic: one part of a subject for one grade.
 
-If linked
-
-| Field | Type | Required? Default Unique? Rules deleted |
-| --- | --- | --- |
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
 | id | ID | Yes | Auto | Yes | none | n/a |
-
-Choice
-
-| subject | (Mathematics, Life | Yes | none  No | none | n/a Sciences) |
-| --- | --- | --- | --- | --- | --- |
-
-Unique with subject
-
-| title | Text (80) | Yes | none  No | n/a and grade |
-| --- | --- | --- | --- | --- |
-| grade | Whole number | Yes | none  No | 8 to 12 | n/a |
-| description Long text (300) | Yes | none  No | Plain language | n/a |
-
-Yes only when it has
-
-| published  Yes/No | Yes | No | No | exactly 10 questions n/a (BR4) |
-| --- | --- | --- | --- | --- |
-| created_at Date-time | Yes | Now | No | none | n/a |
+| subject | Choice (Mathematics, Life Sciences) | Yes | none | No | none | n/a |
+| title | Text (80) | Yes | none | No | Unique with subject and grade | n/a |
+| grade | Whole number | Yes | none | No | 8 to 12 | n/a |
+| description | Long text (300) | Yes | none | No | Plain language | n/a |
+| published | Yes/No | Yes | No | No | Yes only when it has exactly 10 questions (BR4) | n/a |
+| created_at | Date-time | Yes | Now | No | none | n/a |
 
 A topic with quiz attempts cannot be deleted; unpublish it instead.
 
 Question: one quiz question.
 
-| Field | Type | Required? Default Unique? Rules | If linked deleted |
-| --- | --- | --- | --- |
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
 | id | ID | Yes | Auto | Yes | none | n/a |
-
-Block the delete Link to
-
-| topic_id | Yes | none  No | none | if the topic has Topic attempts |
-| --- | --- | --- | --- | --- |
-
-Long text
-
-| question_text | Yes | none  No | none | n/a (300) |
-| --- | --- | --- | --- | --- |
-
-option_1 to
-
-| Text (150) Yes | none  No | Four options | n/a option_4 |
-| --- | --- | --- | --- |
-| Field | Type | Required? Default Unique? Rules | If linked deleted |
-
-Never sent to the Choice
-
-| correct_option | Yes | none  No | learner before | n/a (1, 2, 3, 4) submitting |
-| --- | --- | --- | --- | --- |
+| topic_id | Link to Topic | Yes | none | No | none | Block the delete if the topic has attempts |
+| question_text | Long text (300) | Yes | none | No | none | n/a |
+| option_1 to option_4 | Text (150) | Yes | none | No | Four options | n/a |
+| correct_option | Choice (1, 2, 3, 4) | Yes | none | No | Never sent to the learner before submitting | n/a |
 
 QuizAttempt: one submitted quiz.
 
-If linked
-
-| Field | Type | Required? Default | Unique? Rules deleted |
-| --- | --- | --- | --- |
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
 | id | ID | Yes | Auto | Yes | none | n/a |
-| Created by | Prevents |
-| submission_id ID | Yes | Yes | n/a |
-| the app | duplicates (BR14) |
-| Link to | Delete this |
-| learner_id | Yes | none | No | none |
-| Learner | too |
-| Link to | Block the |
-| topic_id | Yes | none | No | none |
-| Topic | delete |
-| Whole | 0 to 100 in steps of |
-| score | Yes | none | No | n/a |
-| number | 10 (BR4) |
-
-Whole
-
-| correct_count | Yes | none | No | 0 to 10 | n/a number |
-| --- | --- | --- | --- | --- | --- |
-| created_at | Date-time  Yes | Now | No | none | n/a |
+| submission_id | ID | Yes | Created by the app | Yes | Prevents duplicates (BR14) | n/a |
+| learner_id | Link to Learner | Yes | none | No | none | Delete this too |
+| topic_id | Link to Topic | Yes | none | No | none | Block the delete |
+| score | Whole number | Yes | none | No | 0 to 100 in steps of 10 (BR4) | n/a |
+| correct_count | Whole number | Yes | none | No | 0 to 10 | n/a |
+| created_at | Date-time | Yes | Now | No | none | n/a |
 
 Lesson: study material for one topic.
 
-If linked
-
-| Field | Type | Required? Default Unique? Rules deleted |
-| --- | --- | --- |
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
 | id | ID | Yes | Auto | Yes | none | n/a |
-| Link to | One lesson per | Block the |
-| topic_id | Yes | none | Yes |
-| Topic | topic | delete |
-| title | Text (100) | Yes | none  No | none | n/a |
-| Long text | Approved content |
-| content | Yes | none  No | n/a |
-| (5,000) | only (BR15) |
-
-Long text
-
-| example | Yes | none  No | Worked example | n/a (1,000) |
-| --- | --- | --- | --- | --- |
-| practice_question Text (300) | Yes | none  No | none | n/a |
-| practice_answer  Text (300) | Yes | none  No | none | n/a |
-
-If linked
-
-| Field | Type | Required? Default Unique? Rules deleted |
-| --- | --- | --- |
+| topic_id | Link to Topic | Yes | none | Yes | One lesson per topic | Block the delete |
+| title | Text (100) | Yes | none | No | none | n/a |
+| content | Long text (5,000) | Yes | none | No | Approved content only (BR15) | n/a |
+| example | Long text (1,000) | Yes | none | No | Worked example | n/a |
+| practice_question | Text (300) | Yes | none | No | none | n/a |
+| practice_answer | Text (300) | Yes | none | No | none | n/a |
+| min_study_seconds | Whole number | Yes | 120 | No | 30 to 1800 (C8) | n/a |
 | published | Yes/No | Yes | No | No | none | n/a |
-| updated_at | Date-time  Yes | Now | No | none | n/a |
+| updated_at | Date-time | Yes | Now | No | none | n/a |
 
 LessonCompletion: one learner finishing one lesson.
 
-If linked
-
-| Field | Type | Required? Default Unique? Rules deleted |
-| --- | --- | --- |
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
 | id | ID | Yes | Auto | Yes | none | n/a |
-| Link to | Unique with lesson_id Delete this |
-| learner_id | Yes | none  No |
-| Learner | (BR7) | too |
-| Link to | Block the |
-| lesson_id | Yes | none  No | Must be published |
-| Lesson | delete |
-| completed_at Date-time | Yes | Now | No | none | n/a |
+| learner_id | Link to Learner | Yes | none | No | Unique with lesson_id (BR7) | Delete this too |
+| lesson_id | Link to Lesson | Yes | none | No | Must be published | Block the delete |
+| completed_at | Date-time | Yes | Now | No | none | n/a |
 
 Goal: a target score on one topic.
 
-If linked
-
-| Field | Type | Required? Default Unique? Rules deleted |
-| --- | --- | --- |
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
 | id | ID | Yes | Auto | Yes | none | n/a |
-
-Delete this
-
-| learner_id | Link to Learner | Yes | none  No | none too |
-| --- | --- | --- | --- | --- |
-| Topic for the | Block the |
-| topic_id | Link to Topic | Yes | none  No |
-| learner’s grade | delete |
-
-Set when created  Clear the
-
-| career_id | Link to Career | No | none  No |
-| --- | --- | --- | --- |
-| from S12 | field |
-| title | Text (100) | Yes | none  No | 1–100 characters | n/a |
-
-10 to 100 in steps
-
-| target_score Whole number | Yes | none  No | n/a of 10 (BR9) |
-| --- | --- | --- | --- |
-
-Today to 365 days
-
-| target_date Date | Yes | none  No | ahead when | n/a created |
-| --- | --- | --- | --- | --- |
-
-Choice (Active, At most 5 Active
-
-| status | Completed, | Yes | Active  No | n/a per learner Cancelled) |
-| --- | --- | --- | --- | --- |
-| created_at  Date-time | Yes | Now | No | none | n/a |
+| learner_id | Link to Learner | Yes | none | No | none | Delete this too |
+| topic_id | Link to Topic | Yes | none | No | Topic for the learner’s grade | Block the delete |
+| career_id | Link to Career | No | none | No | Set when created from S12 | Clear the field |
+| title | Text (100) | Yes | none | No | 1–100 characters | n/a |
+| target_score | Whole number | Yes | none | No | 10 to 100 in steps of 10 (BR9) | n/a |
+| target_date | Date | Yes | none | No | Today to 365 days ahead when created | n/a |
+| status | Choice (Active, Completed, Cancelled) | Yes | Active | No | At most 5 Active per learner | n/a |
+| created_at | Date-time | Yes | Now | No | none | n/a |
 
 Career: one job page.
 
-If linked
-
-| Field | Type | Required? Default Unique? Rules deleted |
-| --- | --- | --- |
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
 | id | ID | Yes | Auto | Yes | none | n/a |
 | title | Text (80) | Yes | none | Yes | none | n/a |
-| field | Text (40) | Yes | none  No | e.g. Technology | n/a |
-
-Long text
-
-| description | Yes | none  No | none | n/a (500) |
-| --- | --- | --- | --- | --- |
-
-Long text
-
-| responsibilities | Yes | none  No | none | n/a (800) |
-| --- | --- | --- | --- | --- |
-
-List separated by
-
-| relevant_subjects Text (200)  Yes | none  No | n/a semicolons |
-| --- | --- | --- |
-
-Long text
-
-| qualifications | Yes | none  No | Typical study routes  n/a (800) |
-| --- | --- | --- | --- |
-
-Long text
-
-| alternative_routes | No | none  No | Only verified routes  n/a (500) |
-| --- | --- | --- | --- |
-
-Link to the source
-
-| source_url | Text (300)  Yes | none  No | n/a (BR10) |
-| --- | --- | --- | --- |
-| last_verified_at | Date | Yes | none  No | BR10 | n/a |
+| field | Text (40) | Yes | none | No | e.g. Technology | n/a |
+| description | Long text (500) | Yes | none | No | none | n/a |
+| responsibilities | Long text (800) | Yes | none | No | none | n/a |
+| relevant_subjects | Text (200) | Yes | none | No | List separated by semicolons | n/a |
+| qualifications | Long text (800) | Yes | none | No | Typical study routes | n/a |
+| alternative_routes | Long text (500) | No | none | No | Only verified routes | n/a |
+| source_url | Text (300) | Yes | none | No | Link to the source (BR10) | n/a |
+| last_verified_at | Date | Yes | none | No | BR10 | n/a |
 | published | Yes/No | Yes | No | No | none | n/a |
 
 **v0.3 additions (C8):** Add `lesson_sessions` and `login_attempts`; add `consent_requests.decision` and `lessons.min_study_seconds`. Learners cannot read `token_hash` or `practice_answer` (column-level grants). Lesson completions can be written only through `complete_lesson`. Add server functions `sign-up`, `log-in`, `get-consent-request` and `get-quiz`. `IMPLEMENTATION_PLAN.md` replaces `MASTER.md`; add `docs/MANUAL_TESTS.md`.
+
+LessonSession: one study round of one lesson by one learner.
+
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
+| learner_id | Link to Learner | Yes | none | No | Primary key with lesson_id | Delete this too |
+| lesson_id | Link to Lesson | Yes | none | No | Primary key with learner_id | Block the delete |
+| started_at | Date-time | Yes | Now | No | Set by `start_lesson`; the server clock decides study time (BR18) | n/a |
+| practice_submitted_at | Date-time | No | none | No | Set by `submit_practice` | n/a |
+
+The row is deleted when the lesson is completed.
+
+LoginAttempt: one failed sign-in (for the lock-out).
+
+| Field | Type | Required? | Default | Unique? | Rules | If linked deleted |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | ID | Yes | Auto | Yes | none | n/a |
+| email_hash | Text (64) | Yes | none | No | SHA-256 hex of the lower-cased email. The email itself is never stored | n/a |
+| attempted_at | Date-time | Yes | Now | No | none | n/a |
 
 ### 10.2 Relationships
 
@@ -1716,25 +1304,12 @@ Link to the source
 
 | Entity.field | From | To | Who or what causes it |
 | --- | --- | --- | --- |
-| Learner.consent_status Pending | Approved  Guardian taps “Give consent” (S5) |
-| Learner.consent_status Pending | Declined | Guardian taps “Decline” (S5) |
-| Entity.field | From | To | Who or what causes it |
-
-Daily scheduled job after expires_at
-
-| Learner.consent_status Pending | Expired (BR2) |
-| --- | --- |
-
-Declined or
-
-| Learner.consent_status | Pending | Learner sends a new request (M3) Expired |
-| --- | --- | --- |
-
-Automatic after a quiz at or above the
-
-| Goal.status | Active | Completed target (BR9) |
-| --- | --- | --- |
-| Goal.status | Active | Cancelled Learner taps “Cancel goal” (S10) |
+| Learner.consent_status | Pending | Approved | Guardian taps “Give consent” (S5) |
+| Learner.consent_status | Pending | Declined | Guardian taps “Decline” (S5) |
+| Learner.consent_status | Pending | Expired | Daily scheduled job after expires_at (BR2) |
+| Learner.consent_status | Declined or Expired | Pending | Learner sends a new request (M3) |
+| Goal.status | Active | Completed | Automatic after a quiz at or above the target (BR9) |
+| Goal.status | Active | Cancelled | Learner taps “Cancel goal” (S10) |
 
 ### 10.4 Reference and seed data
 
@@ -1782,91 +1357,34 @@ Rows marked “learner access” apply only when the learner’s consent_status 
 | Entity | Action | Who is allowed | Extra rule |
 | --- | --- | --- | --- |
 | Learner | Read | Owner only | Own row only |
-
-Sign-up server
-
-| Learner | Create | Not directly from the browser function |
-| --- | --- | --- |
-| Entity | Action | Who is allowed | Extra rule |
+| Learner | Create | Sign-up server function | Not directly from the browser |
 | Learner | Update | Owner only | Only the grade field |
-| Delete-account | Owner only; deletes all related |
-| Learner | Delete |
-| server function | rows |
-
-Through a view that hides
-
-| ConsentRequest | Read | Owner only token_hash |
-| --- | --- | --- |
-| Create / | Server functions |
-| ConsentRequest | BR2 limits |
-| update | only |
-
-Published topics for the learner’s
-
-| Topic | Read | Learner access grade |
-| --- | --- | --- |
-
-Create /
-
-| Topic, Question, | Admin (Supabase |
-| --- | --- |
-| update / | none |
-| Lesson, Career | dashboard) delete |
-| Quiz server | Correct answers never sent |
-| Question | Read |
-| function only | before submitting |
+| Learner | Delete | Delete-account server function | Owner only; deletes all related rows |
+| ConsentRequest | Read | Owner only | Own rows only; column-level grant excludes `token_hash` (C8) |
+| ConsentRequest | Create / update | Server functions only | BR2 limits |
+| Topic | Read | Learner access | Published topics for the learner’s grade |
+| Topic, Question, Lesson, Career | Create / update / delete | Admin (Supabase dashboard) | none |
+| Question | Read | Quiz server function only | Correct answers never sent before submitting |
 | QuizAttempt | Read | Owner only | Own attempts only |
-| Quiz server | BR4, BR14, BR16; score |
-| QuizAttempt | Create |
-| function only | calculated on the server |
+| QuizAttempt | Create | Quiz server function only | BR4, BR14, BR16; score calculated on the server |
 | Lesson | Read | Learner access | Published only |
-
-Lesson must be published; one
-
-| LessonCompletion | Read / create Owner only per lesson (BR7) |
-| --- | --- |
-| Goal | Read / create Owner only | BR9 |
-
-Only from Active to Cancelled;
-
-| Goal | Update | Owner only Completed is set automatically |
-| --- | --- | --- |
+| LessonCompletion | Read / create | Owner only | Lesson must be published; one per lesson (BR7) |
+| Goal | Read / create | Owner only | BR9 |
+| Goal | Update | Owner only | Only from Active to Cancelled; Completed is set automatically |
 | Career | Read | Learner access | Published only |
 
 ### 11.5 Environment variables and secrets
 
 | Name | What it is | Where to get it | Public or secret? |
 | --- | --- | --- | --- |
+| VITE_SUPABASE_URL | Project address | Supabase dashboard → Project Settings | Public |
+| VITE_SUPABASE_ANON_KEY | Public (anon) key | Same | Public; safe only because database rules are on for every table |
+| SUPABASE_SERVICE_ROLE_KEY | Admin (service role) key | Same | Secret; server functions and seed script only |
+| RESEND_API_KEY | Email service key | Resend dashboard | Secret; server functions only |
+| EMAIL_FROM | Sender address for emails | Resend dashboard | Public (not a secret) |
+| APP_BASE_URL | Address of the deployed app, used in email links | Vercel | Public |
 
-Supabase
-
-| VITE_SUPABASE_URL | Project address | dashboard → | Public Project Settings |
-| --- | --- | --- | --- |
-| Public; safe onlyVITE_SUPABASE_ANON_KEY | Public (anon) key  Same because database |
-| Name | What it is | Where to get it | Public or secret? |
-
-rules are on for every table
-
-Secret; server Admin (service
-
-| SUPABASE_SERVICE_ROLE_KEY | Same | functions and seed role) key script only |
-| --- | --- | --- |
-| Resend | Secret; server |
-| RESEND_API_KEY | Email service key |
-| dashboard | functions only |
-
-Sender address for Resend
-
-| EMAIL_FROM | Public (not a secret) |
-| --- | --- |
-| emails | dashboard |
-
-Address of the
-
-| APP_BASE_URL | deployed app, | Vercel | Public used in email links |
-| --- | --- | --- | --- |
-
-Real values go in a .env file that is never uploaded to GitHub. A .env.example file with the same names and placeholder values is committed.
+The Vercel demo has only `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as front-end variables. Real values go in a .env file that is never uploaded to GitHub. A .env.example file with the same names and placeholder values is committed.
 
 ### 11.6 Folder structure
 
