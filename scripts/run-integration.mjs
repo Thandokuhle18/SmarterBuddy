@@ -7,10 +7,9 @@ const guard = spawnSync(
 );
 if (guard.status !== 0) process.exit(guard.status ?? 1);
 
-const vitest =
-  process.platform === 'win32' ? 'node_modules/.bin/vitest.cmd' : 'node_modules/.bin/vitest';
-const result = spawnSync(vitest, ['run', '--config', 'vitest.integration.config.ts'], {
-  stdio: 'inherit',
-  shell: process.platform === 'win32',
-});
+const result = spawnSync(
+  process.execPath,
+  ['node_modules/vitest/vitest.mjs', 'run', '--config', 'vitest.integration.config.ts'],
+  { stdio: 'inherit' },
+);
 process.exit(result.status ?? 1);
