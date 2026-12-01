@@ -11,7 +11,7 @@
 | Screen designs | Stitch project "Smarter Buddy": https://stitch.withgoogle.com/projects/17532117892120255551. Exported PNGs are in `docs/designs/`, one file per row of the checklist in Section 7.3 |
 | Plan version | v1.1 |
 | Repository | https://github.com/Thandokuhle18/SmarterBuddy.git |
-| Status | Ready to build: `docs/PRD.md` is v0.3, all 17 required design PNGs exist, and the nine state variants are built from their base screens (D2). D1 and D2 are Answered. |
+| Status | Ready to build: `docs/PRD.md` is v0.3, all 17 required design PNGs exist, and the nine state variants are built from their base screens (D2). D1, D2 and D3 are Answered; the hosted development database is in Europe. |
 | Last updated | 1 Dec 2026 |
 
 ---
@@ -189,7 +189,7 @@ Smarter Buddy helps Grade 8–12 learners in South Africa find their weak topics
 | Icons | `lucide-react` | Latest stable at setup | Lucide outline icons |
 | Input checks | `zod` | Latest stable at setup | One set of schemas checked in the app and in server functions |
 | Backend client | `@supabase/supabase-js` | v2 | Talking to Supabase |
-| Database and log-in | Supabase PostgreSQL (region South Africa, Cape Town) and Supabase Auth |
+| Database and log-in | Supabase PostgreSQL (region Europe) and Supabase Auth |
 
 Supabase CLI latest | Data, email verification, password reset, password storage |
 
@@ -222,7 +222,7 @@ After Phase 1, every dependency is pinned to its exact version (`.npmrc` has `sa
 - [ ] VS Code (Windows)
 - [ ] Google Chrome and Microsoft Edge (manual checks and Playwright)
 - [ ] A phone with Chrome on the same Wi-Fi (manual checks on a real phone)
-- [ ] Supabase account access to the hosted development project, ref `uhbavkztyvtqfngsgmji`, region South Africa (Cape Town)
+- [ ] Supabase account access to the hosted development project, ref `uhbavkztyvtqfngsgmji`, region Europe
 - [ ] Resend account access; until a sending domain is verified, send test email only to the owner’s own address
 - [ ] Vercel account access
 
@@ -1232,7 +1232,7 @@ Every automated test name starts with its ID, for example `it('T-US1-2 shows the
 | T-C-19 | Component | `ErrorBoundary.test.tsx` | A child that throws shows ErrorMessage; nothing is logged with personal data |
 | T-S1-1 | Component | `Welcome.test.tsx` | S1 shows the heading "Learn smarter. Grow further.", the supporting text, "Create account" → S2, "Log in" → S3 and "Privacy Notice" → M5 |
 | T-S1-2 | Component | `Welcome.test.tsx` | Error shows "Something went wrong. Try again." with "Try again"; offline shows the banner; after deletion the toast "Your account has been deleted." shows |
-| T-M5-1 | Component | `PrivacyNotice.test.tsx` | M5 shows the heading, the 9 sections with the exact text in Section 18 (C13) and a "Close" button |
+| T-M5-1 | Component | `PrivacyNotice.test.tsx` | M5 shows the heading, the 9 sections with the exact text in Section 18 (C13), including Europe as the database region, and a "Close" button |
 
 - [ ] All tests above are written, run, and fail for the expected reason.
 
@@ -1982,7 +1982,7 @@ Tests in `supabase/tests/` are pgTAP. Tests marked Integration run in `tests/int
 
 ### Phase 10: Release
 
-**Goal:** The app is deployed to a Vercel web link connected to the hosted Supabase project (Cape Town), and the 5-minute demo script runs without errors. This is a test/demo deployment only; the project contains no real learner data and may be reset.
+**Goal:** The app is deployed to a Vercel web link connected to the hosted Supabase project in Europe, and the 5-minute demo script runs without errors. This is a test/demo deployment only; the project contains no real learner data and may be reset.
 
 **Covers:** PRD 11 (hosting, demo script) · PRD 13.2 (email domain) · Section 16
 
@@ -2004,7 +2004,7 @@ Tests in `supabase/tests/` are pgTAP. Tests marked Integration run in `tests/int
 
 **Step 2: Backend (Green)**
 
-- [ ] Use the existing hosted dev project `uhbavkztyvtqfngsgmji` in South Africa (Cape Town); do not create another Supabase project.
+- [ ] Use the existing hosted dev project `uhbavkztyvtqfngsgmji` in Europe; do not create another Supabase project.
 
 - [ ] Link the project; push migrations and deploy functions (commands in Section 4.3); set function secrets from `.env.functions` (ignored by Git); never read or upload `.env`; confirm both daily jobs exist; load the demo accounts with `npm run seed` using only the demo accounts (no TEST ONLY content) and the real content the owner wrote in the dashboard.
 
@@ -2346,9 +2346,10 @@ BR19, Section 8.5 | The trigger takes a lock on the guardian email first; new co
 
 3 | Answered |
 
-| 44 | Supabase environment and test target? | Sections 4.2, 4.3, 6, 12 and Phases 1–10 | Owner, 1 Dec 2026: No Docker. Use one hosted Supabase development project in South Africa (Cape Town), ref `uhbavkztyvtqfngsgmji`; it contains no real learner data and may be reset by tests. The public URL and anon key are already in `.env`. Never read, print or commit `.env`. Reset and integration-test wrappers must refuse every other project ref. | Answered |
+| 44 | Supabase environment and test target? | Sections 4.2, 4.3, 6, 12 and Phases 1–10 | Owner, 1 Dec 2026: No Docker. Use one hosted Supabase development project in Europe, ref `uhbavkztyvtqfngsgmji`; it contains no real learner data and may be reset by tests. The public URL and anon key are already in `.env`. Never read, print or commit `.env`. Reset and integration-test wrappers must refuse every other project ref. | Answered |
 
 | 45 | How should the nine unexported Stitch screens be handled? | Sections 1 and 7.3 | Owner, 1 Dec 2026 (D2): the 17 existing PNGs (S1–S12, M1–M5) are the only required design files. Build the nine variants from their base screens using the same layout, spacing, tokens and components. Use only wording/behaviour in PRD v0.3, Section 7.3, and changes C7/C14 here; stop and ask if any state detail is missing. | Answered |
+| 46 | Which region hosts the development project? | Section 4.1, 4.2, 6, 12 and Phases 1-10 | Owner, 1 Dec 2026 (D3): The Supabase development project is in a Europe region, not South Africa (Cape Town), because Cape Town was not available. The Vercel demo uses only `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as front-end variables. | Answered |
 
 ### PRD v0.3 changes this plan depends on
 
@@ -2368,7 +2369,7 @@ Update `docs/PRD.md` to v0.3 with these changes and add a v0.3 row to the PRD's 
 | C10 | 5, 12.1 | Log-in lock-out is built by the `log-in` function; the 7-day session limit is checked by the app; verification link lands on S3 |
 | C11 | 6.2 | New edge cases: T-EDGE-11 (locked quiz by address), T-EDGE-12 (double consent tap), T- EDGE-13 (guardian email fails at sign-up) |
 | C12 | 8.4, 10.4 | Seed: Sipho's guardian Nomsa Dlamini, nomsa.dlamini@example.com; Naledi's used consent request; a Cells lesson completion (13 Oct 2026, "TEST ONLY Understanding cells") so her history respects lesson-first |
-| C13 | 8.2 M5, 12.4 | Privacy Notice text (replaces the summaries): **What we collect:** "Your email address, display name, grade, age group, your guardian's name and email if you are under 18, your guardian's consent record, your quiz results, your lesson progress and study times, your goals and the times you sign in. We also keep a short security record of failed sign-in attempts, with your email in scrambled form, for 24 hours." **Why we collect it:** "To run your account, show your progress and ask your guardian for consent." **Who can see it:** "You, and the administrator only for support or deletion requests." **Where it is stored:** "Supabase, South Africa (Cape Town). Emails pass through our email service outside South Africa." **How long we keep it:** "Until you delete your account, or 12 months after your last log-in. If our hosting service keeps short-term backups, they are deleted automatically when they expire." **Children:** "Learners aged 13 to 17 need guardian consent." **How to delete your data:** "Open the account menu and choose “Delete account”. A guardian can ask the administrator through the contact address below." **No ads, no selling:** "We never sell or share your data." **Contact:** "privacy@smarterbuddy.example" |
+| C13 | 8.2 M5, 12.4 | Privacy Notice text (replaces the summaries): **What we collect:** "Your email address, display name, grade, age group, your guardian's name and email if you are under 18, your guardian's consent record, your quiz results, your lesson progress and study times, your goals and the times you sign in. We also keep a short security record of failed sign-in attempts, with your email in scrambled form, for 24 hours." **Why we collect it:** "To run your account, show your progress and ask your guardian for consent." **Who can see it:** "You, and the administrator only for support or deletion requests." **Where it is stored:** "Supabase, Europe. Emails pass through our email service outside Europe." **How long we keep it:** "Until you delete your account, or 12 months after your last log-in. If our hosting service keeps short-term backups, they are deleted automatically when they expire." **Children:** "Learners aged 13 to 17 need guardian consent." **How to delete your data:** "Open the account menu and choose “Delete account”. A guardian can ask the administrator through the contact address below." **No ads, no selling:** "We never sell or share your data." **Contact:** "privacy@smarterbuddy.example" |
 | C14 | 12.2 | New texts (N#): **N4** S7 locked: "Study the lesson before taking this quiz." with button "Go to lesson". **N5** practice field label "Your answer", placeholder "Type your answer here", helper "Type your answer first, then check it." **N6** S9 finish helpers, in this order: "Read to the end of the lesson to finish." / "Try the practice question to finish." / "You can finish this lesson in [m:ss]." **N7** server messages: "Take a little more time with this lesson before you finish." and "Try the practice question first." **N8** first-completion toast: "Lesson completed. Now take the quiz to see what you have learnt." **N16** "This guardian email has received too many requests today. Try again tomorrow." S6 empty "Up next": "Your learning journey starts here. Pick a topic below and start with its lesson." S9 buttons after completing: "Start quiz" (no attempts) or "Retake quiz". S6 card texts and buttons as in C7 |
 
 ---
@@ -2377,6 +2378,7 @@ Update `docs/PRD.md` to v0.3 with these changes and add a v0.3 row to the PRD's 
 
 | Plan version | Date | What changed | Why |
 | --- | --- | --- | --- |
+| v1.3 | 1 Dec 2026 | Applied D3: updated the Supabase development database region to Europe and recorded the Vercel front-end variable restriction. | Owner decision D3 |
 | v1.2 | 1 Dec 2026 | Re-issued from Smarter Buddy v1.1 plan PDF; set repository; recorded D1/D2; updated readiness and design checklist for 17 exports plus nine base-screen variants; replaced Docker/local Supabase workflow with guarded hosted dev project, verified CLI syntax, remote tests, function deployment and owner-only email testing. | Owner decisions and hosted development setup |
 
 

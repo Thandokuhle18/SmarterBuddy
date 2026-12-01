@@ -52,7 +52,7 @@ Guardian The parent or legal guardian who gives consent for a learner aged 13 to
 
 One part of a school subject for one grade, e.g. “Solving linear equations” (Grade 10 Topic Mathematics)
 
-## 10 multiple-choice questions on one topic. A learner can take the same quiz many
+10 multiple-choice questions on one topic. A learner can take the same quiz many
 
 Quiz times (BR4)
 
@@ -195,21 +195,21 @@ These are starting targets, not proven results.
 
 ### 3.2 Non-goals
 
-## 1. No AI tutor or AI-generated lessons. Answers could be wrong. All content is written
+1. No AI tutor or AI-generated lessons. Answers could be wrong. All content is written
 
 and reviewed in advance (BR15).
 
-## 2. No offline downloads. They need storage and syncing beyond this project.
+2. No offline downloads. They need storage and syncing beyond this project.
 
-## 3. No teacher or guardian dashboards. The guardian only gives consent through a link.
+3. No teacher or guardian dashboards. The guardian only gives consent through a link.
 
-## 4. No university applications. The app explains requirements but never submits
+4. No university applications. The app explains requirements but never submits
 
 applications or handles fees.
 
-## 5. No paid features, ads or selling of learner data (BR13).
+5. No paid features, ads or selling of learner data (BR13).
 
-## 6. No users under 13, and no camera or microphone monitoring, or mental-health
+6. No users under 13, and no camera or microphone monitoring, or mental-health
 
 inference. These raise safeguarding and privacy risks outside this project.
 
@@ -296,7 +296,7 @@ the guardian at sign-up, works once, and expires after 7 days. Only the newest l
 
 Quiz. A quiz has exactly 10 multiple-choice questions on one topic. Each question has 4 options and 1 correct answer. Questions appear in random BR4  order. All 10 must be answered before submitting. Score = correct answers ÷  F2; S7, S8
 
-## 10 × 100, so scores are 0, 10, 20 … 100. The server calculates the score. A
+10 × 100, so scores are 0, 10, 20 … 100. The server calculates the score. A
 
 topic is published only when it has exactly 10 questions.
 
@@ -431,7 +431,7 @@ Who may sign Anyone aged 13 or older with an email address, in Grades 8–12. Le
 | up | 13 to 17 must also give a guardian’s name and email |
 | --- | --- |
 
-## 13. S2 asks for an age group (“13 to 17”, “18 or older”, “Under 13”). “Under 13”
+13. S2 asks for an age group (“13 to 17”, “18 or older”, “Under 13”). “Under 13”
 
 Minimum age shows “You must be 13 or older to use Smarter Buddy.” and blocks sign-up
 
@@ -641,53 +641,53 @@ Lesson unpublished Does not save a
 
 Flow 1 — First-time learner (F1, F2) Starts when: Naledi opens the app for the first time.
 
-## 1. S1 Welcome: taps “Create account” → S2 Sign Up.
+1. S1 Welcome: taps “Create account” → S2 Sign Up.
 
-## 2.  S2: fills in the form and taps “Create account” → S3 Log In with the verify-email banner. If
+2.  S2: fills in the form and taps “Create account” → S3 Log In with the verify-email banner. If
 
 she chooses “Under 13” she cannot continue. If she chooses “18 or older” the guardian fields are hidden.
 
-## 3. She taps the verification link in her email, returns and logs in on S3 → S6 Dashboard.
+3. She taps the verification link in her email, returns and logs in on S3 → S6 Dashboard.
 
-## 4.   If her consent is not yet Approved → S6 shows “Waiting for your guardian” (Flow 2
+4.   If her consent is not yet Approved → S6 shows “Waiting for your guardian” (Flow 2
 
 continues). Otherwise → normal S6.
 
-## 5.  S6: taps “Start quiz” on “Solving linear equations” → S7 Quiz.
+5.  S6: taps “Start quiz” on “Solving linear equations” → S7 Quiz.
 
-## 6.  S7: answers 10 questions and taps “Submit quiz”. If some are unanswered → the
+6.  S7: answers 10 questions and taps “Submit quiz”. If some are unanswered → the
 
 message appears and she goes back to them. If the upload fails → “Try again”.
 
-## 7. → S8 Quiz Results.
+7. → S8 Quiz Results.
 
 Ends when: she sees her score, topic level and a recommended next step.
 
 Flow 2 — Guardian consent (F1) Starts when: Lerato receives the consent email.
 
-## 1. Opens the link → S5 Guardian Consent. If the link is expired or used → the expired
+1. Opens the link → S5 Guardian Consent. If the link is expired or used → the expired
 
 message appears and the flow ends.
 
-## 2.  Optionally taps “Read the Privacy Notice” → M5, then “Close”.
+2.  Optionally taps “Read the Privacy Notice” → M5, then “Close”.
 
-## 3.  Ticks the consent box and taps “Give consent”. Or taps “Decline”.
+3.  Ticks the consent box and taps “Give consent”. Or taps “Decline”.
 
 Ends when: Lerato sees “Thank you. Consent has been recorded.” (or the decline message). Naledi sees the normal S6 the next time she opens it.
 
 Flow 3 — Learn and track progress (F2, F3) Starts when: Naledi is on S8 with 50%, “Needs practice”.
 
-## 1.  S8: taps “Start lesson” → S9 Lesson. If no lesson exists, S8 shows the unavailable
+1.  S8: taps “Start lesson” → S9 Lesson. If no lesson exists, S8 shows the unavailable
 
 message and she taps “Choose another topic” → S6.
 
-## 2.  S9: reads the lesson, taps “Mark as complete” → “Retake quiz” appears.
+2.  S9: reads the lesson, taps “Mark as complete” → “Retake quiz” appears.
 
-## 3.  Taps “Retake quiz” → S7, submits → S8 now shows “Previous score: 50%”.
+3.  Taps “Retake quiz” → S7, submits → S8 now shows “Previous score: 50%”.
 
-## 4.  Taps “View progress” → S10 Progress and Goals.
+4.  Taps “View progress” → S10 Progress and Goals.
 
-## 5.  Taps “Create goal”, fills in the form and taps “Save goal”. If the date is in the past or she
+5.  Taps “Create goal”, fills in the form and taps “Save goal”. If the date is in the past or she
 
 has 5 active goals, an error appears and she corrects it.
 
@@ -695,19 +695,19 @@ Ends when: S10 shows both scores, the completed lesson and the new goal.
 
 Flow 4 — Explore a career and set a goal (F4, F5) Starts when: Sipho is on S6 and wants to explore careers.
 
-## 1.  S6: taps “Explore careers” → S11 Career Explorer.
+1.  S6: taps “Explore careers” → S11 Career Explorer.
 
-## 2.  S11: types “software” in search. If nothing matches → “No careers found. Try another
+2.  S11: types “software” in search. If nothing matches → “No careers found. Try another
 
 search.” Otherwise taps “Learn more” → S12 Career Details.
 
-## 3.  S12: reads the career. If it was last verified more than 12 months ago → the unverified
+3.  S12: reads the career. If it was last verified more than 12 months ago → the unverified
 
 warning shows.
 
-## 4.  Taps “Create goal” → S10 with the form prefilled “Prepare for Software Developer”.
+4.  Taps “Create goal” → S10 with the form prefilled “Prepare for Software Developer”.
 
-## 5. Chooses a topic, target score and date, taps “Save goal”.
+5. Chooses a topic, target score and date, taps “Save goal”.
 
 Ends when: the goal appears in “Your goals” on S10 with “Career: Software Developer”.
 
@@ -907,7 +907,7 @@ S2 Sign Up
 | Password  password Yes | “At least 8 characters” |
 | --- | --- |
 
-## 1 number       including a
+1 number       including a
 
 number.”
 
@@ -918,7 +918,7 @@ number.”
 | 8, 9, 10, 11 or | “Choose your |
 | Grade | dropdown Yes | “Choose your grade” |
 
-## 12              grade.”
+12              grade.”
 
 | Field label Type | Required? Placeholder | Rules | Error message |
 | --- | --- | --- | --- |
@@ -961,7 +961,7 @@ S3 Log In
 | • | Layout: 1. Public header. 2. Banner area (verify-email, password-changed or session- expired). 3. Heading “Log in”. 4. Email field (“name@example.com”). 5. Password field. |
 | --- | --- |
 
-## 6. Primary button “Log in”. 7. Link “Forgot password?”. 8. Link “Create account”.
+6. Primary button “Log in”. 7. Link “Forgot password?”. 8. Link “Create account”.
 
 | • | Buttons: “Log in” → S6. “Forgot password?” → S4. “Create account” → S2. “Resend email” (shown only after the unverified error) resends the verification email. |
 | --- | --- |
@@ -989,7 +989,7 @@ S5 Guardian Consent
 | • | Layout: 1. Public header. 2. Heading “Guardian consent”. 3. Text “[Display name] has asked to use Smarter Buddy.” 4. Text “Smarter Buddy is a free learning app for Grades 8– |
 | --- | --- |
 
-## 12. We store your child’s email, name, grade, quiz results, lesson progress and goals. We
+12. We store your child’s email, name, grade, quiz results, lesson progress and goals. We
 
 never show ads or sell information.” 5. Link “Read the Privacy Notice” → M5. 6. Checkbox (unticked): “I am the parent or legal guardian of this learner and I consent to the processing of their personal information as described in the Privacy Notice.” 7. Primary button “Give consent” (greyed out until ticked). 8. Secondary button “Decline”.
 
@@ -1037,7 +1037,7 @@ S7 Quiz
 
 •  Sample content: “Mathematics · Solving linear equations”. Question 3 of 10: “Solve 2x +
 
-## 4 = 12. What is x?” Options: “x = 2”, “x = 4”, “x = 6”, “x = 8”. Correct answer: “x = 4”.
+4 = 12. What is x?” Options: “x = 2”, “x = 4”, “x = 6”, “x = 8”. Correct answer: “x = 4”.
 
 S8 Quiz Results
 
@@ -1061,9 +1061,9 @@ home”. Offline: shared banner; “Mark as complete” disabled. Success: toast
 
 •  Sample content: “Understanding linear equations”. Worked example: “Solve 2x + 4 =
 
-## 12. Subtract 4 from both sides: 2x = 8. Divide both sides by 2: x = 4.” Practice: “Solve 3x −
+12. Subtract 4 from both sides: 2x = 8. Divide both sides by 2: x = 4.” Practice: “Solve 3x −
 
-## 5 = 10.” Answer: “x = 5”.
+5 = 10.” Answer: “x = 5”.
 
 S10 Progress and Goals
 
@@ -1128,7 +1128,7 @@ S12 Career Details
 | • | Layout: 1. App header with back arrow. 2. Career title and related field. 3. Description. |
 | --- | --- |
 
-## 4. “What you would do”. 5. “School subjects that help”. 6. “Typical qualifications and
+4. “What you would do”. 5. “School subjects that help”. 6. “Typical qualifications and
 
 study routes”. 7. “Other routes” (shown only if filled in). 8. “Source: [link]” and “Last verified: 20 Oct 2026”. 9. Guidance text “Requirements vary between institutions. Smarter Buddy cannot promise admission or a job.” 10. Warning (BR10) if not recently verified. 11. Primary button “Create goal” → S10. 12. Tab bar (Careers active).
 
@@ -1171,7 +1171,7 @@ M4 Leave Quiz
 
 M5 Privacy Notice (scrollable pop-up)
 
-| • | Layout: Heading “Privacy Notice”. Sections: “What we collect” (email, name, grade, age group, guardian name and email, consent record, quiz results, lesson progress, goals, sign-in times); “Why we collect it” (to run your account, show your progress and ask your guardian for consent); “Who can see it” (you, and the administrator only for support or deletion requests); “Where it is stored” (Supabase, South Africa (Cape Town); emails pass through our email service outside South Africa); “How long we keep it” (until you delete your account, or 12 months after your last log-in); “Children” (learners aged 13 to |
+| • | Layout: Heading “Privacy Notice”. Sections: “What we collect” (email, name, grade, age group, guardian name and email, consent record, quiz results, lesson progress, goals, sign-in times); “Why we collect it” (to run your account, show your progress and ask your guardian for consent); “Who can see it” (you, and the administrator only for support or deletion requests); “Where it is stored” (Supabase, Europe; emails pass through our email service outside Europe); “How long we keep it” (until you delete your account, or 12 months after your last log-in); “Children” (learners aged 13 to |
 | --- | --- |
 
 17. need guardian consent); “How to delete your data” (account menu → “Delete
@@ -1289,20 +1289,20 @@ Learners
 
 Naledi Khumalo (display name “Naledi K.”,
 
-## 10    13 to 17 Approved   Main flows
+10    13 to 17 Approved   Main flows
 
 naledi.k@example.com)
 
 | Sipho Dlamini (“Sipho D.”, | Consent- |
 | --- | --- |
 
-## 11    13 to 17 Pending
+11    13 to 17 Pending
 
 | sipho.d@example.com) | waiting state |
 | --- | --- |
 | Thando Mokoena (“Thando M.”, | 18 or | Empty topics |
 
-## 12           Not needed
+12           Not needed
 
 | thando.m@example.com) | older | state |
 | --- | --- | --- |
@@ -1642,7 +1642,7 @@ Set when created  Clear the
 | from S12 | field |
 | title | Text (100) | Yes | none  No | 1–100 characters | n/a |
 
-## 10 to 100 in steps
+10 to 100 in steps
 
 | target_score Whole number | Yes | none  No | n/a of 10 (BR9) |
 | --- | --- | --- | --- |
@@ -1748,60 +1748,26 @@ Automatic after a quiz at or above the
 
 | Layer | Choice (with version) | Why |
 | --- | --- | --- |
-
-Reusable screens and
-
-| Frontend | React with TypeScript, React Router routes |
-| --- | --- |
+| Frontend | React with TypeScript, React Router routes | Reusable screens and routes |
 | Build tool | Vite | Fast to run and build |
 | Styling | Tailwind CSS | Applies the design tokens |
+| Backend / API | Supabase Edge Functions | Server logic for scoring, consent and deletion |
+| Database | Supabase PostgreSQL, region Europe | Keeps learner data in Europe |
+| Log-in | Supabase Auth | Email verification, password reset and password storage |
+| File / image storage | None | The app stores no files |
+| Scheduled jobs | Supabase Cron, daily at 02:00 SAST (00:00 UTC) | Mark overdue Pending consents as Expired (BR2) |
+| Hosting / demo | Vercel (static files only; no personal information stored) | Free and simple |
+| Language and package manager | TypeScript, npm, Node.js (current LTS) | Fewer bugs |
+| Testing | Vitest for business rules; manual checklist for T- criteria | Scoring and permissions are the riskiest |
+| Version control | GitHub; PRD in docs/PRD.md; build plan in IMPLEMENTATION_PLAN.md | Tracks changes |
 
-Server logic for scoring,
-
-| Backend / API | Supabase Edge Functions consent and deletion |
-| --- | --- |
-| Supabase PostgreSQL, region South Africa | Keeps learner data in South Database |
-| (Cape Town) | Africa |
-
-Email verification, password
-
-| Log-in | Supabase Auth reset, password storage |
-| --- | --- |
-| File / image storage None | The app stores no files |
-| Layer | Choice (with version) | Why |
-
-Supabase Cron, daily at 02:00 SAST (00:00
-
-| Scheduled jobs | UTC): mark overdue Pending consents as | BR2 Expired |
-| --- | --- | --- |
-
-Vercel (static files only; no personal
-
-| Hosting / demo | Free and simple information stored) |
-| --- | --- |
-
-Language and
-
-| TypeScript, npm, Node.js (current LTS) | Fewer bugs package manager |
-| --- | --- |
-| Vitest for business rules; manual checklist | Scoring and permissions are Testing |
-| for T- criteria | the riskiest |
-
-GitHub; PRD in docs/PRD.md; build plan in
-
-| Version control | Tracks changes MASTER.md |
-| --- | --- |
-
-Exact versions are fixed at project setup (Phase 1) and recorded in package.json and MASTER.md. All tools use the current stable major version at that time.
+Exact versions are fixed at project setup (Phase 1) and recorded in package.json and IMPLEMENTATION_PLAN.md. All tools use the current stable major version at that time.
 
 ### 11.2 Third-party services
 
-Needs a
-
-| Service | What it does in the app | Free tier enough? key? |
-| --- | --- | --- |
-| Resend | Sends verification, password reset and | Yes (about 150 emails Yes (11.5) |
-| (email) | guardian consent emails | for the pilot) |
+| Service | What it does in the app | Free tier enough? | API key? |
+| --- | --- | --- | --- |
+| Resend (email) | Sends verification, password reset and guardian consent emails | Yes (about 150 emails for the pilot) | Yes (11.5) |
 
 Supabase is the core platform. The app uses no paid or AI service in v1.
 
@@ -1959,15 +1925,15 @@ smarter-buddy/
 
 •  5-minute demo script:
 
-## 1.  Log in as naledi.k and show S6.
+1.  Log in as naledi.k and show S6.
 
-## 2.  Take the Mathematics quiz and show the score and topic level on S8.
+2.  Take the Mathematics quiz and show the score and topic level on S8.
 
-## 3. Open the lesson, mark it complete and retake the quiz.
+3. Open the lesson, mark it complete and retake the quiz.
 
-## 4. Show the previous and latest scores on S10 and save a goal.
+4. Show the previous and latest scores on S10 and save a goal.
 
-## 5. Open a career, tap “Create goal”, then log in as sipho.d to show the “Waiting for
+5. Open a career, tap “Create goal”, then log in as sipho.d to show the “Waiting for
 
 your guardian” state.
 
@@ -1976,7 +1942,7 @@ your guardian” state.
 - **What we collect:** “Your email address, display name, grade, age group, your guardian's name and email if you are under 18, your guardian's consent record, your quiz results, your lesson progress and study times, your goals and the times you sign in. We also keep a short security record of failed sign-in attempts, with your email in scrambled form, for 24 hours.”
 - **Why we collect it:** “To run your account, show your progress and ask your guardian for consent.”
 - **Who can see it:** “You, and the administrator only for support or deletion requests.”
-- **Where it is stored:** “Supabase, South Africa (Cape Town). Emails pass through our email service outside South Africa.”
+- **Where it is stored:** “Supabase, Europe. Emails pass through our email service outside Europe.”
 - **How long we keep it:** “Until you delete your account, or 12 months after your last log-in. If our hosting service keeps short-term backups, they are deleted automatically when they expire.”
 - **Children:** “Learners aged 13 to 17 need guardian consent.”
 - **How to delete your data:** “Open the account menu and choose ‘Delete account’. A guardian can ask the administrator through the contact address below.”
@@ -2101,60 +2067,22 @@ Red border and message under the The message for that field in Section
 
 ### 12.4 Privacy and POPIA
 
-| Personal | Who can | How the user |
-| --- | --- | --- |
-| Why | Where stored  How long |
-| information | see it | deletes it |
-
-Supabase Auth, Until the
-
-| The | South Africa account is learner; the (Cape Town); |
-| --- | --- |
-| Log-in, verification, | deleted, or |
-| Email address | admin for | the email | M2 |
-| password reset | 12 months |
-| support | service sees it after the |
-| only | when sending last log-in emails |
-
-The Display name, Show the right topics learner; the Supabase, M2 (grade:
-
-| grade, age | and know whether | admin for  South Africa | Same M1) |
-| --- | --- | --- | --- |
-| group | consent is needed | support | (Cape Town) only |
-| M2; a | Admin for |
-| Guardian | Until the | guardian can | support |
-| name and | Ask for consent | Same | account is | ask the | only; server |
-| email | deleted | admin via the | functions Privacy |
-| Personal | Who can | How the user |
-| Why | Where stored  How long |
-| information | see it | deletes it |
-
-Notice contact
-
-| Consent | Admin for | Until the |
-| --- | --- | --- |
-| record (status, Prove consent | support | Same | account is  M2 |
-| date and time) | only | deleted |
-
-The Quiz attempts,
-
-| learner; the | Until the | M2; goals can |
-| --- | --- | --- |
-| lesson | Show progress and |
-| admin for  Same | account is  be cancelled completions,  recommendations |
-| support | deleted | on S10 goals only |
-| Sign-in times | Until the Security and |
-| (Supabase | Admin | Same | account is  M2 inactivity deletion |
-| Auth) | deleted |
+| Personal information | Why it is used | Where stored | Who can see it | How long it is kept | How the user deletes it |
+| --- | --- | --- | --- | --- | --- |
+| Email address and password reset information | Log-in, verification and password reset | Supabase Auth; the email service sees the email when sending | Learner; admin for support only | Until the account is deleted, or 12 months after the last log-in | M2 |
+| Display name, grade and age group | Show the right topics and know whether consent is needed | Supabase, Europe | Learner; admin for support only | Same | M1, M2 |
+| Guardian name and email | Ask for consent | Supabase, Europe | Guardian can ask the admin via the Privacy Notice contact; admin for support only; server functions | Until the account is deleted | M3 |
+| Consent record (status, date and time) | Prove consent | Supabase, Europe | Admin for support only | Until the account is deleted | M2 |
+| Quiz attempts, lesson completions and goals | Show progress and recommendations | Supabase, Europe | Learner; admin for support | Until the account is deleted | M2; goals can be cancelled on S10 |
+| Sign-in times (Supabase Auth) | Security and inactivity deletion | Supabase Auth | Admin | Until the account is deleted | M2 |
 
 •  Consent: on S2, the checkbox “I have read the Privacy Notice and agree to the processing of my personal information as described in it.” is unticked by default, with a link to M5. A guardian gives separate consent on S5 with the wording in the S5 spec.
 
-| • | Privacy Notice: M5, reachable from S1, S2, S5 and M1. It says what we collect, why, who can see it, where it is stored, how long we keep it and how to delete it. |
-| --- | --- |
+•  Privacy Notice: M5, reachable from S1, S2, S5 and M1. It says what we collect, why, who can see it, where it is stored, how long we keep it and how to delete it.
 
 •  Under-18 learners: POPIA requires a guardian’s consent to process a child’s personal information. Learners aged 13 to 17 can use the app only after their guardian gives consent (BR2). Under-13s cannot sign up.
 
-•  Data outside South Africa: the database is in South Africa (Cape Town). Emails pass through the email service (Resend), which processes email addresses and names outside South Africa. The Privacy Notice says so.
+•  Data outside Europe: the database is in Europe. Emails pass through the email service (Resend), which processes email addresses and names outside Europe. The Privacy Notice says so.
 
 •  Admin deletion: during the pilot, the admin deletes accounts with no log-in for 12 months, checking every 3 months.
 
@@ -2176,7 +2104,7 @@ Learners are interested in exploring unfamiliar Test S11 and S12 with the same l
 
 Guardians will respond to a consent email within Count how many consent requests are
 
-## 7 days                                    approved in the pilot
+7 days                                    approved in the pilot
 
 The starting lessons, questions and careers can Check each item’s source and accuracy
 
@@ -2220,40 +2148,24 @@ Keep pages light, no images or video
 
 ### 13.3 Open questions
 
-None. These decisions were made on 28 Oct 2026: consent is given by emailed guardian link (BR2); the database region is South Africa (Cape Town); the email service is Resend; and AI content is out of scope (BR15). Exact package versions are recorded in Phase 1 (Section 11.1).
+None. These decisions were made on 28 Oct 2026: consent is given by emailed guardian link (BR2); the database region is Europe; the email service is Resend; and AI content is out of scope (BR15). Exact package versions are recorded in Phase 1 (Section 11.1).
 
 ### 13.4 Milestones
 
-Target
-
-| Milestone | What is finished | Where to find it date |
-| --- | --- | --- |
-
-M0: Idea
-
-| The app concept document | Submitted | Done submitted |
-| --- | --- | --- |
-| This PRD, Status = Approved, signed off by | 28 Oct |
-| M1: PRD approved | docs/PRD.md |
-| the facilitator | 2026 |
-| Style guide and all 12 screens and 5 pop- | 30 Oct |
-| M2: Design ready | Design file |
-| ups generated and checked | 2026 |
-| M3: MASTER.md | 31 Oct Generated and checked against this PRD  MASTER.md |
-| ready | 2026 |
-
-## 6 Nov
-
-| M4: MVP built | F1–F4 working in a browser, then F5 | Deployed web link 2026 |
-| --- | --- | --- |
-| M5: Tested and | Every T- test passed; demo script | Test checklist in | 8 Nov |
-| demoed | presented | MASTER.md | 2026 |
+| Milestone | Target date | What is finished | Where to find it |
+| --- | --- | --- | --- |
+| M0: Idea | Submitted | The app concept document submitted | Done |
+| M1: PRD approved | 28 Oct 2026 | This PRD, Status = Approved, signed off by the facilitator | docs/PRD.md |
+| M2: Design ready | 30 Oct 2026 | Style guide and all 12 screens and 5 pop-ups generated and checked | Design file |
+| M3: MASTER.md ready | 31 Oct 2026 | Generated and checked against this PRD | MASTER.md |
+| M4: MVP built | 6 Nov 2026 | F1–F4 working in a browser, then F5 | Deployed web link |
+| M5: Tested and demoed | 8 Nov 2026 | Every T-test passed; demo script presented | Test checklist in MASTER.md |
 
 ## Change log
 
 | Version | Date | Changes |
 | --- | --- | --- |
-| v0.3 | 1 Dec 2026 | Applied C1–C14 from Section 18 of IMPLEMENTATION_PLAN.md. |
+| v0.3 | 1 Dec 2026 | Applied C1-C14 from Section 18 of IMPLEMENTATION_PLAN.md; updated the database region to Europe per D3. |
 
 ## 14. Using this PRD with AI
 
