@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.18
+          cache: npm
+      - run: npm ci
+      - name: Prepare hosted development test settings
+        env:
+          PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          PROJECT_URL: ${{ secrets.SUPABASE_URL }}
+          PUBLIC_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          PUBLIC_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TEST_PASSWORD: ${{ secrets.SEED_TEST_PASSWORD }}
+          CLI_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          printf 'SUPABASE_PROJECT_REF=%s\nSUPABASE_URL=%s\nVITE_SUPABASE_URL=%s\nVITE_SUPABASE_ANON_KEY=%s\nSUPABASE_SERVICE_ROLE_KEY=%s\nSEED_TEST_PASSWORD=%s\nSUPABASE_ACCESS_TOKEN=%s\n' "$PROJECT_REF" "$PROJECT_URL" "$PUBLIC_URL" "$PUBLIC_KEY" "$SERVICE_KEY" "$TEST_PASSWORD" "$CLI_TOKEN" > .env.dev
+          cp .env.dev .env
+      - run: npm run check
+      - run: npm run secret:check
+      - run: npm run audit

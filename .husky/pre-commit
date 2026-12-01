@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+staged_paths=$(git diff --cached --name-only)
+if printf '%s\n' "$staged_paths" | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' >/dev/null; then
+  printf '%s\n' 'Blocked: environment files cannot be committed.'
+  exit 1
+fi
+npx lint-staged
