@@ -2276,6 +2276,7 @@ BR19, Section 8.5 | The trigger takes a lock on the guardian email first; new co
 | 47 | Which content may the Phase 2 seed load into the hosted project? | Sections 8.7 and Phase 2 | Owner, 1 Dec 2026: clearly labelled TEST ONLY seed content may be loaded into the approved development project; the development database will be replaced after marking. Never load this content into any other project. | Answered |
 | 48 | How should T-SEC-25a test anonymous Edge Functions in the database test step? | Section 9 SEC25; Phase 2 Step 1 | Owner, 1 Dec 2026: move T-SEC-25a to the integration tests in the phases that build those Edge Functions, and keep its ID in the traceability tables. It is listed in Phase 4 after all four functions exist. | Answered |
 | 49 | May Phases 3–5 proceed without waiting between phases? | Sections 2 and Phases 3–5 | Owner, 3 Dec 2026: Build Phases 3, 4 and 5 in order without waiting for the owner between phases. This replaces the stop-after-each-phase rule for Phases 3–5 only. | Answered |
+| 50 | What is the scope of the 90% coverage thresholds? | Section 12.5; `vitest.config.ts` | Owner, 3 Dec 2026: Restore the planned coverage scope to `src/lib/rules` and `supabase/functions/_shared` at 90%; keep all thresholds unchanged. Widening coverage to all of `src` was the owner?s mistake. | Answered |
 
 ### PRD v0.3 changes this plan depends on
 

@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { hashEmail, isLoginLocked, validateSignUp } from '../../supabase/functions/_shared/auth';
 
 describe('server auth rules', () => {
@@ -70,4 +70,88 @@ describe('server auth rules', () => {
     expect(await hashEmail('n@example.com')).toHaveLength(64);
     expect(await hashEmail('n@example.com')).not.toContain('n@example.com');
   });
+});
+
+it.each([
+  [
+    {
+      name: ' '.repeat(1),
+      email: 'n@example.com',
+      password: 'password1',
+      grade: 9,
+      ageGroup: '18 or older',
+      privacyAccepted: true,
+    },
+    'name',
+  ],
+  [
+    {
+      name: 'N',
+      email: 'bad',
+      password: 'password1',
+      grade: 9,
+      ageGroup: '18 or older',
+      privacyAccepted: true,
+    },
+    'email',
+  ],
+  [
+    {
+      name: 'N',
+      email: 'n@example.com',
+      password: 'password',
+      grade: 9,
+      ageGroup: '18 or older',
+      privacyAccepted: true,
+    },
+    'password',
+  ],
+  [
+    {
+      name: 'N',
+      email: 'n@example.com',
+      password: 'password1',
+      grade: 9.5,
+      ageGroup: '18 or older',
+      privacyAccepted: true,
+    },
+    'grade',
+  ],
+  [
+    {
+      name: 'N',
+      email: 'n@example.com',
+      password: 'password1',
+      grade: 9,
+      ageGroup: 'unknown',
+      privacyAccepted: true,
+    },
+    'age',
+  ],
+  [
+    {
+      name: 'N',
+      email: 'n@example.com',
+      password: 'password1',
+      grade: 9,
+      ageGroup: '18 or older',
+      privacyAccepted: false,
+    },
+    'privacy',
+  ],
+  [
+    {
+      name: 'N',
+      email: 'n@example.com',
+      password: 'password1',
+      grade: 9,
+      ageGroup: '13 to 17',
+      guardianName: '',
+      guardianEmail: 'g@example.com',
+      privacyAccepted: true,
+    },
+    'guardian',
+  ],
+] as const)('reports the specific invalid sign-up field', (body, reason) => {
+  expect(validateSignUp(body)).toEqual({ ok: false, reason });
 });
