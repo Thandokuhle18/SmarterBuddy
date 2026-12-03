@@ -25,6 +25,8 @@ it('T-C-10 opens, closes on Escape, traps focus, and returns focus to its opener
   close.focus();
   fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Tab', shiftKey: true });
   expect(screen.getByRole('button', { name: 'Last action' })).toHaveFocus();
+  fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Tab' });
+  expect(close).toHaveFocus();
   fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(opener).toHaveFocus();

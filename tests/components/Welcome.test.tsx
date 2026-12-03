@@ -17,6 +17,8 @@ it('T-S1-1 shows the welcome copy and links to sign up, log in and the Privacy N
   expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/log-in');
   fireEvent.click(screen.getByRole('button', { name: 'Privacy Notice' }));
   expect(screen.getByRole('dialog', { name: 'Privacy Notice' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+  expect(screen.queryByRole('dialog', { name: 'Privacy Notice' })).not.toBeInTheDocument();
 });
 
 it('T-S1-2 shows the retry error, offline banner and deletion toast states', () => {
@@ -26,7 +28,7 @@ it('T-S1-2 shows the retry error, offline banner and deletion toast states', () 
     </MemoryRouter>,
   );
   expect(screen.getByText('Something went wrong. Try again.')).toBeVisible();
-  expect(screen.getByRole('button', { name: 'Try again' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
   expect(screen.getByText('You are offline. Check your connection and try again.')).toBeVisible();
   expect(screen.getByText('Your account has been deleted.')).toHaveAttribute('role', 'status');
 });

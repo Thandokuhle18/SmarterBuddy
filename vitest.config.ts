@@ -8,7 +8,8 @@ export default defineConfig({
     include: ['tests/unit/**/*.test.ts', 'tests/components/**/*.test.tsx'],
     coverage: {
       provider: 'v8',
-      include: ['src/lib/rules/**/*.ts', 'supabase/functions/_shared/**/*.ts'],
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/types/database.ts'],
       thresholds: { lines: 90, functions: 90, branches: 90, statements: 90 },
     },
   },
