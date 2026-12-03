@@ -9,5 +9,5 @@
   });
 }
 export function preflight(headers: Record<string, string>) {
-  return new Response('ok', { status: 204, headers });
+  return new Response(null, { status: 204, headers });
 }
