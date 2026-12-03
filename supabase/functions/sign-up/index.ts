@@ -1,7 +1,7 @@
 ﻿import { createClient } from 'npm:@supabase/supabase-js@2';
 import { getCorsHeaders } from '../_shared/cors.ts';
-import { sha256, validateSignUp } from '../_shared/auth.ts';
-import { buildGuardianConsentEmail, sendEmail } from '../_shared/email.ts';
+import { validateSignUp } from '../_shared/auth.ts';
+import { createConsentRequest } from '../_shared/consent.ts';
 import { jsonResponse, preflight } from '../_shared/http.ts';
 
 Deno.serve(async (request) => {
@@ -80,15 +80,13 @@ Deno.serve(async (request) => {
   }
 
   const consentStatus = ageGroup === '13 to 17' ? 'Pending' : 'Not needed';
-  const { error: profileError } = await admin
-    .from('learners')
-    .insert({
-      id: data.user.id,
-      display_name: learnerName,
-      grade,
-      age_group: ageGroup,
-      consent_status: consentStatus,
-    });
+  const { error: profileError } = await admin.from('learners').insert({
+    id: data.user.id,
+    display_name: learnerName,
+    grade,
+    age_group: ageGroup,
+    consent_status: consentStatus,
+  });
   if (profileError) {
     await admin.auth.admin.deleteUser(data.user.id).catch(() => {
       console.error('signup_auth_rollback_failed');
@@ -102,20 +100,19 @@ Deno.serve(async (request) => {
 
   let guardianEmailSent = true;
   if (ageGroup === '13 to 17') {
-    const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
-    const rawToken = Array.from(tokenBytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-    const tokenHash = await sha256(rawToken);
     const guardianName = String(body.guardianName).trim();
     const guardianEmail = String(body.guardianEmail).trim().toLowerCase();
-    const { error: consentError } = await admin
-      .from('consent_requests')
-      .insert({
-        learner_id: data.user.id,
-        guardian_name: guardianName,
-        guardian_email: guardianEmail,
-        token_hash: tokenHash,
-      });
-    if (consentError) {
+    const consent = await createConsentRequest({
+      admin,
+      learnerId: data.user.id,
+      learnerName,
+      guardianName,
+      guardianEmail,
+      appBaseUrl,
+      resendApiKey: Deno.env.get('RESEND_API_KEY') ?? '',
+      emailFrom: Deno.env.get('EMAIL_FROM') ?? '',
+    });
+    if (!consent.ok) {
       await admin.auth.admin.deleteUser(data.user.id).catch(() => {
         console.error('signup_consent_rollback_failed');
       });
@@ -125,15 +122,7 @@ Deno.serve(async (request) => {
         cors,
       );
     }
-    const mail = buildGuardianConsentEmail({
-      guardianName,
-      learnerName,
-      link: `${appBaseUrl}/consent?token=${rawToken}`,
-    });
-    guardianEmailSent = await sendEmail(
-      { to: guardianEmail, ...mail },
-      { apiKey: Deno.env.get('RESEND_API_KEY') ?? '', from: Deno.env.get('EMAIL_FROM') ?? '' },
-    );
+    guardianEmailSent = consent.sent;
   }
 
   return jsonResponse({ created: true, consentStatus, guardianEmailSent }, 200, cors);
