@@ -19,6 +19,7 @@ import { sendConsentRequest } from './features/consent/api';
 
 type Learner = {
   name: string;
+  email: string;
   grade: number;
   consentStatus: string;
   guardianName: string;
@@ -79,6 +80,7 @@ export function App() {
         const { data: consent } = await consentQuery.maybeSingle();
         setLearner({
           name: profile.display_name,
+          email: session.user.email ?? '',
           grade: profile.grade,
           consentStatus: profile.consent_status,
           guardianName: consent?.guardian_name ?? '',
@@ -139,6 +141,7 @@ export function App() {
             <GuardianDetails
               guardianName={learner.guardianName}
               guardianEmail={learner.guardianEmail}
+              learnerEmail={learner.email}
               onClose={() => setGuardianDetailsOpen(false)}
               onSent={() => {
                 setGuardianDetailsOpen(false);

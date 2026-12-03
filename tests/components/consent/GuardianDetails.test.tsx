@@ -14,6 +14,7 @@ it('T-M3-1 pre-fills guardian details and sends a request', async () => {
     <GuardianDetails
       guardianName="Lerato Khumalo"
       guardianEmail="lerato.khumalo@example.com"
+      learnerEmail="naledi@example.com"
       onClose={vi.fn()}
       onSent={onSent}
     />,
@@ -22,4 +23,19 @@ it('T-M3-1 pre-fills guardian details and sends a request', async () => {
   expect(screen.getByLabelText('Guardian’s email')).toHaveValue('lerato.khumalo@example.com');
   fireEvent.click(screen.getByRole('button', { name: 'Send request' }));
   await waitFor(() => expect(onSent).toHaveBeenCalledOnce());
+});
+
+it('shows S2 validation messages for invalid guardian details', () => {
+  render(
+    <GuardianDetails
+      guardianName="Lerato Khumalo"
+      guardianEmail="lerato.khumalo@example.com"
+      learnerEmail="naledi@example.com"
+      onClose={vi.fn()}
+      onSent={vi.fn()}
+    />,
+  );
+  fireEvent.change(screen.getByLabelText('Guardian’s full name'), { target: { value: '' } });
+  fireEvent.blur(screen.getByLabelText('Guardian’s full name'));
+  expect(screen.getByText('Enter a name of 1 to 40 characters.')).toBeVisible();
 });
