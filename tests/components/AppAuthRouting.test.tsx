@@ -2,6 +2,11 @@
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it, vi } from 'vitest';
 const consentApi = vi.hoisted(() => ({ send: vi.fn().mockResolvedValue(undefined) }));
+const progressApi = vi.hoisted(() => ({
+  get: vi.fn().mockResolvedValue({ results: [], lessons: [], goals: [], topics: [] }),
+  create: vi.fn().mockResolvedValue(undefined),
+  cancel: vi.fn().mockResolvedValue(undefined),
+}));
 const store = vi.hoisted(() => ({
   getSession: vi.fn(),
   signOut: vi.fn(),
@@ -20,11 +25,16 @@ vi.mock('../../src/features/lessons/api', () => ({
   submitPractice: vi.fn(),
   completeLesson: vi.fn(),
 }));
+vi.mock('../../src/features/progress/api', () => ({
+  getProgress: progressApi.get,
+  createGoal: progressApi.create,
+  cancelGoal: progressApi.cancel,
+}));
 import { App } from '../../src/App';
 
 const routeTitles = [
-  ['/progress', 'Progress and Goals'],
-  ['/goals', 'Progress and Goals'],
+  ['/progress', 'Your progress'],
+  ['/goals', 'Your progress'],
   ['/careers', 'Career Explorer'],
   ['/career/nurse', 'Career Details'],
 ] as const;

@@ -1,5 +1,5 @@
 begin;
-select plan(41);
+select plan(42);
 select set_config('test.naledi_id',(select id::text from auth.users where email='naledi.k@example.com'),true);
 select set_config('test.sipho_id',(select id::text from auth.users where email='sipho.d@example.com'),true);
 insert into public.topics(subject,title,grade,description)
@@ -49,6 +49,15 @@ select is((select count(*) from public.topics),2::bigint,
   'T-SEC-7a Naledi sees the two published Grade 10 topics');
 select is((select count(*) from public.topics where grade<>10 or not published),0::bigint,
   'T-SEC-7b Naledi sees no other grade or unpublished topic');
+reset role;
+update public.topics set grade=9 where title='TEST ONLY Solving linear equations';
+set local role authenticated;
+select is((select count(*) from public.topics where title='TEST ONLY Solving linear equations'),1::bigint,
+  'T-BR8-1 learner can read an earlier-grade topic with their own quiz history');
+reset role;
+update public.topics set grade=10 where title='TEST ONLY Solving linear equations';
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub',current_setting('test.naledi_id'),'role','authenticated')::text,true);
 select throws_ok($$select id from public.questions limit 1$$,'42501',null,
   'T-SEC-9b Naledi cannot select quiz questions');
 select is((select count(*) from public.quiz_attempts where learner_id=auth.uid()),3::bigint,

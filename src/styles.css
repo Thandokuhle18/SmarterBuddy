@@ -1652,3 +1652,136 @@ input:focus-visible {
     padding: var(--sb-space-8);
   }
 }
+
+.progress-section {
+  display: grid;
+  gap: var(--sb-space-4);
+  margin-block: var(--sb-space-8);
+}
+.section-heading,
+.progress-result-card__top,
+.progress-goal-card__heading,
+.progress-result-card__scores,
+.progress-goal-card__scores {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sb-space-4);
+}
+.section-heading > span,
+.progress-result-card__top p,
+.progress-result-card__scores > span {
+  color: var(--sb-ink-muted);
+}
+.progress-results,
+.progress-lessons,
+.progress-goals {
+  display: grid;
+  gap: var(--sb-space-4);
+}
+.progress-result-card h3,
+.progress-goal-card h3 {
+  margin: var(--sb-space-2) 0;
+}
+.progress-result-card__scores {
+  border-top: 1px solid var(--sb-row-border);
+  margin-top: var(--sb-space-4);
+  padding-top: var(--sb-space-4);
+}
+.progress-result-card__scores > div {
+  display: grid;
+  gap: var(--sb-space-1);
+}
+.progress-result-card__scores strong {
+  color: var(--sb-forest-800);
+  font-size: var(--sb-text-xl);
+}
+.progress-lessons > article {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sb-space-4);
+}
+.progress-goal-card__scores {
+  border-block: 1px solid var(--sb-row-border);
+  margin-block: var(--sb-space-4);
+  padding-block: var(--sb-space-4);
+}
+.goal-career,
+.goal-date-passed {
+  width: fit-content;
+  padding: var(--sb-space-2) var(--sb-space-3);
+  background: var(--sb-mist-warm);
+  border-radius: var(--sb-radius-card);
+}
+.goal-status {
+  padding: var(--sb-space-1) var(--sb-space-3);
+  border-radius: var(--sb-radius-card);
+  font-weight: 600;
+}
+.goal-status--active {
+  background: var(--sb-sage-mist);
+  color: var(--sb-forest-900);
+}
+.goal-status--completed {
+  background: var(--sb-badge-strong-bg);
+  color: var(--sb-forest-900);
+}
+.goal-status--cancelled {
+  background: var(--sb-mist);
+  color: var(--sb-ink-muted);
+}
+.button--text-danger {
+  background: transparent;
+  border: 0;
+  color: var(--sb-error);
+  text-decoration: underline;
+  justify-self: end;
+}
+.goal-form {
+  display: grid;
+  gap: var(--sb-space-4);
+  padding: var(--sb-space-6);
+  border: 1px solid var(--sb-row-border);
+  border-radius: var(--sb-radius-card);
+  background: var(--sb-glass);
+}
+.goal-form label {
+  display: grid;
+  gap: var(--sb-space-2);
+  color: var(--sb-ink);
+  font-weight: 600;
+}
+.goal-form input,
+.goal-form select {
+  width: 100%;
+  min-height: var(--sb-size-button);
+  padding: var(--sb-space-3);
+  border: 1px solid var(--sb-row-border);
+  border-radius: var(--sb-radius-input);
+  background: var(--sb-white);
+  color: var(--sb-ink);
+}
+.goal-form [role='alert'],
+.progress-section > [role='alert'] {
+  color: var(--sb-error);
+}
+.goal-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sb-space-3);
+}
+.progress-loading {
+  display: grid;
+  gap: var(--sb-space-4);
+}
+.progress-loading span {
+  min-height: 7rem;
+  border-radius: var(--sb-radius-card);
+  background: var(--sb-mist-warm);
+  animation: sb-pulse 1.4s ease-in-out infinite;
+}
+@media (min-width: 768px) {
+  .progress-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
