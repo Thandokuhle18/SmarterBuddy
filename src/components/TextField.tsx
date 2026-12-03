@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+import { tokens } from '../theme/tokens';
 
 type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
@@ -36,7 +37,11 @@ export function TextField({ label, error, id, type = 'text', ...props }: TextFie
             aria-label={visible ? 'Hide password' : 'Show password'}
             onClick={() => setVisible((current) => !current)}
           >
-            {visible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+            {visible ? (
+              <EyeOff aria-hidden="true" size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
+            ) : (
+              <Eye aria-hidden="true" size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
+            )}
           </button>
         )}
       </div>

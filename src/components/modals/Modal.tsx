@@ -1,5 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { tokens } from '../../theme/tokens';
 
 type ModalProps = {
   open: boolean;
@@ -72,7 +73,7 @@ export function Modal({ open, title, onClose, children, icon }: ModalProps) {
             onClick={onClose}
             aria-label={`Close ${title}`}
           >
-            <X aria-hidden="true" />
+            <X aria-hidden="true" size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
           </button>
         </header>
         {children}

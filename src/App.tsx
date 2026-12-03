@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Welcome } from './pages/Welcome';
+import { DesignPreview } from './pages/DesignPreview';
 
 export function App() {
   const location = useLocation();
@@ -17,6 +18,8 @@ export function App() {
       window.removeEventListener('online', goOnline);
     };
   }, []);
+
+  if (import.meta.env.DEV && location.pathname === '/__design') return <DesignPreview />;
 
   return <Welcome offline={offline} toast={toast} />;
 }
