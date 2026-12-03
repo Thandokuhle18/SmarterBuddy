@@ -14,6 +14,34 @@ vi.mock('../../src/lib/supabase', () => ({
 }));
 import { App } from '../../src/App';
 
+const routeTitles = [
+  ['/progress', 'Progress and Goals'],
+  ['/goals', 'Progress and Goals'],
+  ['/careers', 'Career Explorer'],
+  ['/career/nurse', 'Career Details'],
+  ['/quiz/cells', 'Quiz'],
+  ['/results/cells', 'Quiz Results'],
+  ['/lesson/cells', 'Lesson'],
+] as const;
+
+it.each(routeTitles)('keeps the Phase 3 placeholder route for %s', async (path, title) => {
+  localStorage.setItem('sb-session-started-at', String(Date.now()));
+  store.getSession.mockResolvedValue({ data: { session: { user: { id: 'id' } } } });
+  store.maybeSingle.mockResolvedValue({
+    data: { display_name: 'Naledi', grade: 10, consent_status: 'Not needed' },
+  });
+  store.eq.mockReturnValue({ maybeSingle: store.maybeSingle });
+  store.select.mockReturnValue({ eq: store.eq });
+  store.from.mockReturnValue({ select: store.select });
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+  await waitFor(() => expect(screen.getByRole('heading', { name: title })).toBeVisible());
+  localStorage.clear();
+});
+
 it('routes authenticated learners to the AppShell and greeting-only home', async () => {
   localStorage.setItem('sb-session-started-at', String(Date.now()));
   store.getSession.mockResolvedValue({ data: { session: { user: { id: 'id' } } } });

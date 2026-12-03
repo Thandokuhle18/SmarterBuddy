@@ -6,3 +6,11 @@ Run these checks on a real phone with Chrome on the same Wi-Fi as the developmen
 - [ ] Open M5 from S1 and compare its layout and spacing beside `docs/designs/M5.png`. Confirm all nine sections, exact wording and Supabase Europe storage text.
 - [ ] Confirm `.env` is not shown by `git status --short`.
 - [ ] Confirm the pre-commit hook rejects a staged fake key without committing it.
+
+# Phase 3 manual checks
+
+- [ ] In Chrome on a phone-sized screen, sign up using the hosted development app and open the verification email sent to the owner address; then log in.
+- [ ] Reset a password from the email link and log in with the new password.
+- [ ] Try five wrong passwords and confirm the lock message appears.
+- [ ] Delete a test account and confirm in the Supabase Dashboard for project `uhbavkztyvtqfngsgmji` that all related records are gone.
+- [ ] Compare S2, S3, S4, M1 and M2 beside their design files.

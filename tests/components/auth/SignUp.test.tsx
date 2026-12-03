@@ -2,7 +2,6 @@
 import { expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { SignUp } from '../../../src/features/auth/SignUp';
-import { signUp } from '../../../src/features/auth/api';
 const { mockSignUp } = vi.hoisted(() => ({ mockSignUp: vi.fn().mockResolvedValue({}) }));
 vi.mock('../../../src/features/auth/api', () => ({
   signUp: (...args: unknown[]) => mockSignUp(...args),

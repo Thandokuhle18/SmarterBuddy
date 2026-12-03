@@ -2189,6 +2189,7 @@ In F1, S1 and M5 are built in Phase 1 (Foundation), S2–S4, M1 and M2 in Phase 
 | Phase | Date | Status | Automated tests (passed / total) | Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
 | — | — | Not started | — | — | — |
+| 3 | 3 Dec 2026 | In progress | Unit/component 92/92; database 168/168; integration 5/5; E2E 0/1 | WIP pending | Coverage thresholds pass (rules/shared 100% statements); full `npm run check` passed against `uhbavkztyvtqfngsgmji`; deployed `sign-up`, `log-in`, and `delete-account`. E2E sign-up remains blocked by the hosted function origin configuration; see `docs/MANUAL_TESTS.md`. |
 
 ---
 

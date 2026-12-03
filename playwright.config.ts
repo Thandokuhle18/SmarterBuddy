@@ -5,13 +5,13 @@ export default defineConfig({
   fullyParallel: false,
   use: {
     ...devices['Desktop Chrome'],
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: 'http://localhost:5173',
     channel: 'chrome',
     viewport: { width: 360, height: 800 },
   },
   webServer: {
-    command: 'npm run dev -- --host 127.0.0.1 --port 4173',
-    port: 4173,
+    command: 'npm run dev -- --host localhost --port 5173',
+    port: 5173,
     reuseExistingServer: !process.env.CI,
   },
 });
