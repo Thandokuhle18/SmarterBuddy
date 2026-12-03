@@ -12,8 +12,18 @@ import { OfflineBanner } from './components/OfflineBanner';
 import { supabase } from './lib/supabase';
 import { isSessionExpired } from './lib/rules/session';
 import { useOfflineStatus } from './lib/hooks/useOfflineStatus';
+import { GuardianConsent } from './features/consent/GuardianConsent';
+import { ConsentWaiting } from './features/consent/ConsentWaiting';
+import { GuardianDetails } from './features/consent/GuardianDetails';
+import { sendConsentRequest } from './features/consent/api';
 
-type Learner = { name: string; grade: number; consentStatus: string };
+type Learner = {
+  name: string;
+  grade: number;
+  consentStatus: string;
+  guardianName: string;
+  guardianEmail: string;
+};
 const titleForPath = (path: string) => {
   if (path === '/progress' || path === '/goals') return 'Progress and Goals';
   if (path === '/careers') return 'Career Explorer';
@@ -30,6 +40,9 @@ export function App() {
   const toast = (location.state as { toast?: string } | null)?.toast;
   const offline = useOfflineStatus();
   const [learner, setLearner] = useState<Learner | null>(null);
+  const [guardianDetailsOpen, setGuardianDetailsOpen] = useState(false);
+  const [requestSent, setRequestSent] = useState(false);
+  const [consentRefresh, setConsentRefresh] = useState(0);
   useEffect(() => {
     let active = true;
     void supabase.auth.getSession().then(async ({ data }) => {
@@ -56,17 +69,27 @@ export function App() {
         .eq('id', session.user.id)
         .maybeSingle();
       if (active && profile) {
+        let consentQuery = supabase
+          .from('consent_requests')
+          .select('guardian_name,guardian_email')
+          .eq('learner_id', session.user.id);
+        if (typeof consentQuery.order === 'function') {
+          consentQuery = consentQuery.order('created_at', { ascending: false }).limit(1);
+        }
+        const { data: consent } = await consentQuery.maybeSingle();
         setLearner({
           name: profile.display_name,
           grade: profile.grade,
           consentStatus: profile.consent_status,
+          guardianName: consent?.guardian_name ?? '',
+          guardianEmail: consent?.guardian_email ?? '',
         });
       }
     });
     return () => {
       active = false;
     };
-  }, [location.pathname, navigate]);
+  }, [location.pathname, navigate, consentRefresh]);
 
   if (location.pathname === '/__design') {
     return import.meta.env.DEV ? <DesignPreview /> : <Welcome offline={offline} toast={toast} />;
@@ -80,6 +103,7 @@ export function App() {
   if (location.pathname === '/signup' || location.pathname === '/sign-up') return <SignUp />;
   if (location.pathname === '/login' || location.pathname === '/log-in') return <LogIn />;
   if (location.pathname === '/reset-password') return <ResetPassword />;
+  if (location.pathname === '/consent') return <GuardianConsent />;
   if (location.pathname === '/privacy') return <Welcome offline={offline} toast={toast} />;
 
   if (location.pathname !== '/' && location.pathname !== '/welcome') {
@@ -93,13 +117,47 @@ export function App() {
     }
     const title = titleForPath(location.pathname);
     if (location.pathname !== '/home' && !title) return <Navigate to="/" replace />;
-    const screen =
-      location.pathname === '/home' ? (
+    const waiting =
+      location.pathname === '/home' &&
+      learner.consentStatus !== 'Approved' &&
+      learner.consentStatus !== 'Not needed';
+    let screen;
+    if (waiting) {
+      screen = (
+        <>
+          <AppHeader />
+          <ConsentWaiting
+            status={learner.consentStatus as 'Pending' | 'Declined' | 'Expired'}
+            guardianEmail={learner.guardianEmail}
+            onResend={() =>
+              sendConsentRequest(learner.guardianName, learner.guardianEmail).then(() => undefined)
+            }
+            onDetails={() => setGuardianDetailsOpen(true)}
+            requestSent={requestSent}
+          />
+          {guardianDetailsOpen && (
+            <GuardianDetails
+              guardianName={learner.guardianName}
+              guardianEmail={learner.guardianEmail}
+              onClose={() => setGuardianDetailsOpen(false)}
+              onSent={() => {
+                setGuardianDetailsOpen(false);
+                setRequestSent(true);
+                setConsentRefresh((value) => value + 1);
+              }}
+            />
+          )}
+        </>
+      );
+    } else if (location.pathname === '/home') {
+      screen = (
         <>
           <AppHeader />
           <h1>Hello, {learner.name}!</h1>
         </>
-      ) : (
+      );
+    } else {
+      screen = (
         <>
           <AppHeader back />
           <GlassCard>
@@ -107,9 +165,11 @@ export function App() {
           </GlassCard>
         </>
       );
+    }
     return (
       <AppShell
         greeting={`Hello, ${learner.name}!`}
+        showNavigation={!waiting}
         navItems={[
           { label: 'Home', href: '/home', icon: 'home' },
           { label: 'Progress', href: '/progress', icon: 'award' },

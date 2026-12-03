@@ -21,9 +21,14 @@ const icons: Record<AppNavIcon, LucideIcon> = {
 };
 
 export type AppNavItem = { label: string; href: string; icon: AppNavIcon };
-type AppShellProps = { children: ReactNode; greeting: string; navItems: AppNavItem[] };
+type AppShellProps = {
+  children: ReactNode;
+  greeting: string;
+  navItems: AppNavItem[];
+  showNavigation?: boolean;
+};
 
-export function AppShell({ children, greeting, navItems }: AppShellProps) {
+export function AppShell({ children, greeting, navItems, showNavigation = true }: AppShellProps) {
   return (
     <div className="app-shell">
       <svg
@@ -45,22 +50,24 @@ export function AppShell({ children, greeting, navItems }: AppShellProps) {
           d="M0 390c198-70 371-48 555 24s328 80 508 10 266-78 377-44v140H0z"
         />
       </svg>
-      <nav className="app-shell__navigation" aria-label="Main navigation">
-        {navItems.map(({ label, href, icon }) => {
-          const Icon = icons[icon];
-          return (
-            <NavLink
-              className={({ isActive }) => `app-shell__nav-link${isActive ? ' is-active' : ''}`}
-              key={href}
-              to={href}
-              end
-            >
-              <Icon aria-hidden="true" size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
-              <span>{label}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
+      {showNavigation && (
+        <nav className="app-shell__navigation" aria-label="Main navigation">
+          {navItems.map(({ label, href, icon }) => {
+            const Icon = icons[icon];
+            return (
+              <NavLink
+                className={({ isActive }) => `app-shell__nav-link${isActive ? ' is-active' : ''}`}
+                key={href}
+                to={href}
+                end
+              >
+                <Icon aria-hidden="true" size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
+                <span>{label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
+      )}
       <div className="app-shell__content">
         <header className="app-shell__topbar">
           <div className="app-shell__greeting">{greeting}</div>

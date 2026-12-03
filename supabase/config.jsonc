@@ -461,6 +461,9 @@
   "functions": {
     "sign-up": { "verify_jwt": false },
     "log-in": { "verify_jwt": false },
+    "get-consent-request": { "verify_jwt": false },
+    "record-consent": { "verify_jwt": false },
+    "send-consent": { "verify_jwt": true },
     "delete-account": { "verify_jwt": true },
   },
 

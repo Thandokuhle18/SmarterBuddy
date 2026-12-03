@@ -14,3 +14,9 @@ Run these checks on a real phone with Chrome on the same Wi-Fi as the developmen
 - [ ] Try five wrong passwords and confirm the lock message appears.
 - [ ] Delete a test account and confirm in the Supabase Dashboard for project `uhbavkztyvtqfngsgmji` that all related records are gone.
 - [ ] Compare S2, S3, S4, M1 and M2 beside their design files.
+
+# Phase 4 manual checks
+
+- [ ] Use an address you control to sign up as a learner aged 13 to 17; confirm the guardian email has the exact subject and body, opens S5, and the link works once.
+- [ ] Compare S5 and M3 beside `docs/designs/S5.png` and `docs/designs/M3.png`; compare Pending, Declined and Expired S6 consent states beside `docs/designs/S6.png`.
+- [ ] Confirm a pending learner cannot open lessons, quizzes, progress or careers, and that approved consent returns the learner to the normal dashboard.
