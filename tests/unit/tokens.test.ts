@@ -42,6 +42,12 @@ describe('design tokens', () => {
       sageOnDark: '#CFDFD4',
       rowBorder: 'rgba(28,51,38,0.12)',
       progressTrack: 'rgba(28,51,38,0.12)',
+      badgeNeedsPracticeText: '#8A5A00',
+      badgeNeedsPracticeBg: '#F6EAD5',
+      badgeDevelopingText: '#7A4A2E',
+      badgeDevelopingBg: '#F3E4DA',
+      badgeStrongText: '#246B45',
+      badgeStrongBg: '#E3F0E8',
     });
     expect(tokens.font).toEqual({
       family: 'Inter, sans-serif',

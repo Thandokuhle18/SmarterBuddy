@@ -24,8 +24,8 @@ export type AppNavItem = { label: string; href: string; icon: AppNavIcon };
 type AppShellProps = {
   children: ReactNode;
   greeting: string;
-  navItems: AppNavItem[];
   showNavigation?: boolean;
+  navItems: AppNavItem[];
 };
 
 export function AppShell({ children, greeting, navItems, showNavigation = true }: AppShellProps) {
@@ -69,24 +69,26 @@ export function AppShell({ children, greeting, navItems, showNavigation = true }
         </nav>
       )}
       <div className="app-shell__content">
-        <header className="app-shell__topbar">
-          {showNavigation ? (
-            <div className="app-shell__greeting">{greeting}</div>
-          ) : (
-            <h1 className="app-shell__greeting">{greeting}</h1>
-          )}
-          <div className="app-shell__topbar-chips" aria-hidden="true">
-            <span>
-              <Pencil size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
-            </span>
-            <span>
-              <Sun size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
-            </span>
-            <span>
-              <Settings size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
-            </span>
-          </div>
-        </header>
+        {greeting && (
+          <header className="app-shell__topbar">
+            {showNavigation ? (
+              <div className="app-shell__greeting">{greeting}</div>
+            ) : (
+              <h1 className="app-shell__greeting">{greeting}</h1>
+            )}
+            <div className="app-shell__topbar-chips" aria-hidden="true">
+              <span>
+                <Pencil size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
+              </span>
+              <span>
+                <Sun size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
+              </span>
+              <span>
+                <Settings size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
+              </span>
+            </div>
+          </header>
+        )}
         <main className="app-shell__main">{children}</main>
       </div>
     </div>

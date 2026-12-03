@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Welcome } from './pages/Welcome';
 import { DesignPreview } from './pages/DesignPreview';
@@ -16,6 +16,11 @@ import { GuardianConsent } from './features/consent/GuardianConsent';
 import { ConsentWaiting } from './features/consent/ConsentWaiting';
 import { GuardianDetails } from './features/consent/GuardianDetails';
 import { sendConsentRequest } from './features/consent/api';
+import { Dashboard } from './features/lessons/Dashboard';
+import { Lesson } from './features/lessons/Lesson';
+import { completeLesson, getDashboard, getLesson, submitPractice } from './features/lessons/api';
+import type { DashboardData } from './features/lessons/Dashboard';
+import type { LessonViewData } from './features/lessons/Lesson';
 
 type Learner = {
   name: string;
@@ -25,6 +30,69 @@ type Learner = {
   guardianName: string;
   guardianEmail: string;
 };
+
+function DashboardRoute({ learner, offline }: { learner: Learner; offline: boolean }) {
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(false);
+    try {
+      setData(await getDashboard(learner.grade));
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, [learner.grade]);
+  useEffect(() => {
+    void load();
+  }, [load]);
+  return (
+    <Dashboard
+      name={learner.name}
+      grade={learner.grade}
+      data={data}
+      loading={loading}
+      error={error}
+      offline={offline}
+      onRetry={() => void load()}
+    />
+  );
+}
+
+function LessonRoute({ lessonId, offline }: { lessonId: string; offline: boolean }) {
+  const [lesson, setLesson] = useState<LessonViewData | null>(null);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setLesson(null);
+    void getLesson(lessonId)
+      .then((value) => {
+        if (active) setLesson(value);
+      })
+      .catch(() => {
+        if (active) setLesson(null);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [lessonId]);
+  return (
+    <Lesson
+      lesson={lesson}
+      loading={loading}
+      offline={offline}
+      onSubmitPractice={submitPractice}
+      onComplete={completeLesson}
+    />
+  );
+}
 const titleForPath = (path: string) => {
   if (path === '/progress' || path === '/goals') return 'Progress and Goals';
   if (path === '/careers') return 'Career Explorer';
@@ -123,10 +191,17 @@ export function App() {
       location.pathname === '/home' &&
       learner.consentStatus !== 'Approved' &&
       learner.consentStatus !== 'Not needed';
-    let screen;
     if (waiting) {
-      screen = (
-        <>
+      return (
+        <AppShell
+          greeting={`Hello, ${learner.name}!`}
+          showNavigation={false}
+          navItems={[
+            { label: 'Home', href: '/home', icon: 'home' },
+            { label: 'Progress', href: '/progress', icon: 'award' },
+            { label: 'Careers', href: '/careers', icon: 'compass' },
+          ]}
+        >
           <AppHeader />
           <ConsentWaiting
             status={learner.consentStatus as 'Pending' | 'Declined' | 'Expired'}
@@ -150,29 +225,26 @@ export function App() {
               }}
             />
           )}
-        </>
-      );
-    } else if (location.pathname === '/home') {
-      screen = (
-        <>
-          <AppHeader />
-          <h1>Hello, {learner.name}!</h1>
-        </>
-      );
-    } else {
-      screen = (
-        <>
-          <AppHeader back />
-          <GlassCard>
-            <h1>{title}</h1>
-          </GlassCard>
-        </>
+        </AppShell>
       );
     }
+    if (location.pathname === '/home')
+      return <DashboardRoute learner={learner} offline={offline} />;
+    if (location.pathname.startsWith('/lesson/')) {
+      const lessonId = decodeURIComponent(location.pathname.slice('/lesson/'.length));
+      return <LessonRoute lessonId={lessonId} offline={offline} />;
+    }
+    const screen = (
+      <>
+        <AppHeader back />
+        <GlassCard>
+          <h1>{title}</h1>
+        </GlassCard>
+      </>
+    );
     return (
       <AppShell
         greeting={`Hello, ${learner.name}!`}
-        showNavigation={!waiting}
         navItems={[
           { label: 'Home', href: '/home', icon: 'home' },
           { label: 'Progress', href: '/progress', icon: 'award' },

@@ -39,3 +39,38 @@ it('shows S2 validation messages for invalid guardian details', () => {
   fireEvent.blur(screen.getByLabelText('Guardian’s full name'));
   expect(screen.getByText('Enter a name of 1 to 40 characters.')).toBeVisible();
 });
+
+it('validates guardian email against learner address and closes on cancel', () => {
+  const onClose = vi.fn();
+  render(
+    <GuardianDetails
+      guardianName="Guardian"
+      guardianEmail="not-an-email"
+      learnerEmail="naledi@example.com"
+      onClose={onClose}
+      onSent={vi.fn()}
+    />,
+  );
+  fireEvent.submit(screen.getByRole('button', { name: 'Send request' }).closest('form')!);
+  expect(screen.getByText('Enter a valid email address for your guardian.')).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Send request' })).toBeDisabled();
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+  expect(onClose).toHaveBeenCalledOnce();
+});
+
+it('shows a send failure while keeping the form available for retry', async () => {
+  mockSend.mockRejectedValueOnce(new Error('rate_limited'));
+  render(
+    <GuardianDetails
+      guardianName="Guardian"
+      guardianEmail="guardian@example.com"
+      learnerEmail="naledi@example.com"
+      onClose={vi.fn()}
+      onSent={vi.fn()}
+    />,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Send request' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Try again.');
+  fireEvent.click(screen.getByRole('button', { name: 'Send request' }));
+  expect(mockSend).toHaveBeenCalledTimes(2);
+});

@@ -466,6 +466,10 @@ export type Database = {
         Args: { learner: string; topic: string };
         Returns: boolean;
       };
+      record_guardian_consent: {
+        Args: { p_decision: string; p_token_hash: string };
+        Returns: string;
+      };
       sast_today: { Args: Record<PropertyKey, never>; Returns: string };
       start_lesson: {
         Args: { lesson_id: string };
