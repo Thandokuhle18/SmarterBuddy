@@ -609,9 +609,11 @@ input:focus-visible {
   backdrop-filter: blur(20px) saturate(140%);
 }
 .app-shell__greeting {
+  margin: 0;
   padding: var(--sb-space-3) var(--sb-space-5);
   color: var(--sb-ink);
   font-size: var(--sb-font-size-supporting);
+  font-weight: 500;
 }
 .app-shell__topbar-chips {
   display: flex;

@@ -70,7 +70,11 @@ export function AppShell({ children, greeting, navItems, showNavigation = true }
       )}
       <div className="app-shell__content">
         <header className="app-shell__topbar">
-          <div className="app-shell__greeting">{greeting}</div>
+          {showNavigation ? (
+            <div className="app-shell__greeting">{greeting}</div>
+          ) : (
+            <h1 className="app-shell__greeting">{greeting}</h1>
+          )}
           <div className="app-shell__topbar-chips" aria-hidden="true">
             <span>
               <Pencil size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
