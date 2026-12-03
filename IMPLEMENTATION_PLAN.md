@@ -2190,6 +2190,8 @@ In F1, S1 and M5 are built in Phase 1 (Foundation), S2–S4, M1 and M2 in Phase 
 | --- | --- | --- | --- | --- | --- |
 | — | — | Not started | — | — | — |
 | 3 | 3 Dec 2026 | Complete; owner manual checks pending | Unit/component 93/93; database 168/168; integration 5/5; E2E fixme | Phase 3: Accounts and sign-up | Full `npm run check` passed against `uhbavkztyvtqfngsgmji`. Fixed the Edge Function preflight crash by returning a null body for status 204; verified OPTIONS 204 and validation POST 400. Fresh plus-address sign-up reached the confirmation screen once, then failed intermittently, so T-E2E-1 is marked fixme. Real-email sign-up and inbox verification are recorded in `docs/MANUAL_TESTS.md`. |
+| 4 | 3 Dec 2026 | Automated checks passed; E2E and owner manual checks pending | Unit/component 146/146; database passed; integration 5/5 | Phase 4: Guardian consent | Full `npm.cmd run check` passed against `uhbavkztyvtqfngsgmji`. Consent routing, waiting states and guardian details remain available alongside the Phase 5 routes. Consent E2E and owner email/design checks remain pending. |
+| 5 | 3 Dec 2026 | Automated checks passed; E2E and owner manual checks pending | Unit/component 146/146; database passed; integration 5/5; coverage 93.98% statements, 91.08% branches, 92.14% functions, 96.56% lines | Phase 5: Lessons, lesson first | Full `npm.cmd run check` passed against `uhbavkztyvtqfngsgmji`; regenerated `src/types/database.ts`. Added lesson/consent API and route behavior tests. Lesson E2E and owner phone/network/design checks remain pending. |
 
 ---
 
