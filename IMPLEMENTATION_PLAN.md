@@ -2272,6 +2272,7 @@ BR19, Section 8.5 | The trigger takes a lock on the guardian email first; new co
 | 46 | Which region hosts the development project? | Section 4.1, 4.2, 6, 12 and Phases 1-10 | Owner, 1 Dec 2026 (D3): The Supabase development project is in a Europe region, not South Africa (Cape Town), because Cape Town was not available. The Vercel demo uses only `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as front-end variables. | Answered |
 | 47 | Which content may the Phase 2 seed load into the hosted project? | Sections 8.7 and Phase 2 | Owner, 1 Dec 2026: clearly labelled TEST ONLY seed content may be loaded into the approved development project; the development database will be replaced after marking. Never load this content into any other project. | Answered |
 | 48 | How should T-SEC-25a test anonymous Edge Functions in the database test step? | Section 9 SEC25; Phase 2 Step 1 | Owner, 1 Dec 2026: move T-SEC-25a to the integration tests in the phases that build those Edge Functions, and keep its ID in the traceability tables. It is listed in Phase 4 after all four functions exist. | Answered |
+| 49 | May Phases 3–5 proceed without waiting between phases? | Sections 2 and Phases 3–5 | Owner, 3 Dec 2026: Build Phases 3, 4 and 5 in order without waiting for the owner between phases. This replaces the stop-after-each-phase rule for Phases 3–5 only. | Answered |
 
 ### PRD v0.3 changes this plan depends on
 
