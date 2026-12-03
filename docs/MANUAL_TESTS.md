@@ -14,3 +14,9 @@ Run these checks on a real phone with Chrome on the same Wi-Fi as the developmen
 - [ ] Try five wrong passwords and confirm the lock message appears.
 - [ ] Delete a test account and confirm in the Supabase Dashboard for project `uhbavkztyvtqfngsgmji` that all related records are gone.
 - [ ] Compare S2, S3, S4, M1 and M2 beside their design files.
+
+# Phase 5 manual checks
+
+- [ ] On a real phone, open a lesson and try to finish immediately. The "Mark as complete" button stays disabled until the lesson is read to the end, a practice answer is submitted, and the server study countdown finishes.
+- [ ] In the browser Network tab, confirm the practice answer is absent from lesson responses and appears only after submitting a non-empty answer with "Show answer".
+- [ ] Compare S6 and S9 on a phone beside `docs/designs/S6.png` and `docs/designs/S9.png`, including loading, error, empty, offline, study-again and completed states.

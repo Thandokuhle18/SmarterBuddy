@@ -6,9 +6,17 @@ import { tokens } from '../theme/tokens';
 type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
   error?: string;
+  helperText?: string;
 };
 
-export function TextField({ label, error, id, type = 'text', ...props }: TextFieldProps) {
+export function TextField({
+  label,
+  error,
+  helperText,
+  id,
+  type = 'text',
+  ...props
+}: TextFieldProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-error`;
@@ -27,7 +35,7 @@ export function TextField({ label, error, id, type = 'text', ...props }: TextFie
           id={inputId}
           type={inputType}
           aria-invalid={Boolean(error)}
-          aria-describedby={error ? errorId : undefined}
+          aria-describedby={error ? errorId : helperText ? `${inputId}-helper` : undefined}
           {...props}
         />
         {isPassword && (
@@ -48,6 +56,11 @@ export function TextField({ label, error, id, type = 'text', ...props }: TextFie
       {error && (
         <p className="field__error" id={errorId}>
           {error}
+        </p>
+      )}
+      {!error && helperText && (
+        <p className="field__helper" id={`${inputId}-helper`}>
+          {helperText}
         </p>
       )}
     </div>

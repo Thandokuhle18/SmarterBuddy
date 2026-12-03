@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { TopicCard } from '../../src/components/TopicCard';
+import type { StudyState } from '../../src/lib/rules/studyState';
 
 const topic = {
   id: 'topic-1',
@@ -12,7 +13,7 @@ const topic = {
   studyState: 'lesson-needed' as const,
 };
 
-function renderCard(studyState: typeof topic.studyState) {
+function renderCard(studyState: StudyState) {
   return render(
     <MemoryRouter>
       <TopicCard topic={{ ...topic, studyState }} />
@@ -33,6 +34,15 @@ describe('TopicCard', () => {
     );
   });
 
+  it('shows Not started when the learner has no quiz result', () => {
+    render(
+      <MemoryRouter>
+        <TopicCard topic={{ ...topic, level: null }} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('Not started')).toBeVisible();
+  });
+
   it('shows study again before another try after a score below 80 percent', () => {
     renderCard('study-again');
     expect(screen.getByText('Study the lesson again before your next try.')).toBeVisible();
@@ -44,12 +54,28 @@ describe('TopicCard', () => {
 
   it('offers Start quiz or Retake quiz when study is complete', () => {
     const { rerender } = renderCard('quiz-ready');
-    expect(screen.getByRole('link', { name: 'Start quiz' })).toHaveAttribute('href', '/quiz/topic-1');
+    expect(screen.getByRole('link', { name: 'Start quiz' })).toHaveAttribute(
+      'href',
+      '/quiz/topic-1',
+    );
     rerender(
       <MemoryRouter>
         <TopicCard topic={{ ...topic, studyState: 'retake-ready' }} />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('link', { name: 'Retake quiz' })).toHaveAttribute('href', '/quiz/topic-1');
+    expect(screen.getByRole('link', { name: 'Retake quiz' })).toHaveAttribute(
+      'href',
+      '/quiz/topic-1',
+    );
+  });
+
+  it('disables quiz navigation while offline when questions have not been loaded', () => {
+    render(
+      <MemoryRouter>
+        <TopicCard topic={{ ...topic, studyState: 'quiz-ready' }} offline />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('link', { name: 'Start quiz' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Start quiz' })).toBeDisabled();
   });
 });

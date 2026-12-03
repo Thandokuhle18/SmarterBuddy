@@ -62,20 +62,22 @@ export function AppShell({ children, greeting, navItems }: AppShellProps) {
         })}
       </nav>
       <div className="app-shell__content">
-        <header className="app-shell__topbar">
-          <div className="app-shell__greeting">{greeting}</div>
-          <div className="app-shell__topbar-chips" aria-hidden="true">
-            <span>
-              <Pencil size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
-            </span>
-            <span>
-              <Sun size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
-            </span>
-            <span>
-              <Settings size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
-            </span>
-          </div>
-        </header>
+        {greeting && (
+          <header className="app-shell__topbar">
+            <div className="app-shell__greeting">{greeting}</div>
+            <div className="app-shell__topbar-chips" aria-hidden="true">
+              <span>
+                <Pencil size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
+              </span>
+              <span>
+                <Sun size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
+              </span>
+              <span>
+                <Settings size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
+              </span>
+            </div>
+          </header>
+        )}
         <main className="app-shell__main">{children}</main>
       </div>
     </div>

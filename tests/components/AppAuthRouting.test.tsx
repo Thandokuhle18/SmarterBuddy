@@ -1,4 +1,4 @@
-﻿import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it, vi } from 'vitest';
 const store = vi.hoisted(() => ({
@@ -12,6 +12,12 @@ const store = vi.hoisted(() => ({
 vi.mock('../../src/lib/supabase', () => ({
   supabase: { auth: { getSession: store.getSession, signOut: store.signOut }, from: store.from },
 }));
+vi.mock('../../src/features/lessons/api', () => ({
+  getDashboard: vi.fn().mockResolvedValue({ topics: [], goals: [], upNext: null }),
+  getLesson: vi.fn(),
+  submitPractice: vi.fn(),
+  completeLesson: vi.fn(),
+}));
 import { App } from '../../src/App';
 
 const routeTitles = [
@@ -21,7 +27,6 @@ const routeTitles = [
   ['/career/nurse', 'Career Details'],
   ['/quiz/cells', 'Quiz'],
   ['/results/cells', 'Quiz Results'],
-  ['/lesson/cells', 'Lesson'],
 ] as const;
 
 it.each(routeTitles)('keeps the Phase 3 placeholder route for %s', async (path, title) => {
@@ -42,7 +47,7 @@ it.each(routeTitles)('keeps the Phase 3 placeholder route for %s', async (path, 
   localStorage.clear();
 });
 
-it('routes authenticated learners to the AppShell and greeting-only home', async () => {
+it('routes authenticated learners to the AppShell and Phase 5 dashboard', async () => {
   localStorage.setItem('sb-session-started-at', String(Date.now()));
   store.getSession.mockResolvedValue({ data: { session: { user: { id: 'id' } } } });
   store.maybeSingle.mockResolvedValue({
@@ -59,9 +64,11 @@ it('routes authenticated learners to the AppShell and greeting-only home', async
   await waitFor(() =>
     expect(screen.getByRole('heading', { name: 'Hello, Naledi!' })).toBeVisible(),
   );
+  expect(await screen.findByRole('heading', { name: 'Your topics' })).toBeVisible();
   expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
   localStorage.clear();
 });
+
 it('sends a session older than seven days back to sign-in', async () => {
   localStorage.setItem('sb-session-started-at', String(Date.now() - 8 * 24 * 60 * 60 * 1000));
   store.getSession.mockResolvedValue({ data: { session: { user: { id: 'id' } } } });

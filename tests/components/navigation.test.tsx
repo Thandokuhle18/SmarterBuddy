@@ -12,6 +12,12 @@ const mock = vi.hoisted(() => ({
 vi.mock('../../src/lib/supabase', () => ({
   supabase: { auth: { getSession: mock.getSession, signOut: mock.signOut }, from: mock.from },
 }));
+vi.mock('../../src/features/lessons/api', () => ({
+  getDashboard: vi.fn().mockResolvedValue({ topics: [], goals: [], upNext: null }),
+  getLesson: vi.fn(),
+  submitPractice: vi.fn(),
+  completeLesson: vi.fn(),
+}));
 import { App } from '../../src/App';
 
 function profile(consentStatus: string) {

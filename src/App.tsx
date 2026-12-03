@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Welcome } from './pages/Welcome';
 import { DesignPreview } from './pages/DesignPreview';
@@ -12,8 +12,76 @@ import { OfflineBanner } from './components/OfflineBanner';
 import { supabase } from './lib/supabase';
 import { isSessionExpired } from './lib/rules/session';
 import { useOfflineStatus } from './lib/hooks/useOfflineStatus';
+import { Dashboard } from './features/lessons/Dashboard';
+import { Lesson } from './features/lessons/Lesson';
+import { completeLesson, getDashboard, getLesson, submitPractice } from './features/lessons/api';
+import type { DashboardData } from './features/lessons/Dashboard';
+import type { LessonViewData } from './features/lessons/Lesson';
 
 type Learner = { name: string; grade: number; consentStatus: string };
+
+function DashboardRoute({ learner, offline }: { learner: Learner; offline: boolean }) {
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(false);
+    try {
+      setData(await getDashboard(learner.grade));
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, [learner.grade]);
+  useEffect(() => {
+    void load();
+  }, [load]);
+  return (
+    <Dashboard
+      name={learner.name}
+      grade={learner.grade}
+      data={data}
+      loading={loading}
+      error={error}
+      offline={offline}
+      onRetry={() => void load()}
+    />
+  );
+}
+
+function LessonRoute({ lessonId, offline }: { lessonId: string; offline: boolean }) {
+  const [lesson, setLesson] = useState<LessonViewData | null>(null);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setLesson(null);
+    void getLesson(lessonId)
+      .then((value) => {
+        if (active) setLesson(value);
+      })
+      .catch(() => {
+        if (active) setLesson(null);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [lessonId]);
+  return (
+    <Lesson
+      lesson={lesson}
+      loading={loading}
+      offline={offline}
+      onSubmitPractice={submitPractice}
+      onComplete={completeLesson}
+    />
+  );
+}
 const titleForPath = (path: string) => {
   if (path === '/progress' || path === '/goals') return 'Progress and Goals';
   if (path === '/careers') return 'Career Explorer';
@@ -93,20 +161,20 @@ export function App() {
     }
     const title = titleForPath(location.pathname);
     if (location.pathname !== '/home' && !title) return <Navigate to="/" replace />;
-    const screen =
-      location.pathname === '/home' ? (
-        <>
-          <AppHeader />
-          <h1>Hello, {learner.name}!</h1>
-        </>
-      ) : (
-        <>
-          <AppHeader back />
-          <GlassCard>
-            <h1>{title}</h1>
-          </GlassCard>
-        </>
-      );
+    if (location.pathname === '/home')
+      return <DashboardRoute learner={learner} offline={offline} />;
+    if (location.pathname.startsWith('/lesson/')) {
+      const lessonId = decodeURIComponent(location.pathname.slice('/lesson/'.length));
+      return <LessonRoute lessonId={lessonId} offline={offline} />;
+    }
+    const screen = (
+      <>
+        <AppHeader back />
+        <GlassCard>
+          <h1>{title}</h1>
+        </GlassCard>
+      </>
+    );
     return (
       <AppShell
         greeting={`Hello, ${learner.name}!`}
