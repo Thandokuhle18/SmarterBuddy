@@ -3,6 +3,7 @@ const mocks = vi.hoisted(() => ({
   invoke: vi.fn(),
   setSession: vi.fn(),
   resetPasswordForEmail: vi.fn(),
+  resend: vi.fn(),
   updateUser: vi.fn(),
   verifyOtp: vi.fn(),
   signOut: vi.fn(),
@@ -17,6 +18,7 @@ vi.mock('../../src/lib/supabase', () => ({
     auth: {
       setSession: mocks.setSession,
       resetPasswordForEmail: mocks.resetPasswordForEmail,
+      resend: mocks.resend,
       updateUser: mocks.updateUser,
       verifyOtp: mocks.verifyOtp,
       signOut: mocks.signOut,
@@ -29,6 +31,7 @@ import {
   deleteAccount,
   logIn,
   requestPasswordReset,
+  resendVerification,
   signOut,
   signUp,
   updateGrade,
@@ -43,6 +46,7 @@ describe('auth API wrappers', () => {
     mocks.invoke.mockResolvedValue({ data: {}, error: null });
     mocks.setSession.mockResolvedValue({ error: null });
     mocks.resetPasswordForEmail.mockResolvedValue({ error: null });
+    mocks.resend.mockResolvedValue({ error: null });
     mocks.updateUser.mockResolvedValue({ error: null });
     mocks.verifyOtp.mockResolvedValue({ error: null });
     mocks.signOut.mockResolvedValue({ error: null });
@@ -100,4 +104,44 @@ describe('auth API wrappers', () => {
     expect(mocks.from).toHaveBeenCalledWith('learners');
     expect(mocks.eq).toHaveBeenCalledWith('id', 'learner-id');
   });
+});
+it('maps function response errors to their server message and keeps login without a session', async () => {
+  const response = new Response(
+    JSON.stringify({ message: 'This email already has an account. Log in instead?' }),
+    { status: 409 },
+  );
+  mocks.invoke.mockResolvedValueOnce({
+    data: null,
+    error: Object.assign(new Error('function failed'), { context: response }),
+  });
+  await expect(
+    signUp({
+      name: 'N',
+      email: 'n@example.com',
+      password: 'password1',
+      grade: '9',
+      ageGroup: '18 or older',
+      privacyAccepted: true,
+    }),
+  ).rejects.toThrow('This email already has an account. Log in instead?');
+  mocks.invoke.mockResolvedValueOnce({ data: { verified: false }, error: null });
+  await logIn('n@example.com', 'password1');
+  expect(mocks.setSession).not.toHaveBeenCalled();
+});
+it('resends verification and surfaces errors from auth operations', async () => {
+  await resendVerification('n@example.com');
+  mocks.resetPasswordForEmail.mockResolvedValueOnce({ error: new Error('reset') });
+  await expect(requestPasswordReset('n@example.com')).rejects.toThrow('reset');
+  mocks.updateUser.mockResolvedValueOnce({ error: new Error('update') });
+  await expect(updatePassword('password2')).rejects.toThrow('update');
+  mocks.verifyOtp.mockResolvedValueOnce({ error: new Error('expired') });
+  await expect(verifyPasswordRecovery('bad')).rejects.toThrow('expired');
+  mocks.signOut.mockResolvedValueOnce({ error: new Error('logout') });
+  await expect(signOut()).rejects.toThrow('logout');
+});
+it('handles function deletion and grade update errors', async () => {
+  mocks.invoke.mockResolvedValueOnce({ data: null, error: new Error('delete') });
+  await expect(deleteAccount()).rejects.toThrow('delete');
+  mocks.eq.mockResolvedValueOnce({ error: new Error('grade') });
+  await expect(updateGrade(11)).rejects.toThrow('grade');
 });

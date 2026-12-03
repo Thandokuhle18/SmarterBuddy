@@ -212,6 +212,9 @@ export function SignUp() {
             I have read the <Link to="/privacy">Privacy Notice</Link> and agree to the processing of
             my personal information as described in it.
           </label>
+          {Object.values(errors).every((error) => !error) && !privacy && (
+            <p role="alert">Tick the box to continue.</p>
+          )}
           <Button
             type="submit"
             loading={loading}

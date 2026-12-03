@@ -3,7 +3,10 @@ import { expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { SignUp } from '../../../src/features/auth/SignUp';
 import { signUp } from '../../../src/features/auth/api';
-vi.mock('../../../src/features/auth/api', () => ({ signUp: vi.fn().mockResolvedValue({}) }));
+const { mockSignUp } = vi.hoisted(() => ({ mockSignUp: vi.fn().mockResolvedValue({}) }));
+vi.mock('../../../src/features/auth/api', () => ({
+  signUp: (...args: unknown[]) => mockSignUp(...args),
+}));
 const pick = (name: string, value: string) =>
   fireEvent.change(screen.getByLabelText(name), { target: { value } });
 
@@ -40,7 +43,7 @@ it('T-S2-1 validates the form and only shows guardian fields for ages 13 to 17',
   expect(screen.getByRole('button', { name: 'Create account' })).toBeEnabled();
   fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
   await waitFor(() =>
-    expect(signUp).toHaveBeenCalledWith(
+    expect(mockSignUp).toHaveBeenCalledWith(
       expect.objectContaining({
         email: 'learner@example.com',
         guardianEmail: 'guardian@example.com',
@@ -57,4 +60,53 @@ it('shows password validation after leaving the field', () => {
   pick('Password', 'short');
   fireEvent.blur(screen.getByLabelText('Password'));
   expect(screen.getByText('At least 8 characters, including a number.')).toBeInTheDocument();
+});
+
+it('T-US1-2 offers the log-in route for an existing email', async () => {
+  mockSignUp.mockRejectedValueOnce(new Error('This email already has an account. Log in instead?'));
+  render(
+    <MemoryRouter>
+      <SignUp />
+    </MemoryRouter>,
+  );
+  pick('Name', 'Learner');
+  pick('Email', 'learner@example.com');
+  pick('Password', 'password1');
+  pick('Confirm password', 'password1');
+  pick('Grade', '9');
+  pick('Age group', '18 or older');
+  fireEvent.click(screen.getByRole('checkbox'));
+  fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+  await waitFor(() =>
+    expect(
+      screen
+        .getAllByRole('link', { name: 'Log in' })
+        .some((link) => link.getAttribute('href') === '/log-in'),
+    ).toBe(true),
+  );
+});
+it('shows the privacy error once every other field is valid', () => {
+  render(
+    <MemoryRouter>
+      <SignUp />
+    </MemoryRouter>,
+  );
+  pick('Name', 'Learner');
+  pick('Email', 'learner@example.com');
+  pick('Password', 'password1');
+  pick('Confirm password', 'password1');
+  pick('Grade', '9');
+  pick('Age group', '18 or older');
+  expect(screen.getByText('Tick the box to continue.')).toBeVisible();
+});
+it('disables account creation when connectivity drops', () => {
+  render(
+    <MemoryRouter>
+      <SignUp />
+    </MemoryRouter>,
+  );
+  fireEvent(window, new Event('offline'));
+  expect(screen.getByRole('status')).toHaveTextContent(
+    'You are offline. Check your connection and try again.',
+  );
 });

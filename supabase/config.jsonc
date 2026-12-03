@@ -278,17 +278,17 @@
         "user": "resend",
         "pass": "env(RESEND_API_KEY)",
         "admin_email": "env(EMAIL_FROM)",
-        "sender_name": "Smarter Buddy"
+        "sender_name": "Smarter Buddy",
       },
       "template": {
         "confirmation": {
           "subject": "Verify your Smarter Buddy account",
-          "content_path": "./supabase/templates/confirmation.html"
+          "content_path": "./supabase/templates/confirmation.html",
         },
         "recovery": {
           "subject": "Reset your Smarter Buddy password",
-          "content_path": "./supabase/templates/recovery.html"
-        }
+          "content_path": "./supabase/templates/recovery.html",
+        },
       },
 
       // Uncomment to customize email template
@@ -461,7 +461,7 @@
   "functions": {
     "sign-up": { "verify_jwt": false },
     "log-in": { "verify_jwt": false },
-    "delete-account": { "verify_jwt": true }
+    "delete-account": { "verify_jwt": true },
   },
 
   "edge_runtime": {

@@ -7,6 +7,8 @@ import { Button } from '../../components/Button';
 import { TextField } from '../../components/TextField';
 import { isValidPassword } from '../../lib/rules/password';
 import { requestPasswordReset, updatePassword, verifyPasswordRecovery } from './api';
+import { OfflineBanner } from '../../components/OfflineBanner';
+import { useOfflineStatus } from '../../lib/hooks/useOfflineStatus';
 
 export function ResetPassword() {
   const navigate = useNavigate();
@@ -25,8 +27,16 @@ export function ResetPassword() {
   const [confirm, setConfirm] = useState('');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
+  const [passwordTouched, setPasswordTouched] = useState(false);
+  const [confirmTouched, setConfirmTouched] = useState(false);
+  const offline = useOfflineStatus();
+  const passwordError = !isValidPassword(password)
+    ? 'At least 8 characters, including a number.'
+    : '';
+  const confirmError = confirm !== password ? 'Passwords do not match.' : '';
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (offline) return;
     setLoading(true);
     try {
       if (modeB) {
@@ -65,6 +75,7 @@ export function ResetPassword() {
       <GlassCard className="auth-form-card">
         <h1>{modeB ? 'Choose a new password' : 'Reset your password'}</h1>
         {message && <p role="status">{message}</p>}
+        <OfflineBanner forceOffline={offline} />
         <form onSubmit={submit}>
           {modeB ? (
             <>
@@ -73,12 +84,16 @@ export function ResetPassword() {
                 type="password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
+                onBlur={() => setPasswordTouched(true)}
+                error={passwordTouched ? passwordError : ''}
               />
               <TextField
                 label="Confirm new password"
                 type="password"
                 value={confirm}
                 onChange={(event) => setConfirm(event.target.value)}
+                onBlur={() => setConfirmTouched(true)}
+                error={confirmTouched ? confirmError : ''}
               />
             </>
           ) : (

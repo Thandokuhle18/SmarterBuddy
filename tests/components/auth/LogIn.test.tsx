@@ -2,9 +2,10 @@
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it, vi } from 'vitest';
 import { LogIn } from '../../../src/features/auth/LogIn';
-const mockLogin = vi.fn();
+const { mockLogin, mockResend } = vi.hoisted(() => ({ mockLogin: vi.fn(), mockResend: vi.fn() }));
 vi.mock('../../../src/features/auth/api', () => ({
   logIn: (...args: unknown[]) => mockLogin(...args),
+  resendVerification: (...args: unknown[]) => mockResend(...args),
 }));
 
 it('T-EDGE-2 shows the same sign-in error for an unsuccessful attempt', async () => {
@@ -55,4 +56,35 @@ it('T-S3-1 shows banners and links to account flows', () => {
     '/reset-password',
   );
   expect(screen.getByRole('link', { name: 'Create account' })).toHaveAttribute('href', '/signup');
+});
+it('T-US4-2 resends verification and reports resend failures', async () => {
+  mockLogin.mockResolvedValueOnce({ verified: false });
+  mockResend.mockResolvedValueOnce(undefined);
+  render(
+    <MemoryRouter>
+      <LogIn />
+    </MemoryRouter>,
+  );
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'a@example.com' } });
+  fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password1' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Resend email' })).toBeVisible());
+  fireEvent.click(screen.getByRole('button', { name: 'Resend email' }));
+  await waitFor(() => expect(mockResend).toHaveBeenCalledWith('a@example.com'));
+});
+it('shows the lock message returned by the sign-in function', async () => {
+  mockLogin.mockRejectedValueOnce(new Error('Too many attempts. Try again in 15 minutes.'));
+  render(
+    <MemoryRouter>
+      <LogIn />
+    </MemoryRouter>,
+  );
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'a@example.com' } });
+  fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password1' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
+  await waitFor(() =>
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Too many attempts. Try again in 15 minutes.',
+    ),
+  );
 });
