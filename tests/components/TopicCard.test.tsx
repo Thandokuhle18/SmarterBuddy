@@ -5,6 +5,7 @@ import { TopicCard } from '../../src/components/TopicCard';
 
 const topic = {
   id: 'topic-1',
+  lessonId: 'lesson-1',
   subject: 'Mathematics',
   title: 'Solving linear equations',
   level: 'Developing' as const,
