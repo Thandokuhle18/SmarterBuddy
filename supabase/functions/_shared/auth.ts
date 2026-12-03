@@ -10,9 +10,7 @@
 };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-export function validateSignUp(
-  body: SignUpBody,
-):
+export function validateSignUp(body: SignUpBody):
   | { ok: true }
   | {
       ok: false;
@@ -56,8 +54,11 @@ export function isLoginLocked(attemptedAt: string[], now = Date.now()) {
   );
 }
 
-export async function hashEmail(email: string) {
-  const bytes = new TextEncoder().encode(email.trim().toLowerCase());
+export async function sha256(value: string) {
+  const bytes = new TextEncoder().encode(value);
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+export async function hashEmail(email: string) {
+  return sha256(email.trim().toLowerCase());
 }

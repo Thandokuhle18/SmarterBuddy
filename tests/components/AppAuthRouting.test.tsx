@@ -17,7 +17,9 @@ import { App } from '../../src/App';
 it('routes authenticated learners to the AppShell and greeting-only home', async () => {
   localStorage.setItem('sb-session-started-at', String(Date.now()));
   store.getSession.mockResolvedValue({ data: { session: { user: { id: 'id' } } } });
-  store.maybeSingle.mockResolvedValue({ data: { display_name: 'Naledi', grade: 10 } });
+  store.maybeSingle.mockResolvedValue({
+    data: { display_name: 'Naledi', grade: 10, consent_status: 'Not needed' },
+  });
   store.eq.mockReturnValue({ maybeSingle: store.maybeSingle });
   store.select.mockReturnValue({ eq: store.eq });
   store.from.mockReturnValue({ select: store.select });
@@ -26,7 +28,9 @@ it('routes authenticated learners to the AppShell and greeting-only home', async
       <App />
     </MemoryRouter>,
   );
-  await waitFor(() => expect(screen.getByRole('heading', { name: 'Hello, Naledi' })).toBeVisible());
+  await waitFor(() =>
+    expect(screen.getByRole('heading', { name: 'Hello, Naledi!' })).toBeVisible(),
+  );
   expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
   localStorage.clear();
 });

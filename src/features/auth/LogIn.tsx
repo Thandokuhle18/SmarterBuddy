@@ -5,7 +5,7 @@ import { GlassCard } from '../../components/layout/GlassCard';
 import { Button } from '../../components/Button';
 import { TextField } from '../../components/TextField';
 import { OfflineBanner } from '../../components/OfflineBanner';
-import { logIn } from './api';
+import { logIn, resendVerification } from './api';
 import { useOfflineStatus } from '../../lib/hooks/useOfflineStatus';
 
 export function LogIn() {
@@ -32,8 +32,12 @@ export function LogIn() {
         return;
       }
       navigate('/home');
-    } catch {
-      setMessage('We could not sign you in. Check your details and try again.');
+    } catch (error) {
+      setMessage(
+        error instanceof Error && error.message === 'Too many attempts. Try again in 15 minutes.'
+          ? error.message
+          : 'We could not sign you in. Check your details and try again.',
+      );
     } finally {
       setLoading(false);
     }
@@ -75,7 +79,14 @@ export function LogIn() {
           </Button>
         </form>
         {unverified && (
-          <button type="button" onClick={() => setMessage('Please verify your email first.')}>
+          <button
+            type="button"
+            onClick={() => {
+              void resendVerification(email).catch(() =>
+                setMessage('Something went wrong. Try again.'),
+              );
+            }}
+          >
             Resend email
           </button>
         )}

@@ -73,6 +73,7 @@ export function SignUp() {
         password: values.password,
         grade: values.grade,
         ageGroup: values.ageGroup,
+        privacyAccepted: privacy,
         guardianName: values.guardianName || undefined,
         guardianEmail: values.guardianEmail || undefined,
       });
@@ -102,7 +103,17 @@ export function SignUp() {
       <GlassCard className="auth-form-card">
         <h1>Create account</h1>
         <OfflineBanner forceOffline={offline} />
-        {message && <p role="alert">{message}</p>}
+        {message && (
+          <p role="alert">
+            {message}
+            {message === 'This email already has an account. Log in instead?' && (
+              <>
+                {' '}
+                <Link to="/log-in">Log in</Link>
+              </>
+            )}
+          </p>
+        )}
         <form onSubmit={submit} noValidate>
           <TextField
             label="Name"

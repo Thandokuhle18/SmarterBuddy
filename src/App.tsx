@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Welcome } from './pages/Welcome';
 import { DesignPreview } from './pages/DesignPreview';
 import { SignUp } from './features/auth/SignUp';
@@ -13,21 +13,23 @@ import { supabase } from './lib/supabase';
 import { isSessionExpired } from './lib/rules/session';
 import { useOfflineStatus } from './lib/hooks/useOfflineStatus';
 
-const titles: Record<string, string> = {
-  '/progress': 'Progress',
-  '/careers': 'Careers',
-  '/topics': 'Topics',
-  '/lesson': 'Lesson',
-  '/quiz': 'Quiz',
-  '/results': 'Results',
-  '/goals': 'Goals',
+type Learner = { name: string; grade: number; consentStatus: string };
+const titleForPath = (path: string) => {
+  if (path === '/progress' || path === '/goals') return 'Progress and Goals';
+  if (path === '/careers') return 'Career Explorer';
+  if (path.startsWith('/career/')) return 'Career Details';
+  if (path.startsWith('/quiz/')) return 'Quiz';
+  if (path.startsWith('/results/')) return 'Quiz Results';
+  if (path.startsWith('/lesson/')) return 'Lesson';
+  return '';
 };
+
 export function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const toast = (location.state as { toast?: string } | null)?.toast;
   const offline = useOfflineStatus();
-  const [learner, setLearner] = useState<{ name: string; grade: number } | null>(null);
+  const [learner, setLearner] = useState<Learner | null>(null);
   useEffect(() => {
     let active = true;
     void supabase.auth.getSession().then(async ({ data }) => {
@@ -50,52 +52,75 @@ export function App() {
       }
       const { data: profile } = await supabase
         .from('learners')
-        .select('display_name,grade')
+        .select('display_name,grade,consent_status')
         .eq('id', session.user.id)
         .maybeSingle();
-      if (active && profile) setLearner({ name: profile.display_name, grade: profile.grade });
+      if (active && profile) {
+        setLearner({
+          name: profile.display_name,
+          grade: profile.grade,
+          consentStatus: profile.consent_status,
+        });
+      }
     });
     return () => {
       active = false;
     };
   }, [location.pathname, navigate]);
-  if (location.pathname === '/__design')
+
+  if (location.pathname === '/__design') {
     return import.meta.env.DEV ? <DesignPreview /> : <Welcome offline={offline} toast={toast} />;
+  }
+  const authPath = ['/signup', '/sign-up', '/login', '/log-in', '/reset-password'].includes(
+    location.pathname,
+  );
+  if (learner && (authPath || location.pathname === '/' || location.pathname === '/welcome')) {
+    return <Navigate to="/home" replace />;
+  }
   if (location.pathname === '/signup' || location.pathname === '/sign-up') return <SignUp />;
   if (location.pathname === '/login' || location.pathname === '/log-in') return <LogIn />;
   if (location.pathname === '/reset-password') return <ResetPassword />;
   if (location.pathname === '/privacy') return <Welcome offline={offline} toast={toast} />;
+
   if (location.pathname !== '/' && location.pathname !== '/welcome') {
-    if (!learner) return <LogIn />;
+    if (!learner) return <Welcome offline={offline} toast={toast} />;
+    if (
+      location.pathname !== '/home' &&
+      learner.consentStatus !== 'Approved' &&
+      learner.consentStatus !== 'Not needed'
+    ) {
+      return <Navigate to="/home" replace />;
+    }
+    const title = titleForPath(location.pathname);
+    if (location.pathname !== '/home' && !title) return <Navigate to="/" replace />;
     const screen =
       location.pathname === '/home' ? (
         <>
           <AppHeader />
-          <h1>Hello, {learner.name}</h1>
+          <h1>Hello, {learner.name}!</h1>
         </>
       ) : (
         <>
           <AppHeader back />
           <GlassCard>
-            <h1>{titles[location.pathname] ?? 'Page not found'}</h1>
+            <h1>{title}</h1>
           </GlassCard>
         </>
       );
     return (
-      <>
-        <AppShell
-          greeting={learner.name}
-          navItems={[
-            { label: 'Home', href: '/home', icon: 'home' },
-            { label: 'Progress', href: '/progress', icon: 'award' },
-            { label: 'Careers', href: '/careers', icon: 'compass' },
-          ]}
-        >
-          <OfflineBanner forceOffline={offline} />
-          {screen}
-        </AppShell>
-      </>
+      <AppShell
+        greeting={`Hello, ${learner.name}!`}
+        navItems={[
+          { label: 'Home', href: '/home', icon: 'home' },
+          { label: 'Progress', href: '/progress', icon: 'award' },
+          { label: 'Careers', href: '/careers', icon: 'compass' },
+        ]}
+      >
+        <OfflineBanner forceOffline={offline} />
+        {screen}
+      </AppShell>
     );
   }
+  if (learner) return <Navigate to="/home" replace />;
   return <Welcome offline={offline} toast={toast} />;
 }

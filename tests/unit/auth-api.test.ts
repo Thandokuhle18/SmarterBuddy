@@ -58,6 +58,7 @@ describe('auth API wrappers', () => {
       password: 'password1',
       grade: '9',
       ageGroup: '18 or older',
+      privacyAccepted: true,
     });
     expect(mocks.invoke).toHaveBeenCalledWith('sign-up', expect.anything());
     mocks.invoke.mockResolvedValueOnce({
@@ -77,6 +78,7 @@ describe('auth API wrappers', () => {
         password: 'password1',
         grade: '9',
         ageGroup: '18 or older',
+        privacyAccepted: true,
       }),
     ).rejects.toThrow('invoke');
   });
