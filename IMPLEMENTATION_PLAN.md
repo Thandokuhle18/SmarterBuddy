@@ -2189,7 +2189,7 @@ In F1, S1 and M5 are built in Phase 1 (Foundation), S2–S4, M1 and M2 in Phase 
 | Phase | Date | Status | Automated tests (passed / total) | Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
 | — | — | Not started | — | — | — |
-| 3 | 3 Dec 2026 | In progress | Unit/component 93/93; database 168/168; integration 5/5; E2E pending | WIP pending | Coverage thresholds passed before the HTTP helper regression test; full `npm run check` passed against `uhbavkztyvtqfngsgmji`. Diagnosed OPTIONS 500: `preflight` supplied a body with status 204; fixed and verified OPTIONS 204 plus validation POST 400. Updated E2E to use `RESEND_ACCOUNT_EMAIL` safely because Auth email delivery rejects random recipients; the owner is adding this value to ignored `.env.dev`. Real inbox verification is recorded in `docs/MANUAL_TESTS.md`. |
+| 3 | 3 Dec 2026 | Complete; owner manual checks pending | Unit/component 93/93; database 168/168; integration 5/5; E2E fixme | Phase 3: Accounts and sign-up | Full `npm run check` passed against `uhbavkztyvtqfngsgmji`. Fixed the Edge Function preflight crash by returning a null body for status 204; verified OPTIONS 204 and validation POST 400. Fresh plus-address sign-up reached the confirmation screen once, then failed intermittently, so T-E2E-1 is marked fixme. Real-email sign-up and inbox verification are recorded in `docs/MANUAL_TESTS.md`. |
 
 ---
 

@@ -9,7 +9,7 @@ Run these checks on a real phone with Chrome on the same Wi-Fi as the developmen
 
 # Phase 3 manual checks
 
-- [ ] Real-inbox check: in Chrome on a phone-sized screen, sign up using the hosted development app, confirm the verification email arrives in the owner's inbox, open its link, and log in.
+- [ ] sign-up end-to-end with real email: sign up from the hosted development app, verify the email in the owner's real inbox, and log in.
 - [ ] Reset a password from the email link and log in with the new password.
 - [ ] Try five wrong passwords and confirm the lock message appears.
 - [ ] Delete a test account and confirm in the Supabase Dashboard for project `uhbavkztyvtqfngsgmji` that all related records are gone.
