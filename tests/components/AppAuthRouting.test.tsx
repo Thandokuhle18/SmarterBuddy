@@ -27,8 +27,6 @@ const routeTitles = [
   ['/goals', 'Progress and Goals'],
   ['/careers', 'Career Explorer'],
   ['/career/nurse', 'Career Details'],
-  ['/quiz/cells', 'Quiz'],
-  ['/results/cells', 'Quiz Results'],
 ] as const;
 
 it.each(routeTitles)('keeps the Phase 3 placeholder route for %s', async (path, title) => {

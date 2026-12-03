@@ -32,3 +32,13 @@ it('sends through injected transport and reports a rejected Resend response', as
   ).resolves.toBe(false);
   expect(fetcher).toHaveBeenCalledTimes(2);
 });
+
+it('reports a network failure as an unsent message', async () => {
+  const fetcher = vi.fn().mockRejectedValue(new Error('network unavailable'));
+  await expect(
+    sendEmail(
+      { to: 'owner@example.com', subject: 'Subject', text: 'Body' },
+      { apiKey: 'test-key', from: 'onboarding@resend.dev', fetcher },
+    ),
+  ).resolves.toBe(false);
+});

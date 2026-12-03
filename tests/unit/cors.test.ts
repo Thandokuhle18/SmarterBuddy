@@ -9,4 +9,7 @@ it('allows only the configured app origin for cross-origin requests', () => {
   ).toBe('http://localhost:5173');
   expect(getCorsHeaders('https://bad.example', 'http://localhost:5173')).toBeNull();
   expect(getCorsHeaders(null, 'http://localhost:5173')).toBeNull();
+  expect(getCorsHeaders('not a URL', 'http://localhost:5173')).toBeNull();
+  expect(getCorsHeaders('http://localhost:5173', 'not a URL')).toBeNull();
+  expect(getCorsHeaders('http://localhost:5173', '')).toBeNull();
 });

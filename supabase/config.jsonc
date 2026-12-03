@@ -465,6 +465,8 @@
     "record-consent": { "verify_jwt": false },
     "send-consent": { "verify_jwt": true },
     "delete-account": { "verify_jwt": true },
+    "get-quiz": { "verify_jwt": true },
+    "submit-quiz": { "verify_jwt": true },
   },
 
   "edge_runtime": {

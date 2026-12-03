@@ -21,6 +21,7 @@ import { Lesson } from './features/lessons/Lesson';
 import { completeLesson, getDashboard, getLesson, submitPractice } from './features/lessons/api';
 import type { DashboardData } from './features/lessons/Dashboard';
 import type { LessonViewData } from './features/lessons/Lesson';
+import { QuizRoute, QuizResultsRoute } from './features/quizzes/QuizRoutes';
 
 type Learner = {
   name: string;
@@ -93,6 +94,7 @@ function LessonRoute({ lessonId, offline }: { lessonId: string; offline: boolean
     />
   );
 }
+
 const titleForPath = (path: string) => {
   if (path === '/progress' || path === '/goals') return 'Progress and Goals';
   if (path === '/careers') return 'Career Explorer';
@@ -226,6 +228,23 @@ export function App() {
             />
           )}
         </AppShell>
+      );
+    }
+    if (location.pathname.startsWith('/quiz/')) {
+      return (
+        <QuizRoute
+          topicId={decodeURIComponent(location.pathname.slice('/quiz/'.length))}
+          offline={offline}
+        />
+      );
+    }
+    if (location.pathname.startsWith('/results/')) {
+      return (
+        <QuizResultsRoute
+          attemptId={decodeURIComponent(location.pathname.slice('/results/'.length))}
+          offline={offline}
+          toast={toast}
+        />
       );
     }
     if (location.pathname === '/home')

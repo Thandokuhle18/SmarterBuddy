@@ -1,8 +1,8 @@
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { sha256 } from './auth.ts';
 import { buildGuardianConsentEmail, sendEmail } from './email.ts';
 
-type ConsentAdmin = ReturnType<typeof createClient>;
+type ConsentAdmin = SupabaseClient;
 
 export async function createConsentRequest(input: {
   admin: ConsentAdmin;
