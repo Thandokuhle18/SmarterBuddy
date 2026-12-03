@@ -9,6 +9,7 @@ export function GoalForm({
   activeCount,
   offline,
   initialTitle = '',
+  careerId,
   onSave,
   onCancel,
 }: {
@@ -16,11 +17,13 @@ export function GoalForm({
   activeCount: number;
   offline: boolean;
   initialTitle?: string;
+  careerId?: string;
   onSave: (goal: {
     title: string;
     topicId: string;
     targetScore: number;
     targetDate: string;
+    careerId?: string;
   }) => Promise<void>;
   onCancel: () => void;
 }) {
@@ -45,7 +48,13 @@ export function GoalForm({
     if (Object.keys(nextErrors).length) return;
     setSaving(true);
     try {
-      await onSave({ title: title.trim(), topicId, targetScore: Number(targetScore), targetDate });
+      await onSave({
+        title: title.trim(),
+        topicId,
+        targetScore: Number(targetScore),
+        targetDate,
+        careerId,
+      });
     } catch {
       setErrors({ save: 'We could not save your goal. Try again.' });
     } finally {

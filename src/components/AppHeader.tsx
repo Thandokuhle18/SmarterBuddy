@@ -2,13 +2,13 @@
 import { UserRound, ArrowLeft } from 'lucide-react';
 import { tokens } from '../theme/tokens';
 import { AccountMenu } from './AccountMenu';
-export function AppHeader({ back = false }: { back?: boolean }) {
+export function AppHeader({ back = false, onBack }: { back?: boolean; onBack?: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <header className="app-header">
         {back ? (
-          <button aria-label="Back" onClick={() => history.back()}>
+          <button aria-label="Back" onClick={onBack ?? (() => history.back())}>
             <ArrowLeft />
           </button>
         ) : (

@@ -27,6 +27,7 @@ function targetDate() {
 describe('goal permissions and lifecycle on the guarded development project', () => {
   let learnerId = '';
   let topicId = '';
+  let careerId = '';
   beforeAll(async () => {
     const signedIn = await learner.auth.signInWithPassword({
       email: 'naledi.k@example.com',
@@ -42,6 +43,13 @@ describe('goal permissions and lifecycle on the guarded development project', ()
       .single();
     if (topic.error) throw new Error('Could not load the TEST ONLY goal topic.');
     topicId = topic.data.id;
+    const career = await learner
+      .from('careers')
+      .select('id')
+      .eq('title', 'TEST ONLY Software Developer')
+      .single();
+    if (career.error) throw new Error('Could not load the TEST ONLY goal career.');
+    careerId = career.data.id;
     const another = await other.auth.signInWithPassword({ email: 'sipho.d@example.com', password });
     if (another.error) throw new Error('Could not sign in the TEST ONLY second learner.');
   });
@@ -58,14 +66,18 @@ describe('goal permissions and lifecycle on the guarded development project', ()
       .insert({
         learner_id: learnerId,
         topic_id: topicId,
+        career_id: careerId,
         title: `TEST ONLY ${randomUUID()}`,
         target_score: 90,
         target_date: targetDate(),
       })
-      .select('id,status')
+      .select('id,status,careers(title)')
       .single();
     expect(created.error).toBeNull();
     expect(created.data?.status).toBe('Active');
+    const careerRelation: unknown = created.data?.careers;
+    const linkedCareer = Array.isArray(careerRelation) ? careerRelation[0] : careerRelation;
+    expect((linkedCareer as { title?: string } | null)?.title).toBe('TEST ONLY Software Developer');
     goalId = created.data!.id;
     const foreign = await other
       .from('goals')

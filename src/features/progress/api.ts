@@ -102,6 +102,7 @@ export async function createGoal(input: {
   topicId: string;
   targetScore: number;
   targetDate: string;
+  careerId?: string;
 }): Promise<void> {
   const { data: userData, error: authError } = await supabase.auth.getUser();
   if (authError || !userData.user) throw authError ?? new Error('A signed-in learner is required.');
@@ -109,6 +110,7 @@ export async function createGoal(input: {
     .from('goals')
     .insert({
       learner_id: userData.user.id,
+      career_id: input.careerId ?? null,
       title: input.title,
       topic_id: input.topicId,
       target_score: input.targetScore,

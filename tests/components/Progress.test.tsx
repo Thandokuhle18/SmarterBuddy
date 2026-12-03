@@ -99,3 +99,21 @@ it('keeps save disabled offline and reports a load failure with retry', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
   expect(retry).toHaveBeenCalledOnce();
 });
+
+it('opens with the career goal title and stores its career link', async () => {
+  const onSave = vi.fn().mockResolvedValue(undefined);
+  renderProgress({ initialTitle: 'Prepare for Software Developer', careerId: 'career-1', onSave });
+  expect(screen.getByLabelText('Goal title')).toHaveValue('Prepare for Software Developer');
+  fireEvent.change(screen.getByLabelText('Topic'), { target: { value: 't' } });
+  fireEvent.change(screen.getByLabelText('Target score'), { target: { value: '90' } });
+  fireEvent.change(screen.getByLabelText('Target date'), { target: { value: '2027-01-03' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save goal' }));
+  expect(await screen.findByText('Your goal has been saved.')).toBeVisible();
+  expect(onSave).toHaveBeenCalledWith({
+    title: 'Prepare for Software Developer',
+    topicId: 't',
+    targetScore: 90,
+    targetDate: '2027-01-03',
+    careerId: 'career-1',
+  });
+});

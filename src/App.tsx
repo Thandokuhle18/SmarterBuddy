@@ -23,6 +23,7 @@ import type { DashboardData } from './features/lessons/Dashboard';
 import type { LessonViewData } from './features/lessons/Lesson';
 import { QuizRoute, QuizResultsRoute } from './features/quizzes/QuizRoutes';
 import { ProgressRoute } from './features/progress/ProgressRoute';
+import { CareerDetailsRoute, CareerExplorerRoute } from './features/careers/CareerRoutes';
 
 type Learner = {
   name: string;
@@ -250,6 +251,14 @@ export function App() {
     }
     if (location.pathname === '/home')
       return <DashboardRoute learner={learner} offline={offline} />;
+    if (location.pathname === '/careers') return <CareerExplorerRoute offline={offline} />;
+    if (location.pathname.startsWith('/career/'))
+      return (
+        <CareerDetailsRoute
+          careerId={decodeURIComponent(location.pathname.slice('/career/'.length))}
+          offline={offline}
+        />
+      );
     if (location.pathname === '/progress' || location.pathname === '/goals')
       return <ProgressRoute name={learner.name} grade={learner.grade} offline={offline} />;
     if (location.pathname.startsWith('/lesson/')) {

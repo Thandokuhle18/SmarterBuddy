@@ -20,7 +20,7 @@ const icons: Record<AppNavIcon, LucideIcon> = {
   compass: Compass,
 };
 
-export type AppNavItem = { label: string; href: string; icon: AppNavIcon };
+export type AppNavItem = { label: string; href: string; icon: AppNavIcon; end?: boolean };
 type AppShellProps = {
   children: ReactNode;
   greeting: string;
@@ -52,14 +52,14 @@ export function AppShell({ children, greeting, navItems, showNavigation = true }
       </svg>
       {showNavigation && (
         <nav className="app-shell__navigation" aria-label="Main navigation">
-          {navItems.map(({ label, href, icon }) => {
+          {navItems.map(({ label, href, icon, end = true }) => {
             const Icon = icons[icon];
             return (
               <NavLink
                 className={({ isActive }) => `app-shell__nav-link${isActive ? ' is-active' : ''}`}
                 key={href}
                 to={href}
-                end
+                end={end}
               >
                 <Icon aria-hidden="true" size={tokens.icon.size} strokeWidth={tokens.icon.stroke} />
                 <span>{label}</span>

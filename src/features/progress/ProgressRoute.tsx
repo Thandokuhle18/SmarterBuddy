@@ -14,6 +14,7 @@ export function ProgressRoute({
   offline: boolean;
 }) {
   const location = useLocation();
+  const goalState = location.state as { goalTitle?: string; careerId?: string } | null;
   const [data, setData] = useState<ProgressData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -40,6 +41,8 @@ export function ProgressRoute({
       error={error}
       offline={offline}
       toast={(location.state as { toast?: string } | null)?.toast}
+      initialTitle={goalState?.goalTitle}
+      careerId={goalState?.careerId}
       onRetry={() => void load()}
       onSave={createGoal}
       onCancel={cancelGoal}

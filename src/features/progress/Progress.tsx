@@ -17,6 +17,8 @@ export function Progress({
   error,
   offline,
   toast,
+  initialTitle,
+  careerId,
   onRetry,
   onSave,
   onCancel,
@@ -28,16 +30,19 @@ export function Progress({
   error: boolean;
   offline: boolean;
   toast?: string;
+  initialTitle?: string;
+  careerId?: string;
   onRetry: () => void;
   onSave: (goal: {
     title: string;
     topicId: string;
     targetScore: number;
     targetDate: string;
+    careerId?: string;
   }) => Promise<void>;
   onCancel: (id: string) => Promise<void>;
 }) {
-  const [formOpen, setFormOpen] = useState(false);
+  const [formOpen, setFormOpen] = useState(Boolean(initialTitle));
   const [notice, setNotice] = useState(toast ?? '');
   const [cancellingId, setCancellingId] = useState('');
   const activeCount = data?.goals.filter((goal) => goal.status === 'Active').length ?? 0;
@@ -46,6 +51,7 @@ export function Progress({
     topicId: string;
     targetScore: number;
     targetDate: string;
+    careerId?: string;
   }) => {
     try {
       await onSave(goal);
@@ -173,6 +179,8 @@ export function Progress({
                   topics={data.topics}
                   activeCount={activeCount}
                   offline={offline}
+                  initialTitle={initialTitle}
+                  careerId={careerId}
                   onSave={save}
                   onCancel={() => setFormOpen(false)}
                 />

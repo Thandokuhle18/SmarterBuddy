@@ -7,6 +7,29 @@ const progressApi = vi.hoisted(() => ({
   create: vi.fn().mockResolvedValue(undefined),
   cancel: vi.fn().mockResolvedValue(undefined),
 }));
+const careerApi = vi.hoisted(() => ({
+  list: vi.fn().mockResolvedValue([
+    {
+      id: 'career-1',
+      title: 'Software Developer',
+      field: 'Technology',
+      description: 'Designs and builds software applications.',
+      lastVerifiedAt: '2026-10-20',
+    },
+  ]),
+  one: vi.fn().mockResolvedValue({
+    id: 'career-1',
+    title: 'Software Developer',
+    field: 'Technology',
+    description: 'Designs and builds software applications.',
+    responsibilities: 'Builds software.',
+    relevantSubjects: 'Mathematics',
+    qualifications: 'A degree.',
+    alternativeRoutes: null,
+    sourceUrl: 'https://example.org',
+    lastVerifiedAt: '2026-10-20',
+  }),
+}));
 const store = vi.hoisted(() => ({
   getSession: vi.fn(),
   signOut: vi.fn(),
@@ -30,16 +53,20 @@ vi.mock('../../src/features/progress/api', () => ({
   createGoal: progressApi.create,
   cancelGoal: progressApi.cancel,
 }));
+vi.mock('../../src/features/careers/api', () => ({
+  getCareers: careerApi.list,
+  getCareer: careerApi.one,
+}));
 import { App } from '../../src/App';
 
 const routeTitles = [
   ['/progress', 'Your progress'],
   ['/goals', 'Your progress'],
-  ['/careers', 'Career Explorer'],
-  ['/career/nurse', 'Career Details'],
+  ['/careers', 'Explore careers'],
+  ['/career/career-1', 'Software Developer'],
 ] as const;
 
-it.each(routeTitles)('keeps the Phase 3 placeholder route for %s', async (path, title) => {
+it.each(routeTitles)('routes authenticated learners to %s', async (path, title) => {
   localStorage.setItem('sb-session-started-at', String(Date.now()));
   store.getSession.mockResolvedValue({ data: { session: { user: { id: 'id' } } } });
   store.maybeSingle.mockResolvedValue({
@@ -55,6 +82,32 @@ it.each(routeTitles)('keeps the Phase 3 placeholder route for %s', async (path, 
   );
   await waitFor(() => expect(screen.getByRole('heading', { name: title })).toBeVisible());
   localStorage.clear();
+});
+
+it('carries a selected career into the prefilled goal form', async () => {
+  progressApi.get.mockResolvedValue({
+    results: [],
+    lessons: [],
+    goals: [],
+    topics: [{ id: 'topic-1', title: 'Algebra', latestScore: 70 }],
+  });
+  authenticatedLearner('/careers');
+  fireEvent.click(await screen.findByRole('link', { name: 'Learn more about Software Developer' }));
+  expect(await screen.findByRole('heading', { name: 'Software Developer' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Create goal' }));
+  expect(await screen.findByLabelText('Goal title')).toHaveValue('Prepare for Software Developer');
+  fireEvent.change(screen.getByLabelText('Topic'), { target: { value: 'topic-1' } });
+  fireEvent.change(screen.getByLabelText('Target score'), { target: { value: '90' } });
+  fireEvent.change(screen.getByLabelText('Target date'), { target: { value: '2027-01-03' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save goal' }));
+  await screen.findByText('Your goal has been saved.');
+  expect(progressApi.create).toHaveBeenCalledWith({
+    title: 'Prepare for Software Developer',
+    topicId: 'topic-1',
+    targetScore: 90,
+    targetDate: '2027-01-03',
+    careerId: 'career-1',
+  });
 });
 
 it('routes authenticated learners to the AppShell and Phase 5 dashboard', async () => {
